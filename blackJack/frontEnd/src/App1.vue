@@ -2,8 +2,7 @@
 <!--    <app-header></app-header>-->
     <app-welcome></app-welcome>
     <ProfilePage></ProfilePage>
-  <edit-profile></edit-profile>
-    <small>Powered by VUE.JS</small>
+<!--  <edit-profile></edit-profile>-->
 </template>
 
 <script>
