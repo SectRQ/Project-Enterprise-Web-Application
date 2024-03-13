@@ -1,7 +1,6 @@
 <template>
-    <app-header></app-header>
+<!--    <app-header></app-header>-->
     <app-welcome></app-welcome>
-    <small>Powered by VUE.JS</small>
 </template>
 
 <script>

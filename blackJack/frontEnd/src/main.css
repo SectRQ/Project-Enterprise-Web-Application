@@ -10,26 +10,31 @@
     --reversebg: goldenrod;
     --reversefg: black;
 }
+
 .left {
-    text-align: left!important;
+    text-align: left !important;
 }
+
 .center {
-    text-align: center!important;
+    text-align: center !important;
 }
+
 .right {
-    text-align: right!important;
+    text-align: right !important;
 }
 
 .wf-table {
     width: 100%;
     border-collapse: collapse;
 }
+
 .wf-table td {
     border: 1px solid black;
     vertical-align: middle;
     text-align: center;
     padding: 2px 6px;
 }
+
 .wf-table th {
     border: 1px solid white;
     vertical-align: bottom;
@@ -37,6 +42,7 @@
     background-color: var(--reversebg);
     padding: 2px 6px;
 }
+
 .wf-button {
     float: right;
     font-size: large;
@@ -44,4 +50,11 @@
     background-color: var(--buttonbg);
     border: var(--headerbg) solid 2px;
     margin: 2px 2px;
+}
+
+body {
+    background-image: url("../src/assets/background_blackjack.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: initial;
 }
