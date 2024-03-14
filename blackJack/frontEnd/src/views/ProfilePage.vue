@@ -36,8 +36,8 @@
         <img src="../assets/Muhammad_Ali.jpg" alt="Profile image">
       </div>
       <div class="profile-information">
-        <p class="text-decoration">Casiokir20</p>
-        <p class="text-decoration">25</p>
+        <p class="text-decoration">Mohali20</p>
+        <p class="text-decoration">45</p>
         <p class="text-decoration">Turkiye</p>
         <p class="text-decoration">ali77@gmail.com</p>
       </div>
@@ -110,6 +110,8 @@ export default {
   color: white;
   width: 200px;
   height: 25px;
+  display: flex;
+  justify-content: center;
 }
 
 .profile-stats {
