@@ -33,6 +33,7 @@ export default {
     </div>
   </div>
 
+  <div class="card-container">
   <div class="card mb-3">
     <div class="row g-0 cardInfo">
       <div class="col-md-4 rightpadding">
@@ -58,6 +59,137 @@ export default {
         </div>
       </div>
     </div>
+  </div>
+  <div class="card mb-3">
+    <div class="row g-0 cardInfo">
+      <div class="col-md-4 rightpadding">
+        <div class="testAndImage">
+          <div class="test"> 1</div>
+          <img src="../assets/recep_ivedik.png" class="img-fluid profileImg" alt="...">
+        </div>
+      </div>
+      <div class="col-md-8">
+        <div class="bodyAndFlag">
+          <div class="card-body">
+            <p class="card-text name">Name: CasinoKiller0229</p>
+            <hr class="line">
+            <div class="stats">
+              <p class="card-text wins">Wins:131</p>
+              <p class="card-text credits">Total Games Played: 200</p>
+            </div>
+          </div>
+          <div class="flag">
+            <p class="nameCountry">Country</p>
+            <img src="../assets/turkiye.png" class="flag" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card mb-3">
+    <div class="row g-0 cardInfo">
+      <div class="col-md-4 rightpadding">
+        <div class="testAndImage">
+          <div class="test"> 1</div>
+          <img src="../assets/recep_ivedik.png" class="img-fluid profileImg" alt="...">
+        </div>
+      </div>
+      <div class="col-md-8">
+        <div class="bodyAndFlag">
+          <div class="card-body">
+            <p class="card-text name">Name: CasinoKiller0229</p>
+            <hr class="line">
+            <div class="stats">
+              <p class="card-text wins">Wins:131</p>
+              <p class="card-text credits">Total Games Played: 200</p>
+            </div>
+          </div>
+          <div class="flag">
+            <p class="nameCountry">Country</p>
+            <img src="../assets/turkiye.png" class="flag" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card mb-3">
+    <div class="row g-0 cardInfo">
+      <div class="col-md-4 rightpadding">
+        <div class="testAndImage">
+          <div class="test"> 1</div>
+          <img src="../assets/recep_ivedik.png" class="img-fluid profileImg" alt="...">
+        </div>
+      </div>
+      <div class="col-md-8">
+        <div class="bodyAndFlag">
+          <div class="card-body">
+            <p class="card-text name">Name: CasinoKiller0229</p>
+            <hr class="line">
+            <div class="stats">
+              <p class="card-text wins">Wins:131</p>
+              <p class="card-text credits">Total Games Played: 200</p>
+            </div>
+          </div>
+          <div class="flag">
+            <p class="nameCountry">Country</p>
+            <img src="../assets/turkiye.png" class="flag" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card mb-3">
+    <div class="row g-0 cardInfo">
+      <div class="col-md-4 rightpadding">
+        <div class="testAndImage">
+          <div class="test"> 1</div>
+          <img src="../assets/recep_ivedik.png" class="img-fluid profileImg" alt="...">
+        </div>
+      </div>
+      <div class="col-md-8">
+        <div class="bodyAndFlag">
+          <div class="card-body">
+            <p class="card-text name">Name: CasinoKiller0229</p>
+            <hr class="line">
+            <div class="stats">
+              <p class="card-text wins">Wins:131</p>
+              <p class="card-text credits">Total Games Played: 200</p>
+            </div>
+          </div>
+          <div class="flag">
+            <p class="nameCountry">Country</p>
+            <img src="../assets/turkiye.png" class="flag" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card mb-3">
+    <div class="row g-0 cardInfo">
+      <div class="col-md-4 rightpadding">
+        <div class="testAndImage">
+          <div class="test"> 1</div>
+          <img src="../assets/recep_ivedik.png" class="img-fluid profileImg" alt="...">
+        </div>
+      </div>
+      <div class="col-md-8">
+        <div class="bodyAndFlag">
+          <div class="card-body">
+            <p class="card-text name">Name: CasinoKiller0229</p>
+            <hr class="line">
+            <div class="stats">
+              <p class="card-text wins">Wins:131</p>
+              <p class="card-text credits">Total Games Played: 200</p>
+            </div>
+          </div>
+          <div class="flag">
+            <p class="nameCountry">Country</p>
+            <img src="../assets/turkiye.png" class="flag" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
   </div>
 </template>
 
@@ -119,7 +251,7 @@ export default {
 
 .card {
   background-image: url('../assets/achtergrond.jpg');
-  margin-top: 9%;
+  margin-top: 2%;
   margin-left: 20%;
   width: 60%;
   height: 50%;
@@ -230,6 +362,7 @@ export default {
   .filter {
     margin-left: 5%;
     margin-right: 5%;
+    margin-bottom: 10%;
   }
 
   .select {
@@ -239,12 +372,12 @@ export default {
 
   .inputContainer {
     width: 80%;
-    margin-left: 10%;
+    margin-left: 15%;
   }
 
   .card {
-    margin-left: 5%;
-    width: 90%;
+    margin-left: 20%;
+    width: 70%;
   }
 
   .name, .wins, .credits {
