@@ -1,9 +1,20 @@
 <template>
   <div class="profile-page">
     <div class="profile-header">
-      <div class="profile-image">
-        <img src="../assets/Muhammad_Ali.jpg" alt="Profile image">
+<!--      <div class="profile-image">-->
+<!--&lt;!&ndash;        <img src="../assets/Muhammad_Ali.jpg" alt="Profile image">&ndash;&gt;-->
+
+<!--        <input  input type="file" >-->
+<!--      </div>-->
+      <div class="image-upload">
+
+        <input type="file" id="image-upload" ref="imageUpload" style="display: none;">
+        <div class="overlay" @click="openFileDialog">
+          <img src="../assets/image%204.png" alt="Image">
+          <p>Klik hier om een afbeelding te uploaden</p>
+        </div>
       </div>
+
       <div class="profile-information">
         <input type="text" class="text-decoration" placeholder="Username">
         <input type="number" class="text-decoration" placeholder="Age">
@@ -44,9 +55,9 @@ export default {
   display: flex;
   flex-direction: column;
   align-items: center;
-  border: 2px black solid;
+  border: 4px black solid;
   border-radius: 15px;
-  width: 1200px;
+  width: 60%;
   height: 600px;
   margin: auto;
   gap: 10px;
@@ -54,6 +65,9 @@ export default {
   background-image: url("../assets/achtergrond.jpg");
   background-repeat: no-repeat;
   background-size: 1200px;
+  margin-bottom: 15px;
+
+
 }
 
 .profile-header {
@@ -61,7 +75,7 @@ export default {
   width: 1000px;
   align-items: center;
   align-content: stretch;
-  justify-content: space-around;
+  justify-content: space-evenly;
 
 }
 
@@ -78,6 +92,7 @@ export default {
   margin-top: 100px;
   justify-content: space-evenly;
 
+
 }
 
 .cancel-button,
@@ -87,7 +102,19 @@ export default {
   color: #fff;
   border: none;
   cursor: pointer;
+  border: 1px black solid;
+  border-radius: 5px;
+  background: black;
+  color: white;
+  width: 200px;
+  height: 25px;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+  align-items: center;
+  justify-content: center;
 }
+
 
 .profile-information {
   display: flex;
@@ -103,7 +130,8 @@ export default {
   height: 25px;
   display: flex;
   justify-content: center;
-  margin-bottom: 10px;
+  margin-bottom: 20px;
+  
 }
 
 .profile-stats {
@@ -121,5 +149,13 @@ export default {
   text-align: center;
   padding: 1px;
   color: white;
+}
+
+.overlay{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-evenly;
 }
 </style>

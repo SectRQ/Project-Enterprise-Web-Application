@@ -36,7 +36,7 @@
         <img src="../assets/Muhammad_Ali.jpg" alt="Profile image">
       </div>
       <div class="profile-information">
-        <p class="text-decoration">Mohali20</p>
+        <p class="text-decoration">CasinoKiller0229</p>
         <p class="text-decoration">45</p>
         <p class="text-decoration">Turkiye</p>
         <p class="text-decoration">ali77@gmail.com</p>
@@ -52,8 +52,8 @@
         <h3>$2750</h3>
       </div>
       <div class="stat">
-        <p>Matches loses</p>
-        <h3>19</h3>
+        <p>Total Games Played</p>
+        <h3>200</h3>
       </div>
     </div>
   </div>
@@ -72,9 +72,9 @@ export default {
   display: flex;
   flex-direction: column;
   align-items: center;
-  border: 2px black solid;
+  border: 4px black solid;
   border-radius: 15px;
-  width: 1200px;
+  width: 60%;
   height: 600px;
   margin: auto;
   gap: 10px;
@@ -82,6 +82,8 @@ export default {
   background-image: url("../assets/achtergrond.jpg");
   background-repeat: no-repeat;
   background-size: 1200px;
+  margin-bottom: 15px;
+
 }
 
 .profile-header {
@@ -112,6 +114,8 @@ export default {
   height: 25px;
   display: flex;
   justify-content: center;
+  margin-bottom: 20px;
+
 }
 
 .profile-stats {
