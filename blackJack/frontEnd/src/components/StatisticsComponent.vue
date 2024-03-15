@@ -18,11 +18,11 @@ export default {
 <template>
   <div class="filter">
     <div class="filterInhoud">
-    <select v-model="selectedOption" class="select">
-      <option value="Credits">Current</option>
-      <option value="wins">Wins</option>
-    </select>
-  </div>
+      <select v-model="selectedOption" class="select">
+        <option value="Credits">Current</option>
+        <option value="wins">Wins</option>
+      </select>
+    </div>
   </div>
 
   <div class="inputContainer">
@@ -69,12 +69,14 @@ export default {
   font-size: 35px;
   text-align: center;
 }
-.filter{
+
+.filter {
   float: right;
   margin-top: 3%;
   margin-left: 10%;
   margin-right: 10%;
 }
+
 .select {
   background-color: #f8f9fa;
   border-color: #f8f9fa;
@@ -84,15 +86,18 @@ export default {
   width: 13rem;
   height: 3rem;
 }
+
 .inputContainer {
   width: 30%;
   height: 30%;
   margin-left: 37.5%;
   margin-top: 5%;
 }
+
 .input-group {
   height: 50px;
 }
+
 #button {
   color: white;
   background-color: green;
@@ -130,6 +135,7 @@ export default {
 .card:hover {
   transform: scale(1.009);
 }
+
 .nameCountry {
   color: white;
   font-size: 1.5em;
@@ -207,6 +213,125 @@ export default {
   margin-left: 2%;
   width: 140%;
 }
+
+@media (max-width: 768px) {
+  .filterInhoud {
+    margin-left: 10%;
+    margin-right: 10%;
+    font-size: 20px;
+  }
+
+  .img-fluid {
+    margin-right: 150px;
+    width: 350px;
+    height: 250px;
+  }
+
+  .filter {
+    margin-left: 5%;
+    margin-right: 5%;
+  }
+
+  .select {
+    width: 10rem;
+    height: 2rem;
+  }
+
+  .inputContainer {
+    width: 80%;
+    margin-left: 10%;
+  }
+
+  .card {
+    margin-left: 5%;
+    width: 90%;
+  }
+
+  .name, .wins, .credits {
+    font-size: 1em;
+  }
+}
+
+@media (max-width: 530px) {
+  .img-fluid {
+    margin-right: 150px;
+    width: 250px;
+    height: 150px;
+  }
+}
+
+@media (max-width: 930px) {
+  .nameCountry {
+    margin-right: 100px;
+  }
+
+
+  .test {
+    margin-left: 5%;
+  }
+  .credits {
+    margin-left: 5%;
+  }
+
+  .line {
+    width: 97%;
+  }
+  .flag {
+    width: 50%;
+  }
+
+  .nameCountry {
+    margin-left: 5%;
+  }
+
+  .stats {
+    margin-left: 5%;
+  }
+
+  .nameCountry {
+    font-size: 12px;
+    width: 50%;
+  }
+  .name {
+    margin-left: 5%;
+  }
+
+  .wins {
+    margin-left: 5%;
+  }
+
+  .profileImg {
+    width: 50%;
+    margin-left: 5%;
+  }
+
+
+
+}
+
+@media (max-width: 848px) {
+.flag {
+  width: 40%;
+  height: 30%;
+  margin-bottom: 2%;
+  margin-left: 2%;
+  border-radius: 15px;
+}
+}
+
+@media (max-width: 1150px) {
+.profileImg{
+  margin-top: 50px;
+  margin-right: 150px;
+  width: 10rem;
+  height: 10rem;
+}
+  .card-body {
+    margin-left: 8%;
+    width: 140%;
+  }
+}
+
 
 </style>
 
