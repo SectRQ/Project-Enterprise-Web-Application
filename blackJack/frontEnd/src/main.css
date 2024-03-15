@@ -53,8 +53,7 @@
 }
 
 body {
-    background-image: url("../src/assets/background_blackjack.png");
+    background-image: url("../src/assets/new_blackjack_bg.jpg");
     background-size: cover;
     background-repeat: no-repeat;
-    background-position: initial;
-}
+    background-position: initial;}
