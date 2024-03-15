@@ -20,7 +20,6 @@
     <div class="login-holder">
       <router-link class="logout-link" to="/logout">Logout</router-link>
     </div>
-    =
   </div>
 </template>
 
@@ -40,12 +39,11 @@ export default {
 .sidebar {
   background-color: #261F1F;
   position: fixed;
-  top: 0; /* Ensure the sidebar is fixed at the top */
-  bottom: 0; /* Ensure the sidebar spans the entire height */
+  top: 0;
+  bottom: 0;
   left: 0;
   width: 90px;
-  overflow: clip; /* Use auto to allow scrolling if content exceeds height */
-  z-index: 1000; /* Ensure sidebar is above other content */
+  overflow: clip;
 }
 
 .logout-link {
