@@ -27,21 +27,10 @@ export default {
       return this.selectedOption === 'Wins' ? ' Wins' : 'Credits';
     },
       filteredCards() {
-        if (!this.search) {
-          return this.statistics;
-        }
-        const lowerCaseSearch = this.search.toLowerCase();
-
-        if(this.selectedOption === 'Wins') {
-          return this.statistics.filter((statistic) => {
-            return statistic.name.toLowerCase().includes(lowerCaseSearch) || statistic.wins.toString().includes(lowerCaseSearch);
-          });
-        } else {
-          return this.statistics.filter((statistic) => {
-            return statistic.name.toLowerCase().includes(lowerCaseSearch) || statistic.credits.toString().includes(lowerCaseSearch);
-          });
-        }
-      },
+      return this.search
+          ? this.statistics.filter(item => item.name.toLowerCase().includes(this.search.toLowerCase()))
+          : this.statistics;
+    },
     paginatedData() {
       const start = (this.currentPage - 1) * this.perPage;
       const end = start + this.perPage;
