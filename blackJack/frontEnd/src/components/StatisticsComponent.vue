@@ -1,18 +1,45 @@
 <script>
+import {Statistic} from "@/models/statistics";
+
 export default {
-  name: 'StatisticsComponent',
+  name: 'StatisticsOverview',
   components: {},
   data() {
     return {
-      selectedOption: 'Credits'
+      statistics: [],
+      lastId: 1,
+      selectedStatistic: null,
+      currentPage: 1,
+      perPage: 4
+    }
+  },
+  created() {
+    for (let i = 0; i < 8; i++) {
+      this.statistics.push(Statistic.createSampleStatistic(this.lastId));
+      this.lastId ++;
     }
   },
   computed: {
-    selectedText() {
-      return this.selectedOption === 'Credits' ? ' Credits' : 'Wins';
+    paginatedData() {
+      const start = (this.currentPage - 1) * this.perPage;
+      const end = start + this.perPage;
+      return this.statistics.slice(start, end);
+    }
+  },
+  methods: {
+    nextPage() {
+      if ((this.currentPage * this.perPage) < this.statistics.length) {
+        this.currentPage++;
+      }
+    },
+    prevPage() {
+      if (this.currentPage > 1) {
+        this.currentPage--;
+      }
     }
   }
 }
+
 </script>
 
 <template>
@@ -33,36 +60,47 @@ export default {
     </div>
   </div>
   <div class="card-container">
-  <div class="card mb-3">
-    <div class="row g-0 cardInfo">
-      <div class="col-md-4 rightpadding">
-        <div class="testAndImage">
-          <div class="test"> 1</div>
-          <img src="../assets/recep_ivedik.png" class="img-fluid profileImg" alt="...">
-        </div>
-      </div>
-      <div class="col-md-8">
-        <div class="bodyAndFlag">
-          <div class="card-body">
-            <p class="card-text name">Name: CasinoKiller0229</p>
-            <hr class="line">
-            <div class="stats">
-              <p class="card-text wins">Wins:131</p>
-              <p class="card-text credits">Total Games Played: 200</p>
-            </div>
+<!--    <div class="card mb-3" v-for="statistic in statistics" :key="statistic.id">-->
+    <div class="card mb-3" v-for="statistic in paginatedData" :key="statistic.id">
+      <div class="row g-0 cardInfo">
+        <div class="col-md-4 rightpadding">
+          <div class="testAndImage">
+            <div class="test">{{ statistic.id }}</div>
+            <img :src="statistic.profilePicture" class="img-fluid profileImg" alt="...">
           </div>
-          <div class="flag">
-            <p class="nameCountry">Country</p>
-            <img src="../assets/turkiye.png" class="flag" alt="">
+        </div>
+        <div class="col-md-8">
+          <div class="bodyAndFlag">
+            <div class="card-body">
+              <p class="card-text name">Name: {{ statistic.name }}</p>
+              <hr class="line">
+              <div class="stats">
+                <p class="card-text wins">Wins: {{ statistic.wins }}</p>
+                <p class="card-text credits">Total Games Played: {{ statistic.gamesPlayed }}</p>
+              </div>
+            </div>
+            <div class="flag">
+              <p class="nameCountry">Country:</p>
+              <img :src="statistic.flag" class="flag" alt="">
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
-  </div>
+<div class="buttonGroep">
+  <button class="previous" @click="prevPage">Previous</button>
+  <button class="next" @click="nextPage">Next</button>
+</div>
 </template>
 
 <style scoped>
+.buttonGroep{
+  display: flex;
+  justify-content: center;
+  gap: 10%;
+  margin-top: 5%;
+}
 .filterInhoud {
   margin-left: 65%;
   margin-top: 30%;
@@ -109,6 +147,7 @@ export default {
   width: 70%;
   height: 30%;
   margin-bottom: 2%;
+  margin-top: 3%;
   margin-left: 2%;
   border-radius: 15px;
 }
@@ -168,9 +207,10 @@ export default {
 }
 
 .profileImg {
-  width: 75%;
-  margin-left: 5%;
-  margin-top: 3%;
+  width: 50%;
+  margin-left: 1%;
+  margin-right: 8%;
+  margin-top: 2%;
   border-radius: 25px;
 }
 
@@ -271,6 +311,7 @@ export default {
   .test {
     margin-left: 5%;
   }
+
   .credits {
     margin-left: 5%;
   }
@@ -278,6 +319,7 @@ export default {
   .line {
     width: 97%;
   }
+
   .flag {
     width: 50%;
   }
@@ -294,6 +336,7 @@ export default {
     font-size: 12px;
     width: 50%;
   }
+
   .name {
     margin-left: 5%;
   }
@@ -308,26 +351,26 @@ export default {
   }
 
 
-
 }
 
 @media (max-width: 848px) {
-.flag {
-  width: 40%;
-  height: 30%;
-  margin-bottom: 2%;
-  margin-left: 2%;
-  border-radius: 15px;
-}
+  .flag {
+    width: 40%;
+    height: 30%;
+    margin-bottom: 2%;
+    margin-left: 2%;
+    border-radius: 15px;
+  }
 }
 
 @media (max-width: 1150px) {
-.profileImg{
-  margin-top: 50px;
-  margin-right: 150px;
-  width: 10rem;
-  height: 10rem;
-}
+  .profileImg {
+    margin-top: 50px;
+    margin-right: 150px;
+    width: 10rem;
+    height: 10rem;
+  }
+
   .card-body {
     margin-left: 8%;
     width: 140%;
