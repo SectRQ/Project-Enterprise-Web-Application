@@ -24,7 +24,7 @@ export class Statistic {
         const profilePicture = `https://source.unsplash.com/collection/${Math.floor(Math.random() * 2200000000)}/200x200`;
         const country = countries[Math.floor(Math.random() * countries.length)];
         const wins = Math.floor(Math.random() * 100);
-        const gamesPlayed = Math.floor(Math.random() * 100);
+        const totalCredtis = Math.floor(Math.random() * 4500);
         const flags = {
             "Nederland": "/flags/netherlands.png",
             "Belgie": "/flags/belgium.png",
@@ -36,7 +36,7 @@ export class Statistic {
         };
         const flag = flags[country];
 
-        return new Statistic(pId, name, country, profilePicture, flag, wins, gamesPlayed);
+        return new Statistic(pId, name, country, profilePicture, flag, wins, totalCredtis);
     }
 
     static copyConstructor(statistic) {

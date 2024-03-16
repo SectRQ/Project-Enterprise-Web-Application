@@ -9,35 +9,64 @@ export default {
     return {
       statistics: [],
       lastId: 1,
+      selectedOption: 'Wins',
       selectedStatistic: null,
       currentPage: 1,
-      perPage: 4
+      perPage: 4,
+      search: '',
     }
   },
   created() {
     for (let i = 0; i < 8; i++) {
       this.statistics.push(Statistic.createSampleStatistic(this.lastId));
-      this.lastId ++;
+      this.lastId++;
     }
   },
   computed: {
+    selectedText() {
+      return this.selectedOption === 'Wins' ? ' Wins' : 'Credits';
+    },
+        filteredCards() {
+          if (!this.search) {
+            return this.statistics;
+          }
+
+          const lowerCaseSearch = this.search.toLowerCase();
+
+          if (this.selectedOption === 'Wins') {
+            return this.statistics.filter(item =>
+                item.name.toLowerCase().includes(lowerCaseSearch) && item.wins > 0
+            );
+          } else if (this.selectedOption === 'Credits') {
+            return this.statistics.filter(item =>
+                item.name.toLowerCase().includes(lowerCaseSearch) && item.credits > 0
+            );
+          } else {
+            return this.statistics.filter(item =>
+                item.name.toLowerCase().includes(lowerCaseSearch)
+            );
+          }
+        },
     paginatedData() {
       const start = (this.currentPage - 1) * this.perPage;
       const end = start + this.perPage;
-      return this.statistics.slice(start, end);
-    }
-  },
+      return this.filteredCards.slice(start, end);
+    },
+  }
+  ,
+
   methods: {
     nextPage() {
       if ((this.currentPage * this.perPage) < this.statistics.length) {
         this.currentPage++;
       }
-    },
+    }
+    ,
     prevPage() {
       if (this.currentPage > 1) {
         this.currentPage--;
       }
-    }
+    },
   }
 }
 
@@ -48,8 +77,8 @@ export default {
   <div class="filter">
     <div class="filterInhoud">
       <select v-model="selectedOption" class="select">
-        <option value="Credits">Current</option>
-        <option value="wins">Wins</option>
+        <option value="Wins">Wins</option>
+        <option value="Credits">Credits</option>
       </select>
     </div>
   </div>
@@ -57,12 +86,11 @@ export default {
   <div class="inputContainer">
     <div class="input-group mb-3">
       <input type="text" class="form-control" placeholder="Search for a player" aria-label="Search for a player"
-             aria-describedby="button-addon2">
-      <button class="btn btn-outline-secondary" type="button" id="button">Search</button>
+             aria-describedby="button-addon2" v-model="search">
     </div>
   </div>
   <div class="card-container">
-<!--    <div class="card mb-3" v-for="statistic in statistics" :key="statistic.id">-->
+    <!--    <div class="card mb-3" v-for="statistic in statistics" :key="statistic.id">-->
     <div class="card mb-3" v-for="statistic in paginatedData" :key="statistic.id">
       <div class="row g-0 cardInfo">
         <div class="col-md-4 rightpadding">
@@ -78,7 +106,7 @@ export default {
               <hr class="line">
               <div class="stats">
                 <p class="card-text wins">Wins: {{ statistic.wins }}</p>
-                <p class="card-text credits">Total Games Played: {{ statistic.gamesPlayed }}</p>
+                <p class="card-text credits">Total Credits: {{ statistic.gamesPlayed }}$</p>
               </div>
             </div>
             <div class="flag">
@@ -90,19 +118,42 @@ export default {
       </div>
     </div>
   </div>
-<div class="buttonGroep">
-  <button class="previous" @click="prevPage">Previous</button>
-  <button class="next" @click="nextPage">Next</button>
-</div>
+  <div class="buttonGroep">
+    <button class="previous" @click="prevPage">Previous</button>
+    <button class="next" @click="nextPage">Next</button>
+  </div>
 </template>
 
 <style scoped>
-.buttonGroep{
+.buttonGroep {
   display: flex;
   justify-content: center;
   gap: 10%;
   margin-top: 5%;
 }
+.previous {
+  background-color: #f8f9fa;
+  border-color: #f8f9fa;
+  color: black;
+  font-weight: bold;
+  border-radius: 100px;
+  width: 13rem;
+  height: 3rem;
+  margin-bottom: 5%;
+
+}
+.next{
+  background-color: #f8f9fa;
+  border-color: #f8f9fa;
+  color: black;
+  font-weight: bold;
+  border-radius: 100px;
+  width: 13rem;
+  height: 3rem;
+}
+.previous:hover {      background-color: green;      color: white; }
+.next:hover {      background-color: green;      color: white; }
+
 .filterInhoud {
   margin-left: 65%;
   margin-top: 30%;
@@ -287,12 +338,20 @@ export default {
   }
 
   .card {
-    margin-left: 20%;
+    margin-left: 25%;
     width: 70%;
+  }
+  .input-group {
+    width: 60%;
+    margin-left: 30%;
   }
 
   .name, .wins, .credits {
     font-size: 1em;
+  }
+  .buttonGroep{
+    width: 30%;
+    margin-left: 35%;
   }
 }
 
