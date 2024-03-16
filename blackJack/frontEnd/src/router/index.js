@@ -4,12 +4,15 @@ import ProfilePage from "@/components/ProfilePage";
 import WelcomeComponent from "@/components/WelcomeComponent";
 import LoginComponent from "@/components/LoginComponent";
 import SignupComponent from "@/components/SignupComponent";
+import UnkownRoute from"@/components/pathNotFound.vue"
 const routes = [
+    {path:"/", redirect: "/home"},
     {path: '/statistics', component: StatisticsComponent,},
     {path: '/profile', component: ProfilePage},
     {path: '/home', component: WelcomeComponent},
     {path: '/logout', component: LoginComponent},
-    {path: '/sign-up', component: SignupComponent}
+    {path: '/sign-up', component: SignupComponent},
+    {path: '/:notFound(.*)', component: UnkownRoute}
 
 ];
 

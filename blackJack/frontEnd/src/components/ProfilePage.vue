@@ -1,4 +1,5 @@
 <template>
+  <navBar></navBar>
   <!--  <div class="profile-page">-->
   <!--    <div class="profile-information">-->
   <!--    <div class="profile-header">-->
@@ -60,7 +61,11 @@
 </template>
 
 <script>
+import navBar from "@/components/NavBar.vue";
+
 export default {
+  components: {navBar},
+
   // eslint-disable-next-line vue/multi-word-component-names
   name: "ProfilePage"
 }

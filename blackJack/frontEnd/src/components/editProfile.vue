@@ -1,4 +1,5 @@
 <template>
+  <navBar></navBar>
   <div class="profile-page">
     <div class="profile-header">
 <!--      <div class="profile-image">-->
@@ -30,7 +31,11 @@
 </template>
 
 <script>
+import navBar from "@/components/NavBar.vue";
+
+
 export default {
+  components: {navBar},
   name: "editProfile",
   methods: {
     openFileDialog() {

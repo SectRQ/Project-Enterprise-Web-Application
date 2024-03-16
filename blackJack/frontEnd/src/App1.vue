@@ -1,5 +1,5 @@
 <template>
-  <navBar></navBar>
+<!--  <navBar></navBar>-->
   <RouterView></RouterView>
 </template>
 
@@ -9,7 +9,7 @@ import navBar from "@/components/NavBar.vue";
 export default {
   name: "App",
   components: {
-    navBar,
+    // navBar,
   },
 }
 </script>

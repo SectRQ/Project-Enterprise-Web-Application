@@ -1,9 +1,10 @@
 <script>
 import {Statistic} from "@/models/statistics";
+import navBar from "@/components/NavBar.vue";
 
 export default {
   name: 'StatisticsOverview',
-  components: {},
+  components: {navBar},
   data() {
     return {
       statistics: [],
@@ -43,6 +44,7 @@ export default {
 </script>
 
 <template>
+  <navBar></navBar>
   <div class="filter">
     <div class="filterInhoud">
       <select v-model="selectedOption" class="select">
