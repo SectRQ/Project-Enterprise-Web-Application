@@ -26,27 +26,22 @@ export default {
     selectedText() {
       return this.selectedOption === 'Wins' ? ' Wins' : 'Credits';
     },
-        filteredCards() {
-          if (!this.search) {
-            return this.statistics;
-          }
+      filteredCards() {
+        if (!this.search) {
+          return this.statistics;
+        }
+        const lowerCaseSearch = this.search.toLowerCase();
 
-          const lowerCaseSearch = this.search.toLowerCase();
-
-          if (this.selectedOption === 'Wins') {
-            return this.statistics.filter(item =>
-                item.name.toLowerCase().includes(lowerCaseSearch) && item.wins > 0
-            );
-          } else if (this.selectedOption === 'Credits') {
-            return this.statistics.filter(item =>
-                item.name.toLowerCase().includes(lowerCaseSearch) && item.credits > 0
-            );
-          } else {
-            return this.statistics.filter(item =>
-                item.name.toLowerCase().includes(lowerCaseSearch)
-            );
-          }
-        },
+        if(this.selectedOption === 'Wins') {
+          return this.statistics.filter((statistic) => {
+            return statistic.name.toLowerCase().includes(lowerCaseSearch) || statistic.wins.toString().includes(lowerCaseSearch);
+          });
+        } else {
+          return this.statistics.filter((statistic) => {
+            return statistic.name.toLowerCase().includes(lowerCaseSearch) || statistic.credits.toString().includes(lowerCaseSearch);
+          });
+        }
+      },
     paginatedData() {
       const start = (this.currentPage - 1) * this.perPage;
       const end = start + this.perPage;
@@ -106,7 +101,7 @@ export default {
               <hr class="line">
               <div class="stats">
                 <p class="card-text wins">Wins: {{ statistic.wins }}</p>
-                <p class="card-text credits">Total Credits: {{ statistic.gamesPlayed }}$</p>
+                <p class="card-text credits">Total Games Played: {{ statistic.gamesPlayed }}</p>
               </div>
             </div>
             <div class="flag">
