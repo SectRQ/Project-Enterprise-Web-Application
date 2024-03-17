@@ -26,10 +26,23 @@ export default {
     selectedText() {
       return this.selectedOption === 'Wins' ? ' Wins' : 'Credits';
     },
-      filteredCards() {
-      return this.search
-          ? this.statistics.filter(item => item.name.toLowerCase().includes(this.search.toLowerCase()))
-          : this.statistics;
+    filteredCards() {
+      const lowerCaseSearch = this.search.toLowerCase();
+      let filteredStatistics;
+
+      if (this.search) {
+        filteredStatistics = this.statistics.filter((statistic) => {
+          return statistic.name.toLowerCase().includes(lowerCaseSearch);
+        });
+      } else {
+        filteredStatistics = this.statistics;
+      }
+      if(this.selectedOption === 'Wins') {
+        return filteredStatistics.sort((a, b) => b.wins - a.wins);
+      } else {
+        return filteredStatistics.sort((a, b) => b.gamesPlayed - a.gamesPlayed);
+      }
+
     },
     paginatedData() {
       const start = (this.currentPage - 1) * this.perPage;
@@ -90,7 +103,7 @@ export default {
               <hr class="line">
               <div class="stats">
                 <p class="card-text wins">Wins: {{ statistic.wins }}</p>
-                <p class="card-text credits">Total Games Played: {{ statistic.gamesPlayed }}</p>
+                <p class="card-text credits">Total credits : {{ statistic.gamesPlayed }}$</p>
               </div>
             </div>
             <div class="flag">
