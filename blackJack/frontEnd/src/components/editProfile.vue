@@ -8,13 +8,14 @@
 <!--        <input  input type="file" >-->
 <!--      </div>-->
       <div class="image-upload">
-
-        <input type="file" id="image-upload" ref="imageUpload" style="display: none;">
+        <input type="file" id="image-upload" ref="imageUpload" style="display: none;" @change="onFileChange">
         <div class="overlay" @click="openFileDialog">
-          <img src="../assets/image%204.png" alt="Image">
+          <img v-if="image" :src="image" alt="Image">
+          <img v-else src="../assets/image%204.png" alt="Placeholder Image">
           <p>Klik hier om een afbeelding te uploaden</p>
         </div>
       </div>
+
 
       <div class="profile-information">
         <input type="text" class="text-decoration" placeholder="Username">
@@ -37,6 +38,11 @@ import navBar from "@/components/NavBar.vue";
 export default {
   components: {navBar},
   name: "editProfile",
+  data() {
+    return {
+      image: null
+    };
+  },
   methods: {
     openFileDialog() {
       this.$refs.imageUpload.click();
@@ -50,13 +56,14 @@ export default {
         };
         reader.readAsDataURL(file);
       }
-    },
-  },
+    }
+  }
 }
 </script>
 
 <style scoped>
 .profile-page {
+  margin: 50px auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -64,13 +71,12 @@ export default {
   border-radius: 15px;
   width: 60%;
   height: 600px;
-  margin: auto;
+  /*margin: auto;*/
   gap: 10px;
   justify-content: center;
   background-image: url("../assets/achtergrond.jpg");
   background-repeat: no-repeat;
   background-size: 1200px;
-  margin-bottom: 15px;
 
 
 }

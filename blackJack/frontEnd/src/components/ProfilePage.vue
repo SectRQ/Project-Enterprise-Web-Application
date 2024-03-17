@@ -74,6 +74,7 @@ export default {
 <style scoped>
 
 .profile-page {
+  margin: 50px auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -81,13 +82,12 @@ export default {
   border-radius: 15px;
   width: 60%;
   height: 600px;
-  margin: auto;
+  /*margin: auto;*/
   gap: 10px;
   justify-content: center;
   background-image: url("../assets/achtergrond.jpg");
   background-repeat: no-repeat;
   background-size: 1200px;
-  margin-bottom: 15px;
 
 }
 
