@@ -4,7 +4,6 @@ import app.APIConfig;
 import app.exceptions.NotAcceptableException;
 import app.models.Account;
 import app.security.JWToken;
-import com.fasterxml.jackson.annotation.JsonView;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
@@ -17,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.Objects;
 
 @RestController
-@RequestMapping("/authentication")
+@RequestMapping("authentication")
 public class AuthenticationController {
 
     @Autowired
@@ -51,6 +50,5 @@ public class AuthenticationController {
         } else {
             throw new NotAcceptableException("Cannot authenticate user by email=" + requestBody.get("email").asText());
         }
-
     }
 }

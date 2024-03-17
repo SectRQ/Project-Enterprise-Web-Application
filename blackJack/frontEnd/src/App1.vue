@@ -4,13 +4,30 @@
 </template>
 
 <script>
+
 import navBar from "@/components/NavBar.vue";
+import {SessionService} from "@/services/session-service";
+import {shallowReactive} from "vue";
+import CONFIG from '@/app-config.js'
+import {FetchInterceptor} from "@/services/fetch-interceptor";
 
 export default {
   name: "App",
   components: {
     // navBar,
   },
+  provide(){
+    this.theSessionService = shallowReactive(
+        new SessionService(CONFIG.BACKEND_URL+"/authentication", CONFIG.JWT_STORAGE_ITEM));
+    this.theFetchInterceptor = new FetchInterceptor(this.theSessionService, this.$router)
+    return{
+      sessionService: this.theSessionService
+    }
+  },
+  unmounted() {
+    console.log("App.mounted() has been called. ")
+    this.theFetchInterceptor.unregister();
+  }
 }
 </script>
 

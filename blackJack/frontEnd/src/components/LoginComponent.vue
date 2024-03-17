@@ -1,15 +1,16 @@
 <template>
 <div class="card-container">
   <h2>Welcome!</h2>
-  <form>
+  <form @submit.prevent="signIn">
     <div class="form-group">
       <label for="exampleInputEmail1">EMAIL</label>
-      <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter email">
+      <input v-model="email" type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter email">
     </div>
     <div class="form-group">
       <label for="exampleInputPassword1">PASSWORD</label>
-      <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Password">
+      <input v-model="password" type="password" class="form-control" id="exampleInputPassword1" placeholder="Password">
     </div>
+    <span>{{loggedIn}}</span>
     <div class="second-container">
       <router-link to="/sign-up">DON'T HAVE AN ACCOUNT? SIGN UP</router-link>
       <button type="submit" class="btn btn-primary">Login</button>
@@ -21,7 +22,38 @@
 
 <script>
 export default {
-  name: "LoginComponent"
+  name: "LoginComponent",
+  inject: ['sessionService'],
+  data() {
+    return {
+      email: "",
+      password: "",
+      loggedIn: ""
+    };
+  },
+  methods: {
+    async signIn() {
+      try {
+        if (!this.email || !this.password) {
+          this.loggedIn = "Please provide both email and password";
+          return;
+        }
+
+        const user = await this.sessionService.asyncSignIn(this.email, this.password);
+
+        if (user) {
+          // User is successfully signed in
+          this.$router.push("/profile")
+        } else {
+          // Clear the token if the login fails
+          this.loggedIn = "Could not authenticate with provided credentials";
+        }
+      } catch (error) {
+        console.error("Error signing in:", error);
+        this.loggedIn = "Sign-in failed";
+      }
+    },
+  }
 }
 </script>
 

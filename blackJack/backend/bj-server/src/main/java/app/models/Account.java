@@ -6,7 +6,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
+
 public class Account {
+
 
     private Long id;
     private String displayName;
@@ -14,14 +16,12 @@ public class Account {
     private String hashedPassword;
     private String role;
 
-    public Account(){
 
-    }
     public Account(Long id, String email, String hashedPassword, String role){
         this.id = id;
-        this.email = email;
         String[] parts = email.split("@");
         this.displayName = parts[0];
+        this.email = email;
         this.hashedPassword = hashedPassword;
         this.role = role;
     }
