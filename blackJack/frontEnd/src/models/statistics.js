@@ -8,7 +8,7 @@ export class Statistic {
     wins;
     gamesPlayed;
 
-    constructor(id, name, country, profilePicture, flag, wins, gamesPlayed) {
+    constructor(id, name ,country, profilePicture, flag, wins, gamesPlayed) {
         this.id = id;
         this.name = name;
         this.country = country;

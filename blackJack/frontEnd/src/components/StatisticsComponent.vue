@@ -88,7 +88,7 @@ export default {
   </div>
   <div class="card-container">
     <!--    <div class="card mb-3" v-for="statistic in statistics" :key="statistic.id">-->
-    <div class="card mb-3" v-for="statistic in paginatedData" :key="statistic.id">
+    <div class="card mb-3" v-for="statistic in paginatedData" :key="statistic.rank">
       <div class="row g-0 cardInfo">
         <div class="col-md-4 rightpadding">
           <div class="testAndImage">
