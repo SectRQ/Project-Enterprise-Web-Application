@@ -8,7 +8,7 @@ export class Statistic {
     wins;
     gamesPlayed;
 
-    constructor(id, name ,country, profilePicture, flag, wins, gamesPlayed) {
+    constructor(id, name, country, profilePicture, flag, wins, gamesPlayed) {
         this.id = id;
         this.name = name;
         this.country = country;
@@ -24,7 +24,12 @@ export class Statistic {
         const profilePicture = `https://source.unsplash.com/collection/${Math.floor(Math.random() * 2200000000)}/200x200`;
         const country = countries[Math.floor(Math.random() * countries.length)];
         const wins = Math.floor(Math.random() * 100);
-        const totalCredtis = Math.floor(Math.random() * 4500);
+        const totalplayed=wins+Math.floor(Math.random() * 100);
+        const loses =totalplayed-wins;
+        let totalCredtis = (wins * 175)-(loses*20);
+        if(totalCredtis<0){
+            totalCredtis=0;
+        }
         const flags = {
             "Nederland": "/flags/netherlands.png",
             "Belgie": "/flags/belgium.png",
