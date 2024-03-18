@@ -373,6 +373,14 @@ export default {
 }
 
 @media (max-width: 530px) {
+  .card {
+    margin-left: 30%;
+    width: 50%;
+  }
+  .input-group {
+    width: 50%;
+    margin-left: 30%;
+  }
   .img-fluid {
     margin-right: 150px;
     width: 250px;
@@ -464,6 +472,11 @@ export default {
   .card-body {
     margin-left: 8%;
     width: 140%;
+  }
+}
+@media (max-width: 1350px) {
+  .select {
+    margin-right: 100px;
   }
 }
 
