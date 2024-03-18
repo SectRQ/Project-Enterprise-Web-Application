@@ -37,7 +37,7 @@ export default {
       } else {
         filteredStatistics = this.statistics;
       }
-      if(this.selectedOption === 'Wins') {
+      if (this.selectedOption === 'Wins') {
         return filteredStatistics.sort((a, b) => b.wins - a.wins);
       } else {
         return filteredStatistics.sort((a, b) => b.gamesPlayed - a.gamesPlayed);
@@ -47,10 +47,18 @@ export default {
     paginatedData() {
       const start = (this.currentPage - 1) * this.perPage;
       const end = start + this.perPage;
-      return this.filteredCards.slice(start, end);
+      return this.rankedStatistics.slice(start, end);
     },
-  }
-  ,
+    rankedStatistics() {
+      let ranking = [];
+      for (let i = 0; i < this.filteredCards.length; i++) {
+        let statisticWithRank = Object.assign({}, this.filteredCards[i]);
+        statisticWithRank.rank = i + 1;
+        ranking.push(statisticWithRank);
+      }
+      return ranking;
+    }
+  },
 
   methods: {
     nextPage() {
@@ -92,7 +100,7 @@ export default {
       <div class="row g-0 cardInfo">
         <div class="col-md-4 rightpadding">
           <div class="testAndImage">
-            <div class="test">{{ statistic.id }}</div>
+            <div class="test">{{ statistic.rank }}</div>
             <img :src="statistic.profilePicture" class="img-fluid profileImg" alt="...">
           </div>
         </div>
@@ -128,6 +136,7 @@ export default {
   gap: 10%;
   margin-top: 5%;
 }
+
 .previous {
   background-color: #f8f9fa;
   border-color: #f8f9fa;
@@ -139,7 +148,8 @@ export default {
   margin-bottom: 5%;
 
 }
-.next{
+
+.next {
   background-color: #f8f9fa;
   border-color: #f8f9fa;
   color: black;
@@ -148,8 +158,16 @@ export default {
   width: 13rem;
   height: 3rem;
 }
-.previous:hover {      background-color: green;      color: white; }
-.next:hover {      background-color: green;      color: white; }
+
+.previous:hover {
+  background-color: green;
+  color: white;
+}
+
+.next:hover {
+  background-color: green;
+  color: white;
+}
 
 .filterInhoud {
   margin-left: 65%;
@@ -338,6 +356,7 @@ export default {
     margin-left: 25%;
     width: 70%;
   }
+
   .input-group {
     width: 60%;
     margin-left: 30%;
@@ -346,7 +365,8 @@ export default {
   .name, .wins, .credits {
     font-size: 1em;
   }
-  .buttonGroep{
+
+  .buttonGroep {
     width: 30%;
     margin-left: 35%;
   }
@@ -359,6 +379,18 @@ export default {
     height: 150px;
   }
 }
+
+@media (max-width: 760px) {
+  .previous {
+    margin-left: 80%;
+  }
+
+  .next {
+    margin-right: 10%;
+    width: 1000px;
+  }
+}
+
 
 @media (max-width: 930px) {
   .nameCountry {
