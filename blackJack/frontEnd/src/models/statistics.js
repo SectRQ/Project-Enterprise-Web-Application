@@ -7,8 +7,9 @@ export class Statistic {
     flag;
     wins;
     gamesPlayed;
+    rank;
 
-    constructor(id, name, country, profilePicture, flag, wins, gamesPlayed) {
+    constructor(id, name, country, profilePicture, flag, wins, gamesPlayed,rank=null) {
         this.id = id;
         this.name = name;
         this.country = country;
@@ -16,6 +17,8 @@ export class Statistic {
         this.flag = flag
         this.wins = wins;
         this.gamesPlayed = gamesPlayed;
+        this.rank=rank;
+
     }
 
     static createSampleStatistic(pId = 0) {
@@ -26,10 +29,10 @@ export class Statistic {
         const wins = Math.floor(Math.random() * 100);
         const totalplayed=wins+Math.floor(Math.random() * 100);
         const loses =totalplayed-wins;
-        let totalCredtis = (wins * 175)-(loses*20);
-        if(totalCredtis<0){
-            totalCredtis=0;
-        }
+
+        let totalCredtis = (wins * 15)-(loses*8);
+
+
         const flags = {
             "Nederland": "/flags/netherlands.png",
             "Belgie": "/flags/belgium.png",

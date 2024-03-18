@@ -5,7 +5,7 @@
   </div>
 
   <div class="button-container">
-    <router-link to="/sign-up"> <img src="../assets/play_button.png" alt="Play"></router-link>
+    <router-link to="/sign-up" class="ssss"> <img src="../assets/play_button.png" alt="Play"></router-link>
   </div>
 </template>
 
@@ -50,6 +50,33 @@ export default {
   cursor: pointer;
   top: 10%;
   margin: 30px; /* Adjust spacing between buttons */
+}
+@media (max-width: 866px) {
+  .title_black {
+    font-size: 6em;
+
+  }
+  .title_jack{
+    font-size: 6em;
+  }
+
+}
+@media (max-width: 686px) {
+  .title_black {
+    font-size: 4em;
+
+  }
+  .title_jack{
+    font-size: 4em;
+  }
+
+}
+
+@media (max-width: 320px) {
+ .ssss{
+   margin-top: 80%;
+ }
+
 }
 
 
