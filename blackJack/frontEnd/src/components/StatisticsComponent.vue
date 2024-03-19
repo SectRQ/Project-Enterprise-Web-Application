@@ -395,11 +395,7 @@ export default {
   .card {
     margin-left: 28%;
   }
-
-
 }
-
-
 
 @media (max-width: 760px) {
   .previous {
