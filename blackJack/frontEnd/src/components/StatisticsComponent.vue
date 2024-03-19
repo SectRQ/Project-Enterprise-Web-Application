@@ -98,7 +98,7 @@ export default {
     <!--    <div class="card mb-3" v-for="statistic in statistics" :key="statistic.id">-->
     <div class="card mb-3" v-for="statistic in paginatedData" :key="statistic.id">
       <div class="row g-0 cardInfo">
-        <div class="col-md-4 rightpadding">
+        <div class="col">
           <div class="testAndImage">
             <div class="test">{{ statistic.rank }}</div>
             <img :src="statistic.profilePicture" class="img-fluid profileImg" alt="...">
@@ -278,7 +278,7 @@ export default {
   width: 50%;
   margin-left: 1%;
   margin-right: 8%;
-  margin-top: 2%;
+  margin-top: 3%;
   border-radius: 25px;
 }
 
@@ -322,6 +322,25 @@ export default {
   margin-left: 2%;
   width: 140%;
 }
+.img-fluid {
+  width: 48%;
+  height:40%;
+  justify-content: center;
+}
+
+@media (max-width: 1520px) {
+  .img-fluid{
+    margin-top: 10%;
+  }
+}
+@media (max-width: 486px) {
+  .img-fluid{
+    width: 10%;
+    height: 10%;
+
+  }
+}
+
 
 @media (max-width: 768px) {
   .filterInhoud {
@@ -374,19 +393,13 @@ export default {
 
 @media (max-width: 530px) {
   .card {
-    margin-left: 30%;
-    width: 50%;
+    margin-left: 28%;
   }
-  .input-group {
-    width: 50%;
-    margin-left: 30%;
-  }
-  .img-fluid {
-    margin-right: 150px;
-    width: 250px;
-    height: 150px;
-  }
+
+
 }
+
+
 
 @media (max-width: 760px) {
   .previous {
