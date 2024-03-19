@@ -1,36 +1,6 @@
 <template>
   <navBar></navBar>
-  <!--  <div class="profile-page">-->
-  <!--    <div class="profile-information">-->
-  <!--    <div class="profile-header">-->
-  <!--      <div class="profile-image">-->
-  <!--        <img src="https://i.imgur.com/4F4945H.png" alt="Profile image">-->
-  <!--      </div>-->
-  <!--      <div class="profile-info">-->
-  <!--        <p class="text-decoration">Casiokir20</p>-->
-  <!--        <p  class="text-decoration">25</p>-->
-  <!--        <p  class="text-decoration">Turkiye</p>-->
-  <!--      <p  class="text-decoration">ali77@gmail.com</p>-->
-  <!--      </div>-->
-  <!--    </div>-->
-  <!--    <div class="profile-stats">-->
-  <!--      <div class="stat">-->
-  <!--        <p>Matches won</p>-->
-  <!--        <h3>131</h3>-->
-  <!--      </div>-->
-  <!--      <div class="stat">-->
-  <!--        <p>Credits</p>-->
-  <!--        <h3>$2750</h3>-->
-  <!--      </div>-->
-  <!--      <div class="stat">-->
-  <!--        <p>Matches loses</p>-->
-  <!--        <h3>19</h3>-->
-  <!--      </div>-->
-  <!--    </div>-->
-  <!--    </div>-->
-  <!--    <div class="profile-actions">-->
-  <!--    </div>-->
-  <!--  </div>-->
+  
   <div class="profile-page">
     <div class="profile-header">
       <div class="profile-image">
@@ -57,6 +27,8 @@
         <h3>200</h3>
       </div>
     </div>
+
+    <router-link  to="editProfile" class="editBtn">Edit Profile</router-link>
   </div>
 </template>
 
@@ -86,7 +58,7 @@ export default {
   gap: 10px;
   justify-content: center;
   background-image: url("../assets/achtergrond.jpg");
-  background-repeat: no-repeat;
+  background-repeat: repeat;
   background-size: 1200px;
 
 }
@@ -94,7 +66,7 @@ export default {
 .profile-header {
   display: flex;
   flex-direction: row;
-  width: 1000px;
+  width: 100%;
   justify-content: space-around;
   align-items: center;
 }
@@ -140,89 +112,69 @@ export default {
   color: white;
 }
 
+.editBtn{
+  text-decoration: none;
+  color: white;
+  border: 2px black solid;
+  border-radius: 5px;
+  background: black;
+  padding: 0 30px;
+  margin: 30px 0;
+}
 
-/*.profile-header {*/
-/*  display: flex;*/
-/*  width: 100%;*/
-/*  max-width: 800px;*/
-/*  align-items: center;*/
-/*  gap: 150px;*/
-/*}*/
 
-/*.profile-image {*/
-/*  margin-right: 20px;*/
-/*}*/
+/* Responsiveness */
 
-/*.profile-image img {*/
-/*  width: 300px;*/
-/*  height: 300px;*/
-/*  border-radius: 20%;*/
-/*}*/
+@media screen and (max-width: 600px) {
 
-/*.profile-info {*/
-/*  flex: 1;*/
-/*  text-align: left;*/
-/*}*/
 
-/*.profile-info h1 {*/
-/*  font-size: 24px;*/
-/*  margin-bottom: 5px;*/
-/*}*/
 
-/*.profile-info p {*/
-/*  margin-bottom: 5px;*/
-/*}*/
+  .profile-page{
+    height: 700px;
+  }
 
-/*.profile-info a {*/
-/*  color: #000;*/
-/*  text-decoration: none;*/
-/*}*/
+.profile-header{
+  display: flex;
+  flex-flow: column nowrap;
 
-/*.profile-stats {*/
-/*  display: flex;*/
-/*  width: 100%;*/
-/*  max-width: 800px;*/
-/*  margin-top: 20px;*/
-/*  background: black;*/
-/*}*/
+}
 
-/*.stat {*/
-/*  flex: 1;*/
-/*  text-align: center;*/
-/*  padding: 1px;*/
-/*  border: 3px solid black;*/
-/*  color: white;*/
-/*}*/
+  .profile-image img{
+    width: 150px;
+    height: 150px;
+    margin-bottom: 20px;
 
-/*.stat h1 {*/
-/*  font-size: 24px;*/
-/*  margin-bottom: 5px;*/
-/*}*/
+  }
 
-/*.profile-actions {*/
-/*  margin-top: 20px;*/
-/*}*/
+  .profile-stats{
+    display: flex;
+    flex-flow: column nowrap;
+  }
+  .stat{
+    margin-bottom: 5px;
+  }
 
-/*.profile-actions button {*/
-/*  padding: 10px 20px;*/
-/*  background-color: #000;*/
-/*  color: #fff;*/
-/*  border: none;*/
-/*  cursor: pointer;*/
-/*}*/
+  .editBtn{
+    margin: 0;
+  }
 
-/*.text-decoration{*/
-/*  border: 1px black solid;*/
-/*  border-radius: 5px;*/
-/*  background: black;*/
-/*  color: white;*/
-/*  max-width: 180px;*/
-/*  padding: 10px;*/
-/*}*/
+}
 
-/*.profile-information{*/
-/*  display: flex;*/
-/*  flex-direction: column;*/
-/*}*/
+@media screen and (min-width: 601px ) and (max-width: 870px){
+
+  .profile-header img{
+    width: 200px;
+    height: 200px;
+
+  }
+
+  .text-decoration{
+    width: 150px;
+  }
+}
+
+
+
+
 
 </style>

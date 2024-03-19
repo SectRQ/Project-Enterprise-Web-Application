@@ -75,7 +75,7 @@ export default {
   gap: 10px;
   justify-content: center;
   background-image: url("../assets/achtergrond.jpg");
-  background-repeat: no-repeat;
+  background-repeat: repeat;
   background-size: 1200px;
 
 
@@ -169,4 +169,58 @@ export default {
   flex-direction: column;
   justify-content: space-evenly;
 }
+
+
+/* Responsiveness */
+
+@media screen and (max-width: 600px) {
+  .profile-page{
+    height: 640px;
+  }
+
+  .profile-header{
+    display: flex;
+    flex-flow: column nowrap;
+
+  }
+
+  .overlay img{
+    width: 150px;
+    height: 150px;
+    margin-bottom: 20px;
+  }
+
+  .profile-actions{
+    display: flex;
+    flex-flow: column-reverse nowrap;
+    align-items: center;
+  }
+
+  cancel-button,
+  .save-button {
+    display: flex;
+    flex-flow: column nowrap;
+  }
+  .stat{
+    margin-bottom: 5px;
+  }
+
+}
+
+@media screen and (min-width: 601px ) and (max-width: 1270px){
+
+  .profile-header{
+    width: 250px;
+  }
+  .profile-header img{
+    width: 200px;
+    height: 200px;
+
+  }
+
+  .text-decoration{
+    width: 150px;
+  }
+}
+
 </style>
