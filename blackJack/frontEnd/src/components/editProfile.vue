@@ -11,7 +11,7 @@
         <input type="file" id="image-upload" ref="imageUpload" style="display: none;" @change="onFileChange">
         <div class="overlay" @click="openFileDialog">
           <img v-if="image" :src="image" alt="Image">
-          <img v-else src="../assets/image%204.png" alt="Placeholder Image">
+          <img v-else src="../assets/image_4.png" alt="Placeholder Image">
           <p>Klik hier om een afbeelding te uploaden</p>
         </div>
       </div>

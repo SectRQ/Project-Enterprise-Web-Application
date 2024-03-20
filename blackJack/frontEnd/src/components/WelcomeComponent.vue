@@ -5,7 +5,7 @@
   </div>
 
   <div class="button-container">
-    <router-link to="/sign-up" class="ssss"> <img src="../assets/play_button.png" alt="Play"></router-link>
+    <router-link to="/logout" class="ssss"> <img src="../assets/play_button.png" alt="Play"></router-link>
   </div>
 </template>
 
