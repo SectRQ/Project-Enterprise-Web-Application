@@ -1,4 +1,5 @@
 <template>
+  <navBar></navBar>
   <div class="container d-flex flex-column justify-content-between align-items-center vh-100">
     <!-- Dealer's Hand -->
     <div class="row justify-content-center" v-if="gameStarted">
@@ -73,6 +74,12 @@
         </div>
       </div>
     </div>
+    <!-- Result Display -->
+    <div class="row" v-if="gameOver">
+      <div class="col-md-12">
+        <h3>{{ result }}</h3>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -82,9 +89,11 @@
 
 <script>
 import Card from './PlayingCard.vue';
+import navBar from "@/components/NavBar.vue";
 
 export default {
   components: {
+    navBar,
     Card
   },
   data() {
@@ -221,7 +230,7 @@ export default {
   margin-bottom: 20px;
 }
 
-h1, h2, p {
+h1, h2, h3, p {
   color: white;
 }
 
