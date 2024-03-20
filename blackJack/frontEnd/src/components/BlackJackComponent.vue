@@ -1,43 +1,7 @@
 <template>
-  <navBar></navBar>
-  <div class="container d-flex flex-column justify-content-end align-items-start vh-100">
-    <div class="row" v-if="!gameStarted">
-      <div class="col-md-12 betBox">
-        <h1>Place Your Bet!</h1>
-        <div class="col-md-6">
-          <div class="row">
-            <div class="col-md-6">
-              <button class="btn btn-primary" @click="placeBet(50)">Bet 50</button>
-            </div>
-            <div class="col-md-6">
-              <button class="btn btn-primary" @click="placeBet(250)">Bet 250</button>
-            </div>
-            <div class="col-md-6">
-              <button class="btn btn-primary" @click="placeBet(500)">Bet 500</button>
-            </div>
-            <div class="col-md-6">
-              <button class="btn btn-primary" @click="placeBet(1000)">Bet 1000</button>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <button class="btn btn-primary" @click="dealCards" :disabled="!betPlaced || gameStarted">Deal cards</button>
-        </div>
-      </div>
-    </div>
-    <!-- Row for displaying cards and their values -->
-    <div class="row betBox" v-if="gameStarted">
-      <div class="col-md-6">
-        <h2>Your Hand</h2>
-        <div class="cards">
-          <div class="hand">
-            <Card v-for="(card, index) in playerHand" :key="index" :value="card.value" :suit="card.suit" />
-          </div>
-          <div>
-            <p>Total: {{ calculateHandValue(playerHand) }}</p>
-          </div>
-        </div>
-      </div>
+  <div class="container d-flex flex-column justify-content-between align-items-center vh-100">
+    <!-- Dealer's Hand -->
+    <div class="row justify-content-center" v-if="gameStarted">
       <div class="col-md-6">
         <h2>Dealer's Hand</h2>
         <div class="cards">
@@ -49,11 +13,57 @@
           </div>
         </div>
       </div>
-      <div class="col-md-12" v-if="gameOver">
-        <h2>{{ result }}</h2>
+    </div>
+
+    <!-- Player's Hand -->
+    <div class="row justify-content-center" v-if="gameStarted">
+      <div class="col-md-6">
+        <h2>Your Hand</h2>
+        <div class="cards">
+          <div class="hand">
+            <Card v-for="(card, index) in playerHand" :key="index" :value="card.value" :suit="card.suit" />
+          </div>
+          <div>
+            <p>Total: {{ calculateHandValue(playerHand) }}</p>
+          </div>
+        </div>
       </div>
+    </div>
+
+    <!-- Betting Section -->
+    <div class="row" v-if="!gameStarted">
+      <div class="col-md-12 betBox">
+        <div class="row">
+          <div class="col-md-6">
+            <h1>Place Your Bet!</h1>
+          </div>
+        </div>
+        <div class="row betButtons">
+          <div class="col-md-6">
+            <button class="btn btn-primary" @click="placeBet(50)">Bet 50</button>
+          </div>
+          <div class="col-md-6">
+            <button class="btn btn-primary" @click="placeBet(250)">Bet 250</button>
+          </div>
+          <div class="col-md-6">
+            <button class="btn btn-primary" @click="placeBet(500)">Bet 500</button>
+          </div>
+          <div class="col-md-6">
+            <button class="btn btn-primary" @click="placeBet(1000)">Bet 1000</button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-12">
+            <button class="btn btn-primary" @click="dealCards" :disabled="!betPlaced || gameStarted">Deal cards</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Controls -->
+    <div class="row" v-if="gameStarted && !gameOver">
       <div class="col-md-12">
-        <div class="row" v-if="gameStarted && !gameOver">
+        <div class="row">
           <div class="col-md-6">
             <button class="btn btn-primary" @click="hit">Hit</button>
           </div>
@@ -66,14 +76,16 @@
   </div>
 </template>
 
+
+
+
+
 <script>
 import Card from './PlayingCard.vue';
-import navBar from "@/components/NavBar.vue";
 
 export default {
   components: {
-    Card,
-    navBar
+    Card
   },
   data() {
     return {
@@ -191,6 +203,18 @@ export default {
 </script>
 
 <style scoped>
+.container {
+  position: relative;
+  height: 100vh;
+}
+
+.betBox {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  margin-bottom: 50px;
+}
+
 .cards {
   display: flex;
   justify-content: center;
@@ -213,4 +237,19 @@ h1, h2, p {
 .betBox {
   margin-bottom: 50px;
 }
+
+
+.betButtons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.betButtons .col-md-6 {
+  margin-bottom: 10px;
+}
 </style>
+
+
+
+
