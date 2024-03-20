@@ -6,10 +6,12 @@ import WelcomeComponent from "@/components/WelcomeComponent";
 import LoginComponent from "@/components/LoginComponent";
 import SignupComponent from "@/components/SignupComponent";
 import UnkownRoute from"@/components/pathNotFound.vue"
+import BlackJackComponent from "@/components/BlackJackComponent.vue";
 
 const routes = [
     {path:"/", redirect: "/home"},
     {path: '/statistics', component: StatisticsComponent,},
+    {path: "/play", component: BlackJackComponent},
     {path: '/profile', component: ProfilePage},
     {path: '/editProfile', component: editProfile},
     {path: '/home', component: WelcomeComponent},
