@@ -1,9 +1,9 @@
 <template>
   <div class="sidebar">
     <ul>
-      <li>
-        <router-link to="/home"><i class="bi bi-house-fill"></i></router-link>
-      </li>
+<!--      <li>-->
+<!--        <router-link to="/home"><i class="bi bi-house-fill"></i></router-link>-->
+<!--      </li>-->
       <li>
         <router-link to="/play"><i class="bi bi-play-fill"></i></router-link>
       </li>
@@ -62,7 +62,7 @@ li {
 }
 
 ul {
-  margin-top: 200%;
+  margin-top: 175%;
   margin-bottom: 330px;
   padding: 15%;
   list-style-type: none;
