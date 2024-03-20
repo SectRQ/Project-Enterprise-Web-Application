@@ -1,4 +1,5 @@
 <template>
+  <navBar></navBar>
   <div class="container d-flex flex-column justify-content-end align-items-start vh-100">
     <div class="row" v-if="!gameStarted">
       <div class="col-md-12 betBox">
@@ -67,10 +68,12 @@
 
 <script>
 import Card from './PlayingCard.vue';
+import navBar from "@/components/NavBar.vue";
 
 export default {
   components: {
-    Card
+    Card,
+    navBar
   },
   data() {
     return {
