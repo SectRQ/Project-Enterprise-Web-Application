@@ -1,5 +1,5 @@
 <template>
-  <div class="card-container">
+  <div class="container-fluid">
     <h2>Sign up</h2>
     <form>
       <div class="form-group">
@@ -47,9 +47,10 @@ h2{
 .form-group{
   margin: 30px;
 }
-.card-container{
+.container-fluid{
   text-align: center;
-  background-image: url('../assets/green-casino.jpg');
+  background-image: url('../assets/cardss.png') ,url('../assets/green-casino.jpg');
+  background-blend-mode: darken;
   position: fixed;
   top: 50%;
   left: 50%;
@@ -68,5 +69,19 @@ h2{
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+@media only screen and (max-width: 768px) {
+  .container-fluid{
+    background-size: 400%, auto;
+    box-shadow: none;
+    padding: 40px;
+    width: 100vw;
+    top: 15%;
+    left: 0;
+    margin: 0;
+    height: 65vh;
+    border-radius: 0;
+  }
 }
 </style>
