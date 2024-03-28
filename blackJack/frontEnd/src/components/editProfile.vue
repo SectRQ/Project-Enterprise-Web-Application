@@ -1,32 +1,37 @@
 <template>
-  <navBar></navBar>
-  <div class="profile-page">
-    <div class="profile-header">
-<!--      <div class="profile-image">-->
-<!--&lt;!&ndash;        <img src="../assets/Muhammad_Ali.jpg" alt="Profile image">&ndash;&gt;-->
+  <div>
+    <navBar></navBar>
+    <div class="profile-page">
+      <div class="profile-container">
+        <div class="profile-houder ">
+        <div class="image-upload">
+          <input type="file" id="image-upload" ref="imageUpload" style="display: none;" @change="onFileChange">
+          <label for="image-upload" class="overlay">
+            <img v-if="image" :src="image" alt="Profile image" class="profile-image">
+            <img v-else src="../assets/image%204.png" alt="Placeholder" class="profile-image">
+            <span class="upload-text ">Klik hier om afbeelding te uploaden</span>
+          </label>
+        </div>
 
-<!--        <input  input type="file" >-->
-<!--      </div>-->
-      <div class="image-upload">
-        <input type="file" id="image-upload" ref="imageUpload" style="display: none;" @change="onFileChange">
-        <div class="overlay" @click="openFileDialog">
-          <img v-if="image" :src="image" alt="Image">
-          <img v-else src="../assets/image_4.png" alt="Placeholder Image">
-          <p>Klik hier om een afbeelding te uploaden</p>
+          <div class="input-labels">
+            <span class="name label">Name: </span>
+            <span class="leeftijd label">Age: </span>
+            <span class="land label">Country: </span>
+            <span class="Email label">Email: </span>
+          </div>
+        <div class="profile-information">
+          <input type="text" class="text-input" placeholder="Ali99">
+          <input type="number" class="text-input" placeholder="45">
+          <input type="text" class="text-input" placeholder="Country">
+          <input type="email" class="text-input" placeholder="ali9@gmail.com">
+        </div>
+        </div>
+        <div class="white"></div>
+        <div class="profile-actions groen">
+          <button class="action-button cancel-button">Cancel</button>
+          <button class="action-button save-button">Save</button>
         </div>
       </div>
-
-
-      <div class="profile-information">
-        <input type="text" class="text-decoration" placeholder="Username">
-        <input type="number" class="text-decoration" placeholder="Age">
-        <input type="text" class="text-decoration" placeholder="Country">
-        <input type="email" class="text-decoration" placeholder="Email">
-      </div>
-    </div>
-    <div class="profile-actions">
-      <button class="cancel-button">Cancel</button>
-      <button class="save-button">Save</button>
     </div>
   </div>
 </template>
@@ -34,9 +39,8 @@
 <script>
 import navBar from "@/components/NavBar.vue";
 
-
 export default {
-  components: {navBar},
+  components: { navBar },
   name: "editProfile",
   data() {
     return {
@@ -63,164 +67,139 @@ export default {
 
 <style scoped>
 .profile-page {
-  margin: 50px auto;
+  padding: 20px;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  border: 4px black solid;
-  border-radius: 15px;
-  width: 60%;
-  height: 600px;
-  /*margin: auto;*/
-  gap: 10px;
   justify-content: center;
+  align-items: center;
+  min-height: 100vh;
   background-image: url("../assets/achtergrond.jpg");
   background-repeat: repeat;
-  background-size: 1200px;
-
-
+  background-size: 0px;
 }
 
-.profile-header {
-  display: flex;
-  width: 1000px;
-  align-items: center;
-  align-content: stretch;
-  justify-content: space-evenly;
-
-}
-
-.profile-image img {
-  width: 300px;
-  height: 300px;
-  border-radius: 20%;
-}
-
-.profile-actions {
-  display: flex;
-  justify-content: space-between; /* Updated */
+.profile-container {
   width: 100%;
-  margin-top: 100px;
+  max-width: 960px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  padding: 20px;
+}
+
+.profile-houder{
+  display: flex;
+  flex-flow: row nowrap;
   justify-content: space-evenly;
 
-
 }
 
-.cancel-button,
-.save-button {
-  padding: 10px 100px;
-  background-color: #000;
-  color: #fff;
-  border: none;
-  cursor: pointer;
-  border: 1px black solid;
-  border-radius: 5px;
-  background: black;
-  color: white;
-  width: 200px;
-  height: 25px;
+.label{
   display: flex;
-  justify-content: center;
-  margin-bottom: 10px;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  align-items: stretch;
+  align-content: stretch;
+  flex-wrap: nowrap;
+  margin: 25px;
+
 }
 
+.profile-actions{
+  display: flex;
+  flex-flow: row nowrap;
+}
+
+.overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.profile-image {
+  border-radius: 50%;
+  width: 210px;
+  height: 210px;
+  border: 4px solid white;
+  margin-bottom: 10px;
+
+}
+
+.upload-text {
+  color: #4CAF50;
+  text-align: center;
+  margin-top: 10px;
+}
 
 .profile-information {
   display: flex;
   flex-direction: column;
+  width: 25%;
 }
 
-.text-decoration {
-  border: 1px black solid;
+.text-input {
+  margin: 3px 0;
+  padding: 10px;
   border-radius: 5px;
-  background: black;
-  color: white;
-  width: 200px;
-  height: 25px;
-  display: flex;
-  justify-content: center;
-  margin-bottom: 20px;
-  
+  border: 1px solid #ccc;
 }
 
-.profile-stats {
+.profile-actions {
   display: flex;
-  width: 100%;
-  max-width: 800px;
-  margin-top: 20px;
-  background: black;
-  border: 3px solid black;
-  border-radius: 15px;
-}
-
-.stat {
-  flex: 1;
-  text-align: center;
-  padding: 1px;
-  color: white;
-}
-
-.overlay{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
+  margin-top: 30px;
   justify-content: space-evenly;
-}
-
-
-/* Responsiveness */
-
-@media screen and (max-width: 600px) {
-  .profile-page{
-    height: 640px;
-  }
-
-  .profile-header{
-    display: flex;
-    flex-flow: column nowrap;
-
-  }
-
-  .overlay img{
-    width: 150px;
-    height: 150px;
-    margin-bottom: 20px;
-  }
-
-  .profile-actions{
-    display: flex;
-    flex-flow: column-reverse nowrap;
-    align-items: center;
-  }
-
-  cancel-button,
-  .save-button {
-    display: flex;
-    flex-flow: column nowrap;
-  }
-  .stat{
-    margin-bottom: 5px;
-  }
 
 }
 
-@media screen and (min-width: 601px ) and (max-width: 1270px){
-
-  .profile-header{
-    width: 250px;
-  }
-  .profile-header img{
-    width: 200px;
-    height: 200px;
-
-  }
-
-  .text-decoration{
-    width: 150px;
-  }
+.action-button {
+  padding: 10px 30px;
+  border-radius: 5px;
+  border: none;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: background-color 0.3s;
 }
 
+.cancel-button {
+  background-color: #f44336;
+  color: white;
+}
+
+.save-button {
+  background-color: green;
+  color: white;
+}
+
+.cancel-button:hover,
+.save-button:hover {
+  opacity: 0.8;
+}
+.groen{
+  /*background-color: #4CAF50;*/
+}
+.white{
+  background: white;
+}
+
+@media (max-width: 768px) {
+  .profile-container {
+    width: 90%;
+  }
+
+  .overlay {
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: flex-start;
+
+  }
+
+  .profile-actions {
+    flex-direction: column;
+  }
+
+  .action-button {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}
 </style>
