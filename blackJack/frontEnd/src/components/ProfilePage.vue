@@ -1,180 +1,149 @@
 <template>
   <navBar></navBar>
-  
   <div class="profile-page">
-    <div class="profile-header">
-      <div class="profile-image">
-        <img src="../assets/Muhammad_Ali.jpg" alt="Profile image">
+    <div class="profile-container">
+      <div class="profile-header">
+        <div class="profile-image">
+          <img src="../assets/Muhammad_Ali.jpg" alt="Profile image">
+        </div>
+        <div class="profile-information">
+          <h2 class="username">{{ this.persoon.name  }}</h2>
+          <p class="user-detail">Age: {{this.persoon.age}}</p>
+          <p class="user-detail">Location: {{ this.persoon.country }}</p>
+          <p class="user-detail">Email: {{ this.persoon.email }}</p>
+        </div>
       </div>
-      <div class="profile-information">
-        <p class="text-decoration">CasinoKiller0229</p>
-        <p class="text-decoration">45</p>
-        <p class="text-decoration">Turkiye</p>
-        <p class="text-decoration">ali77@gmail.com</p>
+      <div class="profile-stats">
+        <div class="stat">
+          <p>Matches won</p>
+          <h3>131</h3>
+        </div>
+        <div class="stat">
+          <p>Credits</p>
+          <h3>$2750</h3>
+        </div>
+        <div class="stat">
+          <p>Total Games Played</p>
+          <h3>200</h3>
+        </div>
       </div>
-    </div>
-    <div class="profile-stats">
-      <div class="stat">
-        <p>Matches won</p>
-        <h3>131</h3>
-      </div>
-      <div class="stat">
-        <p>Credits</p>
-        <h3>$2750</h3>
-      </div>
-      <div class="stat">
-        <p>Total Games Played</p>
-        <h3>200</h3>
-      </div>
-    </div>
+      <router-link class="editBtn" tag="button" to="editProfile">Edit Profile</router-link>
 
-    <router-link  to="editProfile" class="editBtn">Edit Profile</router-link>
+    </div>
   </div>
 </template>
-
 <script>
 import navBar from "@/components/NavBar.vue";
-
 export default {
-  components: {navBar},
+  components: { navBar },
+  name: "ProfilePage",
+  data() {
+    return {
+      persoon: {
+        name: "Ali",
+        age: "45",
+        country: "Tukaye",
+        email: "ali77@gmail.com"
+      }
+    }
+  },
+  Methods(){
 
-  // eslint-disable-next-line vue/multi-word-component-names
-  name: "ProfilePage"
+  }
 }
+
 </script>
-
 <style scoped>
-
 .profile-page {
-  margin: 50px auto;
+  padding: 20px;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  border: 4px black solid;
-  border-radius: 15px;
-  width: 60%;
-  height: 600px;
-  /*margin: auto;*/
-  gap: 10px;
   justify-content: center;
+  align-items: center;
+  min-height: 100vh;
   background-image: url("../assets/achtergrond.jpg");
   background-repeat: repeat;
-  background-size: 1200px;
-
+  background-size: 0px;
 }
-
+.profile-container {
+  width: 100%;
+  max-width: 960px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
 .profile-header {
   display: flex;
-  flex-direction: row;
-  width: 100%;
-  justify-content: space-around;
+  background-color: #4CAF50;
+  color: white;
+  padding: 20px;
   align-items: center;
 }
-
 .profile-image img {
-  width: 300px;
-  height: 300px;
-  border-radius: 20%;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid white;
+  object-fit: cover;
 }
-
 .profile-information {
-  display: flex;
-  flex-direction: column;
+  margin-left: 20px;
 }
-
-.text-decoration {
-  border: 1px black solid;
-  border-radius: 5px;
-  background: black;
-  color: white;
-  width: 200px;
-  height: 25px;
-  display: flex;
-  justify-content: center;
-  margin-bottom: 20px;
-
+.username {
+  margin: 0;
+  font-size: 1.5em;
 }
-
+.user-detail {
+  margin: 5px 0;
+  font-size: 1em;
+}
 .profile-stats {
   display: flex;
-  width: 100%;
-  max-width: 800px;
-  margin-top: 20px;
-  background: black;
-  border: 3px solid black;
-  border-radius: 15px;
+  background: #f0f0f0;
+  padding: 20px;
 }
-
 .stat {
   flex: 1;
   text-align: center;
-  padding: 1px;
+}
+.stat h3 {
+  margin: 0;
+  color: #4CAF50;
+  font-size: 1.5em;
+}
+.editBtn {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  text-align: center;
+  background-color: #4CAF50;
   color: white;
+  border: none;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: background-color 0.3s;
 }
-
-.editBtn{
-  text-decoration: none;
-  color: white;
-  border: 2px black solid;
-  border-radius: 5px;
-  background: black;
-  padding: 0 30px;
-  margin: 30px 0;
+.editBtn:hover {
+  background-color: #367c39;
 }
-
-
-/* Responsiveness */
-
-@media screen and (max-width: 600px) {
-
-
-
-  .profile-page{
-    height: 700px;
+@media (max-width: 768px) {
+  .profile-header {
+    flex-direction: column;
+    text-align: center;
   }
-
-.profile-header{
-  display: flex;
-  flex-flow: column nowrap;
-
-}
-
-  .profile-image img{
-    width: 150px;
-    height: 150px;
-    margin-bottom: 20px;
-
+  .profile-image img {
+    margin-bottom: 15px;
   }
-
-  .profile-stats{
-    display: flex;
-    flex-flow: column nowrap;
-  }
-  .stat{
-    margin-bottom: 5px;
-  }
-
-  .editBtn{
-    margin: 0;
-  }
-
-}
-
-@media screen and (min-width: 601px ) and (max-width: 870px){
-
-  .profile-header img{
-    width: 200px;
-    height: 200px;
-
-  }
-
-  .text-decoration{
-    width: 150px;
+  .profile-information {
+    margin-left: 0;
   }
 }
-
-
-
-
-
+@media (max-width: 480px) {
+  .profile-stats {
+    flex-direction: column;
+  }
+  .stat {
+    padding: 10px 0;
+  }
+}
 </style>
