@@ -1,0 +1,132 @@
+<template>
+  <div>
+    <table class="joinable-games-table">
+      <thead>
+      <tr>
+        <th>Lobby Name</th>
+        <th>Players</th>
+        <th>open/closed</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr v-for="(game, index) in joinableGames" :key="index">
+        <td>{{ game.name }} Lobby</td>
+        <td>{{ game.players }}</td>
+        <td>
+          <button v-if="game.openOrClosed" @click="joinGame(index)" class="join-button">Join</button>
+          <button v-else @click="showPopup" class="join-button">🔒</button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+
+    <div v-if="showModal" class="modal">
+      <div class="modal-content">
+        <span class="close" @click="hidePopup">&times;</span>
+        <p>This game is private.</p>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+export default {
+  inject: ['lobbyAdaptor'],
+  data() {
+    return {
+      joinableGames: [],
+
+      showModal: false,
+    };
+  }, async created() {
+    this.joinableGames = await this.lobbyAdaptor.asyncFindAll();
+  },
+  methods: {
+    showPopup() {
+      // Show the pop-up when the button is clicked
+      this.showModal = true;
+    },
+    hidePopup() {
+      // Hide the pop-up when the close button is clicked
+      this.showModal = false;
+    },
+    joinGame(gameIndex) {
+      const game = this.joinableGames[gameIndex];
+      // Perform the action to join the game here
+      console.log("Joining game:", game.name);
+    },
+  },
+};
+</script>
+
+<style scoped>
+/* Styles for the component */
+
+.joinable-games-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.joinable-games-table th,
+.joinable-games-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+.joinable-games-table th {
+  color: #f2f2f2;
+}
+
+.join-button {
+  color: white;
+  font-size: 15px;
+  margin: 10px;
+  background-color: #1a713c;
+  border: 1px solid black;
+  width: 100px;
+  height: 30px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.joinable-games-table td button:hover {
+  background-color: #146f36;
+}
+
+/* Modal styles */
+.modal {
+  display: block;
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black overlay */
+}
+
+.modal-content {
+  background-color: #fefefe;
+  margin: 15% auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%;
+  border-radius: 5px;
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+</style>

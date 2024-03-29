@@ -1,5 +1,4 @@
 <template>
-<!--  <navBar></navBar>-->
   <RouterView></RouterView>
 </template>
 
@@ -10,6 +9,7 @@ import {SessionService} from "@/services/session-service";
 import {shallowReactive} from "vue";
 import CONFIG from '@/app-config.js'
 import {FetchInterceptor} from "@/services/fetch-interceptor";
+import {lobbyAdaptor} from "@/services/lobbyAdaptor";
 
 export default {
   name: "App",
@@ -21,6 +21,8 @@ export default {
         new SessionService(CONFIG.BACKEND_URL+"/authentication", CONFIG.JWT_STORAGE_ITEM));
     this.theFetchInterceptor = new FetchInterceptor(this.theSessionService, this.$router)
     return{
+      lobbyAdaptor: new lobbyAdaptor(CONFIG.BACKEND_URL + "/lobby")
+      ,
       sessionService: this.theSessionService
     }
   },
