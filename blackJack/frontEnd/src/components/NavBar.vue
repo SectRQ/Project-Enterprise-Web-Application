@@ -1,20 +1,25 @@
 <template>
   <div class="sidebar">
     <ul>
-<!--      <li>-->
-<!--        <router-link to="/home"><i class="bi bi-house-fill"></i></router-link>-->
-<!--      </li>-->
-      <li>
-        <router-link to="/play"><i class="bi bi-play-fill"></i></router-link>
+      <li :class="{ active: $route.path === '/gamelandingpage' }">
+        <router-link to="/gamelandingpage">
+          <i class="bi bi-play-fill"></i>
+        </router-link>
       </li>
-      <li>
-        <router-link to="/profile"><i class="bi bi-person-fill"></i></router-link>
+      <li :class="{ active: $route.path === '/profile' }">
+        <router-link to="/profile">
+          <i class="bi bi-person-fill"></i>
+        </router-link>
       </li>
-      <li>
-        <router-link to="/statistics"><i class="bi bi-bar-chart-fill"></i></router-link>
+      <li :class="{ active: $route.path === '/statistics' }">
+        <router-link to="/statistics">
+          <i class="bi bi-bar-chart-fill"></i>
+        </router-link>
       </li>
-      <li>
-        <router-link to="/settings"><i class="bi bi-gear-fill"></i></router-link>
+      <li :class="{ active: $route.path === '/settings' }">
+        <router-link to="/settings">
+          <i class="bi bi-gear-fill"></i>
+        </router-link>
       </li>
     </ul>
     <div class="login-holder">
@@ -30,7 +35,10 @@ export default {
 </script>
 
 <style scoped>
-
+.active {
+  /* Your active state styles */
+  color: #007bff; /* Change the color to your active color */
+}
 .bi {
   font-size: 30px;
   color: #777777;
@@ -63,7 +71,7 @@ li {
 
 ul {
   margin-top: 175%;
-  margin-bottom: 330px;
+  margin-bottom: 150%;
   padding: 15%;
   list-style-type: none;
 }

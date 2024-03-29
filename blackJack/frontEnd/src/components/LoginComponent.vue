@@ -43,7 +43,7 @@ export default {
 
         if (user) {
           // User is successfully signed in
-          this.$router.push("/profile")
+          this.$router.push("/gamelandingpage")
         } else {
           // Clear the token if the login fails
           this.loggedIn = "Could not authenticate with provided credentials";

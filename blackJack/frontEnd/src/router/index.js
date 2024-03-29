@@ -6,8 +6,9 @@ import WelcomeComponent from "@/components/WelcomeComponent";
 import LoginComponent from "@/components/LoginComponent";
 import SignupComponent from "@/components/SignupComponent";
 import UnkownRoute from"@/components/pathNotFound.vue"
+import GameLandingPage from "@/components/gameLandingPage.vue";
 import BlackJackComponent from "@/components/BlackJackComponent.vue";
-
+import Lobby from "@/components/lobby.vue";
 const routes = [
     {path:"/", redirect: "/home"},
     {path: '/statistics', component: StatisticsComponent,},
@@ -17,6 +18,8 @@ const routes = [
     {path: '/home', component: WelcomeComponent},
     {path: '/logout', component: LoginComponent},
     {path: '/sign-up', component: SignupComponent},
+    {path: '/lobby',component: Lobby},
+    {path: '/gamelandingpage',component: GameLandingPage},
     {path: '/:notFound(.*)', component: UnkownRoute}
 
 ];
