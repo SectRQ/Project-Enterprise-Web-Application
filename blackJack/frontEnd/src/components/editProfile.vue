@@ -8,7 +8,7 @@
           <input type="file" id="image-upload" ref="imageUpload" style="display: none;" @change="onFileChange">
           <label for="image-upload" class="overlay">
             <img v-if="image" :src="image" alt="Profile image" class="profile-image">
-            <img v-else src="../assets/image%204.png" alt="Placeholder" class="profile-image">
+            <img v-else src="../assets/image_4.png" alt="Placeholder" class="profile-image">
             <span class="upload-text ">Klik hier om afbeelding te uploaden</span>
           </label>
         </div>
