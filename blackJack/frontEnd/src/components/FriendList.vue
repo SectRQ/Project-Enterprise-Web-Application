@@ -1,6 +1,13 @@
 <template>
   <NavBar></NavBar>
-  <div class="card mb-3" v-for="friend in friends" :key="friend.id">
+  <h2 class="title">Your Friends</h2>
+  <div class="inputContainer">
+    <div class="input-group mb-3">
+      <input type="text" class="form-control" placeholder="Search for a player" aria-label="Search for a player"
+             aria-describedby="button-addon2" v-model="search">
+    </div>
+  </div>
+  <div class="card mb-3" v-for="friend in filteredFriends" :key="friend.id">
     <div class="row g-0 cardInfo">
       <div class="col">
         <!--        <div class="testAndImage">-->
@@ -42,16 +49,31 @@ export default {
 
   data() {
     return {
-      friends: [],
-      currentAccountId: 1,
-      currentAccount: null,
-      currentPage: 1,
-      perPage: 10,
-    };
+      search: '',
+      friends:
+          [],
+      currentAccountId:
+          1,
+      currentAccount:
+          null,
+      currentPage:
+          1,
+      perPage:
+          10,
+    }
+        ;
   },
   async created() {
     this.currentAccount = await this.accountAdaptor.asyncFindById(this.currentAccountId);
     this.friends = this.currentAccount.friends;
+  }, computed: {
+    filteredFriends() {
+      const lowerCaseSearch = this.search.toLowerCase();
+      return this.friends.filter((friend) => {
+        return friend.displayName.toLowerCase().includes(lowerCaseSearch);
+      });
+    }
+
   },
   methods: {
     nextPage() {
@@ -73,6 +95,87 @@ export default {
 };
 </script>
 <style scoped>
+.buttonGroep {
+  display: flex;
+  justify-content: center;
+  gap: 10%;
+  margin-top: 5%;
+}
+
+
+.previous {
+  background-color: #f8f9fa;
+  border-color: #f8f9fa;
+  color: black;
+  font-weight: bold;
+  border-radius: 100px;
+  width: 13rem;
+  height: 3rem;
+  margin-bottom: 5%;
+
+}
+
+.next {
+  background-color: #f8f9fa;
+  border-color: #f8f9fa;
+  color: black;
+  font-weight: bold;
+  border-radius: 100px;
+  width: 13rem;
+  height: 3rem;
+}
+
+.previous:hover {
+  background-color: green;
+  color: white;
+}
+
+.next:hover {
+  background-color: green;
+  color: white;
+}
+
+.filterInhoud {
+  margin-left: 65%;
+  margin-top: 30%;
+  margin-right: 10%;
+  font-size: 35px;
+  text-align: center;
+}
+
+.filter {
+  float: right;
+  margin-top: 3%;
+  margin-left: 10%;
+  margin-right: 10%;
+}
+
+.select {
+  background-color: #f8f9fa;
+  border-color: #f8f9fa;
+  color: black;
+  font-weight: bold;
+  border-radius: 100px;
+  width: 13rem;
+  height: 3rem;
+}
+
+.inputContainer {
+  width: 30%;
+  height: 30%;
+  margin-left: 37.5%;
+  margin-top: 5%;
+}
+
+.input-group {
+  height: 50px;
+}
+
+#button {
+  color: white;
+  background-color: green;
+  border-color: blue;
+}
 
 .flag {
   width: 70%;
@@ -87,7 +190,12 @@ export default {
   display: flex;
   gap: 5%;
 }
-
+.title {
+  color: white;
+  text-align: center;
+  font-size: 2em;
+  margin-top: 20px;
+}
 .card {
   background-image: url('../assets/achtergrond.jpg');
   margin-top: 2%;
@@ -284,6 +392,7 @@ export default {
     width: 140%;
   }
 }
+
 @media (max-width: 1350px) {
   .select {
     margin-right: 100px;

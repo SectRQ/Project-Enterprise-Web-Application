@@ -1,5 +1,8 @@
 <template>
   <div class="sidebar">
+    <div class="iconHolder">
+      <img src="../assets/icon.png" alt="">
+    </div>
     <ul>
       <li :class="{ active: $route.path === '/gamelandingpage' }">
         <router-link to="/gamelandingpage">
@@ -75,12 +78,20 @@ li {
 }
 
 ul {
-  margin-top: 125%;
   padding: 15%;
   list-style-type: none;
 }
 .login-holder{
-  margin-top: 60%;
+  margin-top: 20%;
 }
-
+.iconHolder{
+  margin-left: 13%;
+  margin-top: 40%;
+  width: 100px;
+  height: 100px;
+}
+img{
+  width: 65%;
+  height: 65%;
+}
 </style>
