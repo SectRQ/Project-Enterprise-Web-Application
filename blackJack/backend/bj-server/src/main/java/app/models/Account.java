@@ -1,9 +1,13 @@
 package app.models;
 
+import com.fasterxml.jackson.annotation.JsonView;
 import jakarta.persistence.*;
+
+import java.util.Set;
 
 @Entity
 public class Account {
+    @JsonView({ViewClasses.Summary.class})
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
     private Long id;
@@ -14,6 +18,14 @@ public class Account {
 
     @ManyToOne
     private Lobby lobby;
+    @ManyToMany
+    @JoinTable(
+            name = "account_friends",
+            joinColumns = @JoinColumn(name = "account_id"),
+            inverseJoinColumns = @JoinColumn(name = "friend_id")
+    )
+    @JsonView({ViewClasses.Summary.class})
+    private Set<Account> friends;
 
     public Account() {
 
@@ -28,6 +40,13 @@ public class Account {
         this.role = role;
     }
 
+    public Set<Account> getFriends() {
+        return friends;
+    }
+
+    public void setFriends(Set<Account> friends) {
+        this.friends = friends;
+    }
 
     public Lobby getLobby() {
         return lobby;

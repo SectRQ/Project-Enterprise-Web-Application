@@ -11,6 +11,11 @@
           <i class="bi bi-person-fill"></i>
         </router-link>
       </li>
+      <li :class="{ active: $route.path === '/friendList' }">
+        <router-link to="/friendList">
+          <i class="bi bi-people-fill"></i>
+        </router-link>
+      </li>
       <li :class="{ active: $route.path === '/statistics' }">
         <router-link to="/statistics">
           <i class="bi bi-bar-chart-fill"></i>
@@ -70,10 +75,12 @@ li {
 }
 
 ul {
-  margin-top: 175%;
-  margin-bottom: 150%;
+  margin-top: 125%;
   padding: 15%;
   list-style-type: none;
+}
+.login-holder{
+  margin-top: 60%;
 }
 
 </style>

@@ -1,5 +1,6 @@
 package app.models;
 
+import com.fasterxml.jackson.annotation.JsonView;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -19,12 +20,14 @@ import java.util.Set;
 public class Lobby {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
+    @JsonView({ViewClasses.Summary.class})
     private Long id;
-
+    @JsonView({ViewClasses.Summary.class})
     private String name;
 
    private boolean openOrClosed;
     @OneToMany(mappedBy = "lobby" ,cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JsonView({ViewClasses.Summary.class})
     private Set<Account> members;
     private int players;
 

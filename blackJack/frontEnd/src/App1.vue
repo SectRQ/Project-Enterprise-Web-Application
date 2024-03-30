@@ -10,18 +10,20 @@ import {shallowReactive} from "vue";
 import CONFIG from '@/app-config.js'
 import {FetchInterceptor} from "@/services/fetch-interceptor";
 import {lobbyAdaptor} from "@/services/lobbyAdaptor";
+import {accountAdaptor} from "@/services/accountAdaptor";
 
 export default {
   name: "App",
   components: {
     // navBar,
   },
-  provide(){
+  provide() {
     this.theSessionService = shallowReactive(
-        new SessionService(CONFIG.BACKEND_URL+"/authentication", CONFIG.JWT_STORAGE_ITEM));
+        new SessionService(CONFIG.BACKEND_URL + "/authentication", CONFIG.JWT_STORAGE_ITEM));
     this.theFetchInterceptor = new FetchInterceptor(this.theSessionService, this.$router)
-    return{
+    return {
       lobbyAdaptor: new lobbyAdaptor(CONFIG.BACKEND_URL + "/lobby")
+      , accountAdaptor: new accountAdaptor(CONFIG.BACKEND_URL + "/account")
       ,
       sessionService: this.theSessionService
     }

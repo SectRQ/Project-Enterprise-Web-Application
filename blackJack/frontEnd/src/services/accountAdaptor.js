@@ -1,0 +1,143 @@
+export class accountAdaptor {
+    resourcesUrl;
+
+    constructor(resourcesUrl) {
+        this.resourcesUrl = resourcesUrl;
+        console.log("Created accountAdaptor for " + resourcesUrl)
+    }
+
+    async fetchJson(url, options = null) {
+        try {
+            let response = await fetch(url, options);
+
+            if (response.ok) {
+                return await response.json();
+            } else {
+                console.error("Error response:", response.status, response.statusText);
+                const responseBody = !response.bodyUsed ? await response.text() : "";
+                console.error("Response body:", responseBody);
+                return null;
+            }
+        } catch (error) {
+            console.error("Fetch error:", error);
+            return null;
+        }
+    }
+
+
+    async asyncFindAll() {
+        return await this.fetchJson(this.resourcesUrl + "/getAccounts")
+    }
+
+    async asyncFindById(id) {
+        console.log('found (' + id + ')...');
+        console.log('resourcesUrl:', this.resourcesUrl);
+
+
+        try {
+            const accountData = await this.fetchJson(this.resourcesUrl + "/getOneAccount/" + id);
+
+            if (!accountData) {
+                console.error(`No account found with ID ${id}`);
+                return null;
+            }
+
+            return accountData
+        } catch (error) {
+            console.error(`Error fetching Account with ID ${id}:`, error);
+            return null; // Handle the error by returning null or another default value
+        }
+    }
+
+    async asyncSave(lobby) {
+        try {
+            const url = this.resourcesUrl + "/makeLobby";
+
+            const response = await fetch(url, {
+                method: 'POST', // Use POST method for creating a new lobby
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(lobby),
+            });
+
+            if (!response.ok) {
+                throw new Error(`Failed to save. Status: ${response.status}`);
+            }
+
+            // Check if response body is not empty before parsing as JSON
+            const responseBody = await response.text();
+            if (!responseBody.trim()) {
+                return null; // Return null if the response body is empty
+            }
+
+            // Map JSON object to an instance of the Offer class
+            return JSON.parse(responseBody);
+        } catch (e) {
+            console.error(e);
+            throw e; // Make sure to rethrow the error
+        }
+    }
+
+    async asyncUpdate(lobby) {
+        try {
+            let url;
+
+            // If the offer ID is not 0, it means it's an existing offer
+            url = this.resourcesUrl + "/updateOffer/" + lobby.id;
+
+
+            const response = await fetch(url, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(lobby),
+            });
+
+            if (!response.ok) {
+                throw new Error(`Failed to save/update offer. Status: ${response.status}`);
+            }
+
+            // Check if response body is not empty before parsing as JSON
+            const responseBody = await response.text();
+            if (!responseBody.trim()) {
+                return null; // Return null if the response body is empty
+            }
+
+            // Map JSON object to an instance of the Offer class
+            return JSON.parse(responseBody);
+        } catch (e) {
+            console.error(e);
+            throw e; // Make sure to rethrow the error
+        }
+    }
+
+    async asyncDeleteById(id) {
+        try {
+            const response = await fetch(this.resourcesUrl + "/deleteLobby/" + id, {
+                method: 'DELETE'
+            });
+
+            if (!response.ok) {
+                console.error("Error deleting offer:", response.status, response.statusText);
+                return {success: false, message: `Failed to delete lobby. Status: ${response.status}`};
+            }
+
+            // Check if response body is not empty before parsing as JSON
+            const responseBody = await response.text();
+            if (responseBody) {
+                return JSON.parse(responseBody);
+            }
+
+            // If response body is empty, return a success message or another appropriate value
+            return {success: true, message: "lobby deleted successfully."};
+        } catch (error) {
+            console.error("Error deleting offer:", error);
+            throw error;
+        }
+    }
+
+}
+
+

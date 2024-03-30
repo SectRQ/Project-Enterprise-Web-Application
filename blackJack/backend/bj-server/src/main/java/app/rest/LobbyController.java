@@ -20,7 +20,8 @@ public class LobbyController {
 
     @Autowired
     private EntityRepository<Lobby> lobbyRepository;
-
+    @Autowired
+    private EntityRepository<Account> accountEntityRepository;
 
     @GetMapping(path = "getOneLobby/{id}", produces = "application/json")
     public ResponseEntity<Lobby> getOneLobby(@PathVariable() long id) {
@@ -34,10 +35,11 @@ public class LobbyController {
     }
 
     @Transactional
-    @PutMapping("/{lobbyId}/addMember")
-    public ResponseEntity<Lobby> addMemberToLobby(@PathVariable Long lobbyId, @RequestBody Account account) {
+    @PostMapping("/{lobbyId}/addMember/{accountId}")
+    public ResponseEntity<Lobby> addMemberToLobby(@PathVariable Long lobbyId, @PathVariable Long accountId) {
         // Retrieve the lobby from the repository
         Lobby existingLobby = lobbyRepository.findById(lobbyId);
+        Account account=accountEntityRepository.findById(accountId);
 
         if (existingLobby != null) {
 

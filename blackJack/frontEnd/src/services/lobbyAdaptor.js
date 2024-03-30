@@ -3,7 +3,7 @@ export class lobbyAdaptor {
 
     constructor(resourcesUrl) {
         this.resourcesUrl = resourcesUrl;
-        console.log("Created OffersAdaptor for " + resourcesUrl)
+        console.log("Created lobbyAdaptor for " + resourcesUrl)
     }
 
     async fetchJson(url, options = null) {
