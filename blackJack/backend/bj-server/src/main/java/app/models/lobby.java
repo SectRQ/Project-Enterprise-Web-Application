@@ -2,7 +2,10 @@ package app.models;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+
 @NamedQueries({
 
         @NamedQuery(name = "Offer_find_by_status",
@@ -21,19 +24,21 @@ public class Lobby {
     private String name;
 
    private boolean openOrClosed;
-//    @OneToMany(mappedBy = "lobby")
-//    private List<Account> players;
+    @OneToMany(mappedBy = "lobby" ,cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private Set<Account> members;
     private int players;
+
     public Lobby() {
-        // Default constructor required by JPA
     }
 
-    public Lobby(Long id, String name, boolean openOrClosed, int players) {
+    public Lobby(Long id, String name, boolean openOrClosed, Set<Account> members, int players) {
         this.id = id;
         this.name = name;
-        this.openOrClosed=openOrClosed;
+        this.openOrClosed = openOrClosed;
+        this.members = members;
         this.players = players;
     }
+
 
     public int getPlayers() {
         return players;
@@ -41,6 +46,14 @@ public class Lobby {
 
     public void setPlayers(int players) {
         this.players = players;
+    }
+
+    public Set<Account> getMembers() {
+        return members;
+    }
+
+    public void setMembers(Set<Account> members) {
+        this.members = members;
     }
 
     public boolean isOpenOrClosed() {
@@ -68,11 +81,4 @@ public class Lobby {
     }
 
 
-//    public List<Account> getPlayers() {
-//        return players;
-//    }
-//
-//    public void setPlayers(List<Account> players) {
-//        this.players = players;
-//    }
 }

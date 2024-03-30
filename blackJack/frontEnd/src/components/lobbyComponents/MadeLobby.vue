@@ -1,10 +1,11 @@
 <template>
-  <div v-if="selectedTab === 'yourLobby'">
+  <div v-if="lobby">
     <div class="member-section">
+      <h1>lobby name:{{ lobby.name }}</h1>
       <h5>Members:</h5>
       <ul class="member-list">
-        <li v-for="slot in lobby.capacity" :key="slot" class="member">
-          <template v-if="lobby.members.length >= slot">
+        <li v-for="slot in lobby.players" :key="slot" class="member">
+          <template v-if="lobby.players.length >= slot">
             {{ lobby.members[slot - 1].name }}
             <button @click="removeMember(slot - 1)" class="delete-button">❌</button>
           </template>
@@ -32,22 +33,18 @@
 
 <script>
 export default {
+  props: {
+    lobby: Object // Define the lobby prop
+  },
   data() {
     return {
-      selectedTab: 'yourLobby',
       selectedSlot: null,
       friends: [
-        { id: 1, name: "Friend 1" },
-        { id: 2, name: "Friend 2" },
-        { id: 3, name: "Friend 3" },
+        {id: 1, name: "Friend 1"},
+        {id: 2, name: "Friend 2"},
+        {id: 3, name: "Friend 3"},
       ],
-      lobby: {
-        capacity: 5, // Example capacity
-        members: [
-          { id: 1, name: "Player 1" },
-          { id: 2, name: "Player 2" },
-        ]
-      }
+
     };
   },
   methods: {

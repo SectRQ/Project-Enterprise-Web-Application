@@ -1,29 +1,40 @@
 package app.models;
 
-import javax.annotation.processing.Generated;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
-
+@Entity
 public class Account {
-
-
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
     private Long id;
     private String displayName;
     private String email;
     private String hashedPassword;
     private String role;
 
+    @ManyToOne
+    private Lobby lobby;
+
+    public Account() {
+
+    }
 
     public Account(Long id, String email, String hashedPassword, String role){
         this.id = id;
+        this.email = email;
         String[] parts = email.split("@");
         this.displayName = parts[0];
-        this.email = email;
         this.hashedPassword = hashedPassword;
         this.role = role;
+    }
+
+
+    public Lobby getLobby() {
+        return lobby;
+    }
+
+    public void setLobby(Lobby lobby) {
+        this.lobby = lobby;
     }
 
     public long getId() {

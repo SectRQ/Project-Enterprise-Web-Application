@@ -14,7 +14,8 @@
       <button @click="addNewLobby" type="submit">Create Lobby</button>
     </form>
   </div>
-  <MadeLobby v-else></MadeLobby>
+  <MadeLobby v-if="!showNewLobbyForm" :lobby="lobby" ></MadeLobby>
+
 </template>
 
 <script>
@@ -27,7 +28,8 @@ export default {
     return {
       selectedTab: '',
       showNewLobbyForm: true, // Initially show the form
-      newLobby: {name: '', open: false},
+      lobby: null, // Initialize createdLobby to null
+      newLobby: { name: '', openOrClosed: false, players: null ,members:[] }, // Set openOrClosed to false initially
     };
 
   },
@@ -35,8 +37,7 @@ export default {
   methods: {
     async addNewLobby() {
       await this.lobbyAdaptor.asyncSave(this.newLobby);
-      console.log('New Lobby:', this.newLobby);
-      // Reset the form after submission
+      this.lobby = this.newLobby;
       this.resetForm();
     },
     resetForm() {
@@ -85,11 +86,14 @@ export default {
 }
 
 .new-lobby-form button {
-  background-color: #007bff;
-  color: #fff;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 4px;
+  color: white;
+  font-size: 15px;
+  margin: 10px;
+  background-color: #1a713c;
+  border: 1px solid black;
+  width: 200px;
+  height: 30px;
+  border-radius: 5px;
   cursor: pointer;
   transition: background-color 0.3s ease;
 }

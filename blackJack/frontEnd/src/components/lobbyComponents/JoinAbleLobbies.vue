@@ -11,7 +11,7 @@
       <tbody>
       <tr v-for="(game, index) in joinableGames" :key="index">
         <td>{{ game.name }} Lobby</td>
-        <td>{{ game.players }}</td>
+        <td>{{ game.members.length}}/{{ game.players }}</td>
         <td>
           <button v-if="game.openOrClosed" @click="joinGame(index)" class="join-button">Join</button>
           <button v-else @click="showPopup" class="join-button">🔒</button>
@@ -40,6 +40,12 @@ export default {
     };
   }, async created() {
     this.joinableGames = await this.lobbyAdaptor.asyncFindAll();
+    // for (let i = 0; i < this.joinableGames.length; i++) {
+    //   this.joinableGames[i].members = this.joinableGames[i].members.length;
+    // }
+    // this.joinableGames.forEach(game => {
+    //   this.$set(game, 'members', game.members.length);
+    // });
   },
   methods: {
     showPopup() {
