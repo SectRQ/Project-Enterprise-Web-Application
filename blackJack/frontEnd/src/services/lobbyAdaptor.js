@@ -1,9 +1,12 @@
+
 export class lobbyAdaptor {
     resourcesUrl;
 
-    constructor(resourcesUrl) {
+    constructor(resourcesUrl,accountAdaptor) {
         this.resourcesUrl = resourcesUrl;
-        console.log("Created lobbyAdaptor for " + resourcesUrl)
+        this.accountAdaptor = accountAdaptor; // Assign the accountAdaptor instance
+
+        console.log("Created lobbyAdaptor for " + resourcesUrl);
     }
 
     async fetchJson(url, options = null) {
@@ -24,15 +27,13 @@ export class lobbyAdaptor {
         }
     }
 
-
     async asyncFindAll() {
-        return await this.fetchJson(this.resourcesUrl + "/getLobbies")
+        return await this.fetchJson(this.resourcesUrl + "/getLobbies");
     }
 
     async asyncFindById(id) {
         console.log('found (' + id + ')...');
         console.log('resourcesUrl:', this.resourcesUrl);
-
 
         try {
             const offerData = await this.fetchJson(this.resourcesUrl + "/getOneLobby/" + id);
@@ -42,10 +43,39 @@ export class lobbyAdaptor {
                 return null;
             }
 
-            return offerData
+            return offerData;
         } catch (error) {
             console.error(`Error fetching offer with ID ${id}:`, error);
             return null; // Handle the error by returning null or another default value
+        }
+    }
+
+    async asyncAddMemberToLobby(lobbyId, accountId) {
+        try {
+            // Fetch the lobby by its ID
+            const lobby = await this.asyncFindById(lobbyId);
+
+            if (!lobby) {
+                console.error(`No lobby found with ID ${lobbyId}`);
+                return null;
+            }
+           console.log(this)
+
+            // Fetch the account by its ID
+            const  account = await this.accountAdaptor.asyncFindById(accountId);
+            if (!account) {
+                console.error(`No account found with ID ${accountId}`);
+                return null;
+            }
+
+            // Add the account object to the lobby's members Set
+            lobby.members.add(account);
+
+            // Call asyncUpdate to save the updated lobby
+            return await this.asyncUpdate(lobby);
+        } catch (error) {
+            console.error(`Error adding member to lobby with ID ${lobbyId}:`, error);
+            throw error;
         }
     }
 
@@ -65,14 +95,12 @@ export class lobbyAdaptor {
                 throw new Error(`Failed to save. Status: ${response.status}`);
             }
 
-            // Check if response body is not empty before parsing as JSON
-            const responseBody = await response.text();
-            if (!responseBody.trim()) {
-                return null; // Return null if the response body is empty
-            }
+            // Parse response body to extract the ID of the newly created lobby
+            const responseBody = await response.json();
+            // Update the lobby object with the returned ID
+            lobby.id = responseBody.id;
 
-            // Map JSON object to an instance of the Offer class
-            return JSON.parse(responseBody);
+            return lobby; // Return the updated lobby object
         } catch (e) {
             console.error(e);
             throw e; // Make sure to rethrow the error
@@ -85,7 +113,6 @@ export class lobbyAdaptor {
 
             // If the offer ID is not 0, it means it's an existing offer
             url = this.resourcesUrl + "/updateOffer/" + lobby.id;
-
 
             const response = await fetch(url, {
                 method: 'PUT',
@@ -121,7 +148,7 @@ export class lobbyAdaptor {
 
             if (!response.ok) {
                 console.error("Error deleting offer:", response.status, response.statusText);
-                return {success: false, message: `Failed to delete lobby. Status: ${response.status}`};
+                return { success: false, message: `Failed to delete lobby. Status: ${response.status}` };
             }
 
             // Check if response body is not empty before parsing as JSON
@@ -131,13 +158,10 @@ export class lobbyAdaptor {
             }
 
             // If response body is empty, return a success message or another appropriate value
-            return {success: true, message: "lobby deleted successfully."};
+            return { success: true, message: "lobby deleted successfully." };
         } catch (error) {
             console.error("Error deleting offer:", error);
             throw error;
         }
     }
-
 }
-
-

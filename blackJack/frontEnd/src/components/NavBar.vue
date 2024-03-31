@@ -86,7 +86,7 @@ ul {
 }
 .iconHolder{
   margin-left: 13%;
-  margin-top: 40%;
+  margin-top: 50%;
   width: 100px;
   height: 100px;
 }

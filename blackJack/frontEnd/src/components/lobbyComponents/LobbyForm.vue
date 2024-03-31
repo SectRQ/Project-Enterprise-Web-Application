@@ -37,8 +37,18 @@ export default {
   methods: {
     async addNewLobby() {
       await this.lobbyAdaptor.asyncSave(this.newLobby);
+
       this.lobby = this.newLobby;
-      this.resetForm();
+
+      if (this.newLobby.id) {
+        sessionStorage.setItem('id', this.lobby.id);
+      } else {
+        console.error("New lobby id is not defined");
+      }
+
+      // Optionally, you might want to reset the form or perform other actions after saving
+      this.showNewLobbyForm = false; // Hide the form after saving
+      this.newLobby = { name: '', openOrClosed: false, players: null, members: [] };
     },
     resetForm() {
       // Reset form fields and hide the form after submission

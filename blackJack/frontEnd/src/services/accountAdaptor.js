@@ -3,6 +3,7 @@ export class accountAdaptor {
 
     constructor(resourcesUrl) {
         this.resourcesUrl = resourcesUrl;
+
         console.log("Created accountAdaptor for " + resourcesUrl)
     }
 
@@ -29,25 +30,7 @@ export class accountAdaptor {
         return await this.fetchJson(this.resourcesUrl + "/getAccounts")
     }
 
-    async asyncFindById(id) {
-        console.log('found (' + id + ')...');
-        console.log('resourcesUrl:', this.resourcesUrl);
 
-
-        try {
-            const accountData = await this.fetchJson(this.resourcesUrl + "/getOneAccount/" + id);
-
-            if (!accountData) {
-                console.error(`No account found with ID ${id}`);
-                return null;
-            }
-
-            return accountData
-        } catch (error) {
-            console.error(`Error fetching Account with ID ${id}:`, error);
-            return null; // Handle the error by returning null or another default value
-        }
-    }
 
     async asyncSave(lobby) {
         try {
@@ -138,6 +121,25 @@ export class accountAdaptor {
         }
     }
 
+     async asyncFindById(id) {
+        console.log('found (' + id + ')...');
+        console.log('resourcesUrl:', this.resourcesUrl);
+
+
+        try {
+            const accountData = await this.fetchJson(this.resourcesUrl + "/getOneAccount/" + id);
+
+            if (!accountData) {
+                console.error(`No account found with ID ${id}`);
+                return null;
+            }
+
+            return accountData
+        } catch (error) {
+            console.error(`Error fetching Account with ID ${id}:`, error);
+            return null; // Handle the error by returning null or another default value
+        }
+    }
 }
 
 

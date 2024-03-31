@@ -22,8 +22,8 @@
       <h3>Invite Friends</h3>
       <ul class="friend-list">
         <li v-for="friend in friends" :key="friend.id" class="friend">
-          {{ friend.name }}
-          <button @click="inviteFriend(friend)" class="invite-button">Invite</button>
+          {{ friend.displayName }}
+          <button @click="inviteFriend(friend.id)" class="invite-button">Invite</button>
         </li>
       </ul>
       <button @click="selectedSlot = null" class="close-button">Close</button>
@@ -33,26 +33,27 @@
 
 <script>
 export default {
+  inject: ['accountAdaptor','lobbyAdaptor'],
   props: {
     lobby: Object // Define the lobby prop
   },
+
   data() {
     return {
       selectedSlot: null,
-      friends: [
-        {id: 1, name: "Friend 1"},
-        {id: 2, name: "Friend 2"},
-        {id: 3, name: "Friend 3"},
-      ],
-
+      friends: [],
+      currentAccountId: 1,
     };
+  }, async created() {
+    this.currentAccount = await this.accountAdaptor.asyncFindById(this.currentAccountId);
+    this.friends = this.currentAccount.friends;
   },
   methods: {
     openFriendsPopup(slot) {
       this.selectedSlot = slot;
     },
-    inviteFriend(friend) {
-      this.lobby.members.push(friend);
+    inviteFriend(friendId) {
+      this.lobbyAdaptor.asyncAddMemberToLobby(sessionStorage.getItem('id'),friendId)
       this.selectedSlot = null; // Close the popup after inviting
     },
     removeMember(index) {

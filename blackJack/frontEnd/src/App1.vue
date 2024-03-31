@@ -22,8 +22,9 @@ export default {
         new SessionService(CONFIG.BACKEND_URL + "/authentication", CONFIG.JWT_STORAGE_ITEM));
     this.theFetchInterceptor = new FetchInterceptor(this.theSessionService, this.$router)
     return {
-      lobbyAdaptor: new lobbyAdaptor(CONFIG.BACKEND_URL + "/lobby")
-      , accountAdaptor: new accountAdaptor(CONFIG.BACKEND_URL + "/account")
+      accountAdaptor: new accountAdaptor(CONFIG.BACKEND_URL + "/account")
+      ,
+      lobbyAdaptor: new lobbyAdaptor(CONFIG.BACKEND_URL + "/lobby",accountAdaptor)
       ,
       sessionService: this.theSessionService
     }
