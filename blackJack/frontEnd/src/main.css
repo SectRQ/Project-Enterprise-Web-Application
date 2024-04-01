@@ -53,6 +53,9 @@
 }
 
 body {
-    background-image: url("../src/assets/new_blackjack_bg.jpg");
+    background: url("../src/assets/selfmade_background.png") no-repeat center center fixed;
     background-size: cover;
-    background-position: initial;}
+    font-family: 'Playfair Display', serif;
+
+}
+

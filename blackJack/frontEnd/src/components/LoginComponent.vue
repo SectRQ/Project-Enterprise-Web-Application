@@ -90,7 +90,7 @@ a{
   border-radius: 20px;
   color: white;
   box-shadow: black 10px 10px 5px;
-  font-family: 'Playfair Display', serif;
+  /*font-family: 'Playfair Display', serif;*/
 }
 .second-container{
   display: flex;
@@ -107,7 +107,7 @@ a{
     top: 15%;
     left: 0;
     margin: 0;
-    height: 65vh;
+    height: 100vh;
     border-radius: 0;
   }
 }
