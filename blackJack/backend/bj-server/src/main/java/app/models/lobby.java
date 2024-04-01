@@ -3,8 +3,6 @@ package app.models;
 import com.fasterxml.jackson.annotation.JsonView;
 import jakarta.persistence.*;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Set;
 
 @NamedQueries({
@@ -29,26 +27,25 @@ public class Lobby {
     @OneToMany(mappedBy = "lobby" ,cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     @JsonView({ViewClasses.Summary.class})
     private Set<Account> members;
-    private int players;
+    private int capacity;
 
     public Lobby() {
     }
 
-    public Lobby(Long id, String name, boolean openOrClosed, Set<Account> members, int players) {
+    public Lobby(Long id, String name, boolean openOrClosed, int capacity) {
         this.id = id;
         this.name = name;
         this.openOrClosed = openOrClosed;
-        this.members = members;
-        this.players = players;
+        this.capacity = capacity;
     }
 
 
-    public int getPlayers() {
-        return players;
+    public int getCapacity() {
+        return capacity;
     }
 
-    public void setPlayers(int players) {
-        this.players = players;
+    public void setCapacity(int players) {
+        this.capacity = players;
     }
 
     public Set<Account> getMembers() {

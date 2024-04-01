@@ -1,10 +1,11 @@
+import {accountAdaptor} from "@/services/accountAdaptor";
 
 export class lobbyAdaptor {
     resourcesUrl;
 
-    constructor(resourcesUrl,accountAdaptor) {
+    constructor(resourcesUrl) {
         this.resourcesUrl = resourcesUrl;
-        this.accountAdaptor = accountAdaptor; // Assign the accountAdaptor instance
+        // this.accountAdaptor = accountAdaptor; // Assign the accountAdaptor instance
 
         console.log("Created lobbyAdaptor for " + resourcesUrl);
     }
@@ -59,25 +60,30 @@ export class lobbyAdaptor {
                 console.error(`No lobby found with ID ${lobbyId}`);
                 return null;
             }
-           console.log(this)
+           const url=this.resourcesUrl+"/"+lobbyId+"/addMember/"+accountId
+            // Make a POST request to the endpoint to add the member to the lobby
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
 
-            // Fetch the account by its ID
-            const  account = await this.accountAdaptor.asyncFindById(accountId);
-            if (!account) {
-                console.error(`No account found with ID ${accountId}`);
-                return null;
+            if (!response.ok) {
+                throw new Error(`Failed to add member to lobby. Status: ${response.status}`);
             }
 
-            // Add the account object to the lobby's members Set
-            lobby.members.add(account);
+            // Update the lobby in the local state if needed
+            const updatedLobby = await response.json();
+            // Handle the response as needed
 
-            // Call asyncUpdate to save the updated lobby
-            return await this.asyncUpdate(lobby);
+            return updatedLobby;
         } catch (error) {
             console.error(`Error adding member to lobby with ID ${lobbyId}:`, error);
             throw error;
         }
     }
+
 
     async asyncSave(lobby) {
         try {

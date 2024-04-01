@@ -11,7 +11,7 @@
       <tbody>
       <tr v-for="(game, index) in joinableGames" :key="index">
         <td>{{ game.name }} Lobby</td>
-        <td>{{ game.members.length}}/{{ game.players }}</td>
+        <td>{{ game.members.length}}/{{ game.capacity }}</td>
         <td>
           <button v-if="game.openOrClosed" @click="joinGame(index)" class="join-button">Join</button>
           <button v-else @click="showPopup" class="join-button">🔒</button>

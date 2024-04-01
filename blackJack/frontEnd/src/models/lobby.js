@@ -1,17 +1,34 @@
 export class Lobby {
-    constructor(id, name, openOrClosed, players) {
+    constructor(id, name, openOrClosed, members, capacity) {
         this.id = id;
         this.name = name;
         this.openOrClosed = openOrClosed;
-        this.players = players || []; // Initialize players as an empty array if not provided
+        this.members = members || [];// Initialize capacity as an empty array if not provided
+        this.capacity=capacity;
     }
 
     getId() {
         return this.id;
     }
 
+    get members() {
+        return this._members;
+    }
+
+    set members(value) {
+        this._members = value;
+    }
+
     setId(id) {
         this.id = id;
+    }
+
+    get lobbySize() {
+        return this._lobbySize;
+    }
+
+    set lobbySize(value) {
+        this._lobbySize = value;
     }
 
     getName() {

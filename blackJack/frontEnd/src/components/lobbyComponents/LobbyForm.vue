@@ -1,21 +1,22 @@
 <template>
-  <div class="new-lobby-form" v-if="showNewLobbyForm">
-    <h5>Add New Lobby:</h5>
-    <form>
-      <label for="lobbyName">Lobby Name:</label>
-      <input type="text" id="lobbyName" v-model="newLobby.name" required>
+  <div>
+    <div class="new-lobby-form" v-if="showNewLobbyForm">
+      <h5>Add New Lobby:</h5>
+      <form>
+        <label for="lobbyName">Lobby Name:</label>
+        <input type="text" id="lobbyName" v-model="Lobby.name" required>
 
-      <label for="openLobby">Open Lobby:</label>
-      <input type="checkbox" id="openLobby" v-model="newLobby.openOrClosed">
+        <label for="openLobby">Open Lobby:</label>
+        <input type="checkbox" id="openLobby" v-model="Lobby.openOrClosed">
 
-      <label for="lobbySize">Lobby Size (2, 3, or 4):</label>
-      <input type="number" id="lobbySize" v-model="newLobby.players" min="2" max="4" step="1" required>
+        <label for="lobbySize">Lobby Size (2, 3, or 4):</label>
+        <input type="number" id="lobbySize" v-model="Lobby.capacity" min="2" max="4" step="1" required>
 
-      <button @click="addNewLobby" type="submit">Create Lobby</button>
-    </form>
+        <button @click="addNewLobby">Create Lobby</button>
+      </form>
+    </div>
+    <MadeLobby v-else-if="Lobby" :yourLobby="Lobby" @update-lobby="updateLobby"></MadeLobby>
   </div>
-  <MadeLobby v-if="!showNewLobbyForm" :lobby="lobby" ></MadeLobby>
-
 </template>
 
 <script>
@@ -26,39 +27,39 @@ export default {
   components: {MadeLobby},
   data() {
     return {
-      selectedTab: '',
-      showNewLobbyForm: true, // Initially show the form
-      lobby: null, // Initialize createdLobby to null
-      newLobby: { name: '', openOrClosed: false, players: null ,members:[] }, // Set openOrClosed to false initially
+      // updatededLobby:false,
+      showNewLobbyForm: true,
+      Lobby: {name:"", openOrClosed: null, capacity: null, members: []},
+      newLobby: null
     };
-
   },
 
   methods: {
     async addNewLobby() {
-      await this.lobbyAdaptor.asyncSave(this.newLobby);
-
-      this.lobby = this.newLobby;
-
-      if (this.newLobby.id) {
-        sessionStorage.setItem('id', this.lobby.id);
-      } else {
-        console.error("New lobby id is not defined");
-      }
-
-      // Optionally, you might want to reset the form or perform other actions after saving
-      this.showNewLobbyForm = false; // Hide the form after saving
-      this.newLobby = { name: '', openOrClosed: false, players: null, members: [] };
-    },
-    resetForm() {
-      // Reset form fields and hide the form after submission
-      this.newLobby.name = '';
-      this.newLobby.open = false;
+      // Save the new lobby
+      await this.lobbyAdaptor.asyncSave(this.Lobby);
       this.showNewLobbyForm = false;
-    },
-  },
-};
+      sessionStorage.setItem("id", this.Lobby.id);
+
+    }, updateLobby(updatedLobby) {
+      try {
+
+
+        // Handle the updated lobby here
+        console.log('Received updated lobby:', updatedLobby);
+        // Optionally, you can update any local state related to the lobby
+        for (let i = 0; i < updatedLobby.length; i++) {
+        this.Lobby.members[i] = updatedLobby[i];
+
+      }}catch (e){
+        console.log(e)
+      }
+    }
+  }
+
+}
 </script>
+
 
 <style scoped>
 .new-lobby-form {

@@ -1,16 +1,17 @@
 <template>
-  <div v-if="lobby">
+  <div v-if="yourLobby">
     <div class="member-section">
-      <h1>lobby name:{{ lobby.name }}</h1>
+      <h1>Lobby name: {{ yourLobby.name }}</h1>
       <h5>Members:</h5>
       <ul class="member-list">
-        <li v-for="slot in lobby.players" :key="slot" class="member">
-          <template v-if="lobby.players.length >= slot">
-            {{ lobby.members[slot - 1].name }}
-            <button @click="removeMember(slot - 1)" class="delete-button">❌</button>
+        <li v-for="slot in yourLobby.capacity" :key="slot" class="member">
+          <template v-if="slot < yourLobby.members.length">
+            <!--            {{ yourLobby.members[slot].name }}--> komt er aan
+            <button @click="removeMember(slot)" class="delete-button">❌</button>
           </template>
           <template v-else>
             <button @click="openFriendsPopup(slot)" class="add-button">+</button>
+
           </template>
         </li>
       </ul>
@@ -33,36 +34,49 @@
 
 <script>
 export default {
-  inject: ['accountAdaptor','lobbyAdaptor'],
-  props: {
-    lobby: Object // Define the lobby prop
-  },
-
+  inject: ['accountAdaptor', 'lobbyAdaptor'],
+  emits: ['update-lobby'],
+  props: {yourLobby: Object},
   data() {
     return {
       selectedSlot: null,
       friends: [],
-      currentAccountId: 1,
+      members: [],
+      currentAccountId: 1
     };
-  }, async created() {
+  },
+  async created() {
     this.currentAccount = await this.accountAdaptor.asyncFindById(this.currentAccountId);
     this.friends = this.currentAccount.friends;
+    console.log(this.yourLobby);
+    // console.log('Your lobby members:', this.yourLobby.members);
+
   },
   methods: {
     openFriendsPopup(slot) {
       this.selectedSlot = slot;
     },
-    inviteFriend(friendId) {
-      this.lobbyAdaptor.asyncAddMemberToLobby(sessionStorage.getItem('id'),friendId)
-      this.selectedSlot = null; // Close the popup after inviting
+    async inviteFriend(friendId) {
+      try {
+        let updatedLobby = await this.lobbyAdaptor.asyncAddMemberToLobby(sessionStorage.getItem('id'), friendId);
+        if (!updatedLobby || typeof updatedLobby !== 'object') {
+          throw new Error('Invalid lobby data returned');
+        }
+
+        this.$emit('update-lobby', updatedLobby.members);
+        this.selectedSlot = null;
+        
+      } catch (error) {
+        console.error('Error inviting friend:', error);
+      }
     },
     removeMember(index) {
-      this.lobby.members.splice(index, 1);
+      this.yourLobby.members.splice(index, 1);
+      // Emit an event to notify the parent component about the updated lobby
     }
   }
-}
+};
 </script>
-
 <style scoped>
 .member-list {
   color: white;

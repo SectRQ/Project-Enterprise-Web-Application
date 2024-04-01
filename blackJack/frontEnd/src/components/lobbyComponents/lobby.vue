@@ -8,12 +8,15 @@
 
         <div class="tab-container">
           <button class="tab" :class="{ 'active-tab': selectedTab === 'lobby' }" @click="selectedTab = 'lobby'">Your Lobby</button>
-          <button class="tab" :class="{ 'active-tab': selectedTab === 'joinableGames' }" @click="selectedTab = 'joinableGames'">Joinable Games</button>
+          <button class="tab" :class="{ 'active-tab': selectedTab === 'joinableGames', 'disabled-tab': tabDisabled }"
+                  @click="selectedTab = 'joinableGames'" :disabled="tabDisabled">Joinable Games
+          </button>
         </div>
       </div>
 
-      <div v-if="selectedTab === 'lobby'">
-        <LobbyForm></LobbyForm>
+      <div v-if="selectedTab === 'lobby' || showLobby">
+        <LobbyForm @lobby-created="lobbyCreated"></LobbyForm>
+        <MadeLobby v-if="showLobby" :yourLobby="Lobby" @update-lobby="updateLobby"></MadeLobby>
       </div>
       <div v-else>
         <joinAbleLobbies></joinAbleLobbies>
@@ -23,17 +26,38 @@
 </template>
 
 <script>
-import NavBar from "@/components/NavBar.vue";
+import MadeLobby from "@/components/lobbyComponents/MadeLobby.vue";
 import LobbyForm from "@/components/lobbyComponents/LobbyForm.vue";
-import joinAbleLobbies from "@/components/lobbyComponents/JoinAbleLobbies.vue";
+import JoinAbleLobbies from "@/components/lobbyComponents/JoinAbleLobbies.vue";
+import NavBar from "@/components/NavBar.vue";
+
 export default {
-  components: {NavBar, LobbyForm,joinAbleLobbies },
+  components: {NavBar, JoinAbleLobbies, LobbyForm, MadeLobby},
   data() {
     return {
-      selectedTab: 'lobby' // Set default selected tab to 'lobby'
+      selectedTab: 'lobby',
+      showLobby: false,
+      lobbyCreated: false,
+      Lobby: null
+    };
+  },
+  computed: {
+    // Determine if the "Joinable Games" tab should be disabled
+    tabDisabled() {
+      return this.lobbyCreated;
+    }
+  },
+  methods: {
+    lobbyCreated(lobby) {
+      this.Lobby = lobby;
+      this.showLobby = true;
+      this.lobbyCreated = true; // Set lobbyCreated to true when a lobby is created
+    },
+    updateLobby(updatedLobby) {
+      this.Lobby = updatedLobby;
     }
   }
-}
+};
 </script>
 
 <style scoped>
@@ -73,7 +97,10 @@ export default {
   transition: background-color 0.3s ease;
   border-radius: 20px;
 }
-
+.disabled-tab {
+  pointer-events: none;
+  opacity: 0.5;
+}
 .tab:hover, .active-tab {
   background-color: #f00;
 }
