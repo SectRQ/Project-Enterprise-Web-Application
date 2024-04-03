@@ -1,9 +1,11 @@
 <script>
 import {Statistic} from "@/models/statistics";
 import navBar from "@/components/NavBar.vue";
+import {StatisticsAdaptor} from "@/services/StatisticsAdaptor";
 
 export default {
   name: 'StatisticsOverview',
+  inject: ['statisticsService'],
   components: {navBar},
   data() {
     return {
@@ -16,11 +18,8 @@ export default {
       search: '',
     }
   },
-  created() {
-    for (let i = 0; i < 8; i++) {
-      this.statistics.push(Statistic.createSampleStatistic(this.lastId));
-      this.lastId++;
-    }
+  async created() {
+    this.statistics = await this.statisticsService.asyncFindAll();
   },
   computed: {
     selectedText() {
@@ -111,7 +110,7 @@ export default {
               <hr class="line">
               <div class="stats">
                 <p class="card-text wins">Wins: {{ statistic.wins }}</p>
-                <p class="card-text credits">Total credits : {{ statistic.gamesPlayed }}$</p>
+                <p class="card-text credits">Total credits : {{ statistic.totalCredits }}$</p>
               </div>
             </div>
             <div class="flag">
@@ -322,19 +321,21 @@ export default {
   margin-left: 2%;
   width: 140%;
 }
+
 .img-fluid {
   width: 48%;
-  height:40%;
+  height: 40%;
   justify-content: center;
 }
 
 @media (max-width: 1520px) {
-  .img-fluid{
+  .img-fluid {
     margin-top: 10%;
   }
 }
+
 @media (max-width: 486px) {
-  .img-fluid{
+  .img-fluid {
     width: 10%;
     height: 10%;
 
@@ -483,6 +484,7 @@ export default {
     width: 140%;
   }
 }
+
 @media (max-width: 1350px) {
   .select {
     margin-right: 100px;

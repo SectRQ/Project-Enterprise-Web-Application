@@ -11,6 +11,7 @@ import CONFIG from '@/app-config.js'
 import {FetchInterceptor} from "@/services/fetch-interceptor";
 import {lobbyAdaptor} from "@/services/lobbyAdaptor";
 import {accountAdaptor} from "@/services/accountAdaptor";
+import {StatisticsAdaptor} from "@/services/StatisticsAdaptor";
 
 export default {
   name: "App",
@@ -27,6 +28,8 @@ export default {
       lobbyAdaptor: new lobbyAdaptor(CONFIG.BACKEND_URL + "/lobby",accountAdaptor)
       ,
       sessionService: this.theSessionService
+      ,
+      statisticsService: new StatisticsAdaptor(CONFIG.BACKEND_URL + "/statistics")
     }
   },
   unmounted() {

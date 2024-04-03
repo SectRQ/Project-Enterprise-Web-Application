@@ -1,4 +1,4 @@
-import {Statistic} from "@/models/statistic";
+import {Statistic} from "@/models/statistics";
 
 export class StatisticsAdaptor {
     resourcesUrl;   // the URL of the statistics resource endpoint

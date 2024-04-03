@@ -6,7 +6,7 @@ export class Statistic {
     profilePicture;
     flag;
     wins;
-    gamesPlayed;
+    totalCredits;
     rank;
 
     constructor(id, name, country, profilePicture, flag, wins, gamesPlayed,rank=null) {
@@ -16,9 +16,8 @@ export class Statistic {
         this.profilePicture = profilePicture;
         this.flag = flag
         this.wins = wins;
-        this.gamesPlayed = gamesPlayed;
+        this.totalCredits = gamesPlayed;
         this.rank=rank;
-
     }
 
     static createSampleStatistic(pId = 0) {
@@ -52,11 +51,6 @@ export class Statistic {
         return Object.assign(new Statistic(), statistic);
     }
 
-    static equals(selectedStatistic, clonedStatistic) {
-        return selectedStatistic.id === clonedStatistic.id &&
-            selectedStatistic.tag === clonedStatistic.tag &&
-            selectedStatistic.gamesPlayed === clonedStatistic.gamesPlayed &&
-            selectedStatistic.wins === clonedStatistic.wins;
-    }
+
 
 }
