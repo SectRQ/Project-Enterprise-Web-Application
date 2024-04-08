@@ -31,11 +31,11 @@ public class Statistic implements Identifiable {
         this.image = image;
     }
 
-    public long getId() { // Changed return type from Long to long
+    public long getId() {
         return id;
     }
 
-    public long setId(long id) { // Changed parameter type from Long to long
+    public long setId(long id) {
         this.id = id;
         return id;
     }

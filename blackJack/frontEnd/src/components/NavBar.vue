@@ -32,6 +32,11 @@
               <i :class="{ 'bi bi-gear-fill': true, active: $route.path === '/settings' }"></i>
             </router-link>
           </li>
+          <li>
+            <router-link to="/chat">
+              <i :class="{ 'bi bi-chat-fill': true, active: $route.path === '/chat' }"></i>
+            </router-link>
+          </li>
           <li class="login-holder">
             <router-link to="/logout">
               <i class="bi bi-box-arrow-right"></i>

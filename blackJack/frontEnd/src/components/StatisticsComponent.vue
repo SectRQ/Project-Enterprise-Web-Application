@@ -39,7 +39,7 @@ export default {
       if (this.selectedOption === 'Wins') {
         return filteredStatistics.sort((a, b) => b.wins - a.wins);
       } else {
-        return filteredStatistics.sort((a, b) => b.gamesPlayed - a.gamesPlayed);
+        return filteredStatistics.sort((a, b) => b.totalCredits - a.totalCredits);
       }
 
     },
@@ -72,6 +72,7 @@ export default {
       }
     },
   }
+
 }
 
 </script>
@@ -100,7 +101,8 @@ export default {
         <div class="col">
           <div class="testAndImage">
             <div class="test">{{ statistic.rank }}</div>
-            <img :src="statistic.profilePicture" class="img-fluid profileImg" alt="...">
+<!--            <img :src="statistic.profilePicture" class="img-fluid profileImg" alt="...">-->
+            <img :src="'data:image/jpeg;base64,' + statistic.image" alt="Statistic Image">
           </div>
         </div>
         <div class="col-md-8">
