@@ -10,7 +10,7 @@ import GameLandingPage from "@/components/gameLandingPage.vue";
 import BlackJackComponent from "@/components/BlackJackComponent.vue";
 import Lobby from "@/components/lobbyComponents/lobby.vue";
 import FriendList from "@/components/FriendList.vue";
-import imageTest from "@/components/image_test.vue";
+import image_test from "@/components/image_test.vue";
 
 const routes = [
     {path: "/", redirect: "/home"},
@@ -25,7 +25,6 @@ const routes = [
     {path: '/gamelandingpage', component: GameLandingPage},
     {path: '/friendList', component: FriendList},
     {path: '/:notFound(.*)', component: UnkownRoute},
-    {path: '/image_test', name: 'ImageTest', component: imageTest}
 ];
 
 export const router = createRouter({

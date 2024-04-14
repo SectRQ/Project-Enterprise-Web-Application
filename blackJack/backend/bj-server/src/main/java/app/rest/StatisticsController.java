@@ -26,12 +26,28 @@ public class StatisticsController {
     @Autowired
     private EntityRepository<Statistic> statisticRepository;
 
+//    @GetMapping
+//    public List<Statistic> getAllStatistics() {
+//        return statisticRepository.findAll();
+//    }
+
     @GetMapping
     public List<Statistic> getAllStatistics() {
-        return statisticRepository.findAll();
+        List<Statistic> statistics = statisticRepository.findAll();
+
+        String projectRootPath = System.getProperty("user.dir");
+        String uploadsFolderPath = "/blackJack/frontEnd/src/uploads/";
+
+        for (Statistic statistic : statistics) {
+            String relativeProfilePicturePath = statistic.getProfilePicturePath();
+            if (relativeProfilePicturePath != null) {
+                String absoluteProfilePicturePath = projectRootPath + uploadsFolderPath + relativeProfilePicturePath;
+                statistic.setProfilePicturePath(absoluteProfilePicturePath);
+            }
+        }
+
+        return statistics;
     }
-
-
 
 
 }

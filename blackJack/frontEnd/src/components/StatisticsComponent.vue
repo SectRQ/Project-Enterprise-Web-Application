@@ -139,24 +139,7 @@ export default {
      this.selectedFile = event.target.files[0];
     },
   async onUpload() {
-      const formData = new FormData();
-      formData.append('file', this.selectedFile);
-      try {
-        const url = 'http://localhost:4909/statistics/api/upload';
-        const response = await axios.post(url, formData, {
-          headers: {
-            'Content-Type': 'multipart/form-data'
-          }
-        });
-        if (response.status === 200) {
-          alert('File uploaded successfully');
-        } else {
-          alert('Failed to upload file');
-        }
-      } catch (error) {
-        console.error(error);
-        alert('An error occurred while uploading the file');
-      }
+
     }
   }
 }
