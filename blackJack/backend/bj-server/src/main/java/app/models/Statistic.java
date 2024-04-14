@@ -7,29 +7,30 @@ import jakarta.persistence.Lob;
 
 @Entity
 public class Statistic implements Identifiable {
+    private String profilePicturePath;
 
     @Id
-    private long id; // Changed from Long to long
-    @Lob
-    private byte[] profilePicture;
+    private long id;
+
     private String name;
     private int wins;
     private int totalCredits;
-    @Lob
-    private byte[] image;
+
+    private String flagImagePath;
 
     public Statistic() {
 
     }
 
-    public Statistic(long id, byte[] profilePicture, String name, int wins, int totalCredits, byte[] image) {
+    public Statistic(long id, String name, int wins, int totalCredits, String profilePicturePath, String flagImagePath) {
         this.id = id;
-        this.profilePicture = profilePicture;
         this.name = name;
         this.wins = wins;
         this.totalCredits = totalCredits;
-        this.image = image;
+        this.profilePicturePath = profilePicturePath;
+        this.flagImagePath = flagImagePath;
     }
+
 
     public long getId() {
         return id;
@@ -40,13 +41,6 @@ public class Statistic implements Identifiable {
         return id;
     }
 
-    public byte[] getProfilePicture() {
-        return profilePicture;
-    }
-
-    public void setProfilePicture(byte[] profilePicture) {
-        this.profilePicture = profilePicture;
-    }
 
     public String getName() {
         return name;
@@ -72,11 +66,20 @@ public class Statistic implements Identifiable {
         this.totalCredits = totalCredits;
     }
 
-    public byte[] getImage() {
-        return image;
+    public String getProfilePicturePath() {
+        return profilePicturePath;
     }
 
-    public void setImage(byte[] image) {
-        this.image = image;
+    public void setProfilePicturePath(String profilePicturePath) {
+        this.profilePicturePath = profilePicturePath;
     }
+
+    public String getFlagImagePath() {
+        return flagImagePath;
+    }
+
+    public void setFlagImagePath(String flagImagePath) {
+        this.flagImagePath = flagImagePath;
+    }
+
 }

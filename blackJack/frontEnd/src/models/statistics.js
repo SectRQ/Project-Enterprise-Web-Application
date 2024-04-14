@@ -3,17 +3,17 @@ export class Statistic {
     id;
     name;
     country;
-    profilePicture;
+    profilePicturePath;
     flag;
     wins;
     totalCredits;
     rank;
 
-    constructor(id, name, country, profilePicture, flag, wins, gamesPlayed,rank=null) {
+    constructor(id, name, country, profilePicturePath, flag, wins, gamesPlayed,rank=null) {
         this.id = id;
         this.name = name;
         this.country = country;
-        this.profilePicture = profilePicture;
+        this.profilePicturePath = profilePicturePath;
         this.flag = flag
         this.wins = wins;
         this.totalCredits = gamesPlayed;
@@ -23,7 +23,7 @@ export class Statistic {
     static createSampleStatistic(pId = 0) {
         const name = (Math.random()).toString(36).substring(2, 10);
         const countries = ["Nederland", "Belgie", "Duitsland", "Frankrijk", "Spanje", "Italie", "Verenigd Koninkrijk"];
-        const profilePicture = `https://source.unsplash.com/collection/${Math.floor(Math.random() * 2200000000)}/200x200`;
+        const profilePicturePath = `https://source.unsplash.com/collection/${Math.floor(Math.random() * 2200000000)}/200x200`;
         const country = countries[Math.floor(Math.random() * countries.length)];
         const wins = Math.floor(Math.random() * 100);
         const totalplayed=wins+Math.floor(Math.random() * 100);
@@ -43,7 +43,7 @@ export class Statistic {
         };
         const flag = flags[country];
 
-        return new Statistic(pId, name, country, profilePicture, flag, wins, totalCredtis);
+        return new Statistic(pId, name, country, profilePicturePath, flag, wins, totalCredtis);
     }
 
     static copyConstructor(statistic) {

@@ -26,4 +26,18 @@ export class StatisticsAdaptor {
         console.log('StatisticsAdaptor.asyncFindById()...');
         return await this.fetchJson(`${this.resourcesUrl}/${id}`);
     }
+    async uploadImage(formData) {
+        const response = await fetch(`${this.resourcesUrl}/upload`, {
+            method: 'POST',
+            body: formData
+        });
+        if (response.ok) {
+            return await response.json();
+        } else {
+            console.log(response, !response.bodyUsed ? await response.text() : "");
+            return null;
+        }
+    }
+
+
 }

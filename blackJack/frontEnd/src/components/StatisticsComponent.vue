@@ -1,5 +1,65 @@
+<template>
+  <navBar></navBar>
+  <div class="filter">
+    <div class="filterInhoud">
+      <select v-model="selectedOption" class="select">
+        <option value="Wins">Wins</option>
+        <option value="Credits">Credits</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="inputContainer">
+    <div class="input-group mb-3">
+      <input type="text" class="form-control" placeholder="Search for a player" aria-label="Search for a player"
+             aria-describedby="button-addon2" v-model="search">
+    </div>
+  </div>
+  <div class="card-container">
+    <!--    <div class="card mb-3" v-for="statistic in statistics" :key="statistic.id">-->
+    <div class="card mb-3" v-for="statistic in paginatedData" :key="statistic.id">
+      <div class="row g-0 cardInfo">
+        <div class="col">
+          <div class="testAndImage">
+            <div class="test">{{ statistic.rank }}</div>
+<!--            <img :src="statistic.profilePicture" class="img-fluid profileImg" alt="...">-->
+            <img :src="statistic.profilePicturePath" class="img-fluid profileImg" alt="Profile Picture">
+          </div>
+        </div>
+        <div class="col-md-8">
+          <div class="bodyAndFlag">
+            <div class="card-body">
+              <p class="card-text name">Name: {{ statistic.name }}</p>
+              <hr class="line">
+              <div class="stats">
+                <p class="card-text wins">Wins: {{ statistic.wins }}</p>
+                <p class="card-text credits">Total credits : {{ statistic.totalCredits }}$</p>
+              </div>
+            </div>
+            <div class="flag">
+              <p class="nameCountry">Country:</p>
+              <img :src="statistic.flag" class="flag" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="buttonGroep">
+    <button class="previous" @click="prevPage">Previous</button>
+    <button class="next" @click="nextPage">Next</button>
+  </div>
+
+<!--make a place to insert images  -->
+
+    <input type="file" @change="onFilSelected">
+  <button @click="onUpload">Upload</button>
+
+</template>
+
 <script>
 import {Statistic} from "@/models/statistics";
+import axios from 'axios';
 import navBar from "@/components/NavBar.vue";
 import {StatisticsAdaptor} from "@/services/StatisticsAdaptor";
 
@@ -16,6 +76,10 @@ export default {
       currentPage: 1,
       perPage: 4,
       search: '',
+
+      selectedFile: null
+
+
     }
   },
   async created() {
@@ -71,66 +135,38 @@ export default {
         this.currentPage--;
       }
     },
+    onFilSelected(event) {
+     this.selectedFile = event.target.files[0];
+    },
+  async onUpload() {
+      const formData = new FormData();
+      formData.append('file', this.selectedFile);
+      try {
+        const url = 'http://localhost:4909/statistics/api/upload';
+        const response = await axios.post(url, formData, {
+          headers: {
+            'Content-Type': 'multipart/form-data'
+          }
+        });
+        if (response.status === 200) {
+          alert('File uploaded successfully');
+        } else {
+          alert('Failed to upload file');
+        }
+      } catch (error) {
+        console.error(error);
+        alert('An error occurred while uploading the file');
+      }
+    }
   }
-
 }
 
 </script>
-
-<template>
-  <navBar></navBar>
-  <div class="filter">
-    <div class="filterInhoud">
-      <select v-model="selectedOption" class="select">
-        <option value="Wins">Wins</option>
-        <option value="Credits">Credits</option>
-      </select>
-    </div>
-  </div>
-
-  <div class="inputContainer">
-    <div class="input-group mb-3">
-      <input type="text" class="form-control" placeholder="Search for a player" aria-label="Search for a player"
-             aria-describedby="button-addon2" v-model="search">
-    </div>
-  </div>
-  <div class="card-container">
-    <!--    <div class="card mb-3" v-for="statistic in statistics" :key="statistic.id">-->
-    <div class="card mb-3" v-for="statistic in paginatedData" :key="statistic.id">
-      <div class="row g-0 cardInfo">
-        <div class="col">
-          <div class="testAndImage">
-            <div class="test">{{ statistic.rank }}</div>
-<!--            <img :src="statistic.profilePicture" class="img-fluid profileImg" alt="...">-->
-            <img :src="'data:image/jpeg;base64,' + statistic.image" alt="Statistic Image">
-          </div>
-        </div>
-        <div class="col-md-8">
-          <div class="bodyAndFlag">
-            <div class="card-body">
-              <p class="card-text name">Name: {{ statistic.name }}</p>
-              <hr class="line">
-              <div class="stats">
-                <p class="card-text wins">Wins: {{ statistic.wins }}</p>
-                <p class="card-text credits">Total credits : {{ statistic.totalCredits }}$</p>
-              </div>
-            </div>
-            <div class="flag">
-              <p class="nameCountry">Country:</p>
-              <img :src="statistic.flag" class="flag" alt="">
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="buttonGroep">
-    <button class="previous" @click="prevPage">Previous</button>
-    <button class="next" @click="nextPage">Next</button>
-  </div>
-</template>
-
 <style scoped>
+.inputSend {
+  margin-left: 45%;
+  margin-top: 5%;
+}
 .buttonGroep {
   display: flex;
   justify-content: center;
