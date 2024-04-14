@@ -9,4 +9,6 @@ public interface ProfileRepository extends JpaRepository<Profile, Long> {
     // Voeg eventueel hier aangepaste query-methoden toe indien nodig
 
     Profile deleteById(long id);
+    Profile findByEmail(String email);
+
 }

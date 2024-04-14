@@ -1,6 +1,7 @@
 package app.models;
 
 
+import app.repositories.ProfileRepository;
 import jakarta.persistence.Entity;
 import org.springframework.data.annotation.Id;
 
@@ -32,6 +33,9 @@ public class Profile{
 
     }
 
+    public static Profile findByEmail(ProfileRepository profileRepository, String email) {
+        return profileRepository.findByEmail(email);
+    }
 
     // Getters and setters for all fields
 
