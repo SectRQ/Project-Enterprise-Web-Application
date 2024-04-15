@@ -16,18 +16,18 @@ import FriendList from "@/components/FriendList.vue";
 // const sessionService = new SessionService();
 
 const routes = [
-    { path: "/", redirect: "/home" },
-    { path: '/statistics', component: StatisticsComponent},
-    { path: "/play", component: BlackJackComponent },
-    { path: '/profile', component: ProfilePage},
-    { path: '/editProfile', component: editProfile},
-    { path: '/home', component: WelcomeComponent },
-    { name: 'login', path: '/login', component: LoginComponent },
-    { path: '/sign-up', component: SignupComponent },
-    { path: '/lobby', component: Lobby},
-    { name: 'game', path: '/gamelandingpage', component: GameLandingPage},
-    { path: '/friendList', component: FriendList},
-    { path: '/:notFound(.*)', component: UnkownRoute },
+    {name: 'home', path: "/", redirect: "/home"},
+    {name: 'statistics', path: '/statistics', component: StatisticsComponent},
+    {name: 'play', path: "/play", component: BlackJackComponent},
+    {name: 'profile', path: '/profile', component: ProfilePage},
+    {name: 'editProfile', path: '/editProfile', component: editProfile},
+    {name: 'home', path: '/home', component: WelcomeComponent},
+    {name: 'login', path: '/login', component: LoginComponent},
+    {name: 'sign-up', path: '/sign-up', component: SignupComponent},
+    {name: 'lobby', path: '/lobby', component: Lobby},
+    {name: 'gamelandingpage', path: '/gamelandingpage', component: GameLandingPage},
+    {name: 'friendList', path: '/friendList', component: FriendList},
+    {name: 'notfound', path: '/:notFound(.*)', component: UnkownRoute},
 ];
 
 
