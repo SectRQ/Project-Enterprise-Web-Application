@@ -1,7 +1,9 @@
 <template>
-  <div class="card" :class="{ 'red': isRed() }">
-    <span>{{ value }}</span>
-    <span>{{ suit }}</span>
+  <div class="card" v-if="!isHidden">
+    <img :src="cardImageUrl" :alt="`${value} of ${suit}`" class="card-image" />
+  </div>
+  <div class="card" v-else>
+    <img src="@/assets/cards/Hidden_hidden.png" alt="Hidden Card" class="card-image" />
   </div>
 </template>
 
@@ -11,9 +13,19 @@ export default {
     value: String,
     suit: String
   },
-  methods: {
-    isRed() {
-      return this.suit === 'Hearts' || this.suit === 'Diamonds';
+  computed: {
+    isHidden() {
+      return this.value === 'Hidden' && this.suit === 'Hidden';
+    },
+    cardImageUrl() {
+      if (this.isHidden) return '';
+      const suitName = this.suit.toLowerCase();
+      let valueName = this.value.toLowerCase();
+      if (valueName === 'j') valueName = 'jack';
+      else if (valueName === 'q') valueName = 'queen';
+      else if (valueName === 'k') valueName = 'king';
+      else if (valueName === 'a') valueName = 'ace';
+      return require(`@/assets/cards/${suitName}_${valueName}.png`);
     }
   }
 }
@@ -21,17 +33,18 @@ export default {
 
 <style scoped>
 .card {
-  border: 2px solid #000;
-  width: 100px;
-  height: 150px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  padding: 5px;
+  width: 200px;
+  height: 300px;
+  position: relative;
 }
 
-.red {
-  color: red;
+.card img.card-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: transparent;
 }
 </style>
