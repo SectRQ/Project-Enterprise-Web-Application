@@ -36,7 +36,29 @@ export class SessionService {
                 response.headers.get('Authorization'),
                 user
             );
+            console.log("Signed in. User:", this._user);
             return user;
+        } else {
+            console.log(response);
+            return response;
+        }
+    }
+    async signUp(displayName, email, password, confirmPassword){
+        const body = JSON.stringify({ displayName: displayName, email: email, password: password, confirmPassword: confirmPassword });
+        let response = await fetch(this.RESOURCES_URL + "/signup", {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: body,
+            credentials: 'include',
+        });
+
+        if (!response.ok) {
+            console.error('Sign-up failed session service:', response);
+            return null;
+        }
+
+        if (response.ok) {
+            return await response.json();
         } else {
             console.log(response);
             return response;
@@ -100,6 +122,6 @@ export class SessionService {
     }
 
     isAuthenticated() {
-        return this._user !== null;
+        return !!this._user;
     }
 }
