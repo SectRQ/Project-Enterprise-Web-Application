@@ -1,5 +1,6 @@
 <template>
   <navBar></navBar>
+  <img src="@/assets/rules.png" alt="Rules" class="rules-icon">
   <div class="container d-flex flex-column justify-content-between align-items-center vh-100">
     <!-- Dealer's Hand -->
     <div class="row justify-content-center" v-if="gameStarted">
@@ -41,7 +42,7 @@
             <p>Current Bet: <span class="current-bet">{{ currentBet }}</span></p>
           </div>
           <div class="col-md-6 text-right">
-            <img src="@/assets/rules.png" alt="Rules" class="rules-icon">
+
           </div>
         </div>
         <div class="row betButtons">
@@ -60,7 +61,9 @@
         </div>
         <div class="row">
           <div class="col-md-12">
-            <button class="btn btn-primary" @click="dealCards" :disabled="!betPlaced || gameStarted || currentBet === 0">Deal cards</button>
+            <button v-if="betPlaced && !gameStarted && currentBet !== 0" class="btn btn-deal-cards" @click="dealCards">Deal cards</button>
+
+
           </div>
         </div>
       </div>
@@ -79,6 +82,8 @@
         </div>
       </div>
     </div>
+
+
 
     <!-- Result Display -->
     <div class="row" v-if="gameOver">
@@ -284,22 +289,48 @@ h1, h2, h3, p {
   justify-content: center;
 }
 
-.btn {
-  color: white;
-  padding: 10px 20px;
-  font-size: 18px;
-  margin: 10px;
-  background-color: #1a713c;
-  border: 1px solid black;
-  width: 35%;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
+ .btn {
+   color: white;
+   padding: 10px 20px;
+   font-size: 18px;
+   margin: 10px;
+   background-color: #1a713c;
+   border: 1px solid black;
+   width: 35%;
+   border-radius: 5px;
+   cursor: pointer;
+   transition: background-color 0.3s ease;
+ }
+
+ .btn:hover {
+   background-color: #238741;
+   border: 1px solid black;
+ }
+
 
 .btn:last-child {
   margin-bottom: 20px;
 }
+
+ .btn-deal-cards {
+   background-color: #1a713c;
+ }
+
+ .btn-deal-cards:hover {
+   background-color: #238741;
+   color: white;
+ }
+
+ .rules-icon {
+   position: absolute;
+   top: 10px;
+   right: 10px;
+   width: 30px; /* Adjust size as needed */
+   height: 30px; /* Adjust size as needed */
+   border: none;
+   background: transparent;
+   cursor: pointer;
+ }
 </style>
 
 
