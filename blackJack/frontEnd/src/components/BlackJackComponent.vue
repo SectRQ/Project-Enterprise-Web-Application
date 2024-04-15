@@ -196,7 +196,7 @@ export default {
           numAces++;
         } else if (card && (card.value === 'J' || card.value === 'Q' || card.value === 'K')) {
           value += 10;
-        } else if (card) {
+        } else if (card && card.value !== 'Hidden') { // Skip the "Hidden" card
           value += parseInt(card.value);
         }
       }
@@ -209,6 +209,7 @@ export default {
       }
       return value;
     },
+
     determineWinner() {
       const playerValue = this.calculateHandValue(this.playerHand);
       const dealerValue = this.calculateHandValue(this.dealerHand);
