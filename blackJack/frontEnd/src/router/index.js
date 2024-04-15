@@ -12,7 +12,6 @@ import Lobby from "@/components/lobbyComponents/lobby.vue";
 import FriendList from "@/components/FriendList.vue";
 // import { SessionService } from "@/services/session-service"; // Adjust the path as needed
 //
-// // import image_test from "@/components/image_test.vue";
 // const sessionService = new SessionService();
 
 const routes = [
