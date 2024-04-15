@@ -38,7 +38,7 @@
             </router-link>
           </li>
           <li class="login-holder">
-            <router-link to="/logout">
+            <router-link to="/login" @click="signingOut">
               <i class="bi bi-box-arrow-right"></i>
             </router-link>
           </li>
@@ -50,7 +50,14 @@
 
 <script>
 export default {
-  name: "NavBar"
+  name: "NavBar",
+  inject: ['sessionService'],
+  methods:{
+    signingOut() {
+      this.sessionService.signOut();
+      this.$router.push("/login");
+    }
+  }
 }
 </script>
 

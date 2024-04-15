@@ -1,4 +1,5 @@
 <template>
+  <nav-bar v-if="showNavBar"></nav-bar>
   <RouterView></RouterView>
 </template>
 
@@ -12,11 +13,20 @@ import {FetchInterceptor} from "@/services/fetch-interceptor";
 import {lobbyAdaptor} from "@/services/lobbyAdaptor";
 import {accountAdaptor} from "@/services/accountAdaptor";
 import {StatisticsAdaptor} from "@/services/StatisticsAdaptor";
+import NavBar from "@/components/NavBar";
 
 export default {
   name: "App",
   components: {
+    NavBar
     // navBar,
+  },
+  computed: {
+    showNavBar() {
+      // Define an array of route names where the navigation bar should be shown
+      const routesWithNavBar = ["statistics", "profile", "editProfile", "lobby", "gamelandingpage", "friendList", "play"];
+      return routesWithNavBar.includes(this.$route.name);
+    },
   },
   provide() {
     this.theSessionService = shallowReactive(

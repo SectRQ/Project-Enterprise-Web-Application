@@ -4,17 +4,17 @@ export class Statistic {
     name;
     country;
     profilePicturePath;
-    flag;
+    flag_Image_Path;
     wins;
     totalCredits;
     rank;
 
-    constructor(id, name, country, profilePicturePath, flag, wins, gamesPlayed,rank=null) {
+    constructor(id, name, country, profilePicturePath, flag_Image_Path, wins, gamesPlayed,rank=null) {
         this.id = id;
         this.name = name;
         this.country = country;
         this.profilePicturePath = profilePicturePath;
-        this.flag = flag
+        this.flag_Image_Path = flag_Image_Path
         this.wins = wins;
         this.totalCredits = gamesPlayed;
         this.rank=rank;
@@ -32,7 +32,7 @@ export class Statistic {
         let totalCredtis = (wins * 15)-(loses*8);
 
 
-        const flags = {
+        const flag_Image_Path = {
             "Nederland": "/flags/netherlands.png",
             "Belgie": "/flags/belgium.png",
             "Duitsland": "/flags/germany.png",
@@ -41,7 +41,7 @@ export class Statistic {
             "Italie": "/flags/italy.png",
             "Verenigd Koninkrijk": "/flags/uk.png"
         };
-        const flag = flags[country];
+        const flag = flag_Image_Path[country];
 
         return new Statistic(pId, name, country, profilePicturePath, flag, wins, totalCredtis);
     }

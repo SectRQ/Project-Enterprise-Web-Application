@@ -38,7 +38,7 @@
             </div>
             <div class="flag">
               <p class="nameCountry">Country:</p>
-              <img :src="statistic.flag" class="flag" alt="">
+              <img :src="statistic.flag_Image_Path" class="flag" alt="">
             </div>
           </div>
         </div>
@@ -138,24 +138,30 @@ export default {
     onFilSelected(event) {
      this.selectedFile = event.target.files[0];
     },
-  async onUpload() {
-      const formData = new FormData();
+    async onUpload() {
+      if (!this.selectedFile) {
+        alert('Please select a file');
+        return;
+      }
+
+      let formData = new FormData();
       formData.append('file', this.selectedFile);
+
       try {
-        const url = 'http://localhost:4909/statistics/api/upload';
-        const response = await axios.post(url, formData, {
+        let response = await axios.post('/statistics/upload', formData, {
           headers: {
             'Content-Type': 'multipart/form-data'
           }
         });
+
         if (response.status === 200) {
           alert('File uploaded successfully');
         } else {
-          alert('Failed to upload file');
+          alert('File upload failed');
         }
       } catch (error) {
         console.error(error);
-        alert('An error occurred while uploading the file');
+        alert('File upload failed');
       }
     }
   }
