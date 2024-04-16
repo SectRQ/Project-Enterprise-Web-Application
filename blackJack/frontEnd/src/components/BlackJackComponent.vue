@@ -1,5 +1,6 @@
 <template>
   <navBar></navBar>
+  <img src="@/assets/rules.png" alt="Rules" class="rules-icon">
   <div class="container d-flex flex-column justify-content-between align-items-center vh-100">
     <!-- Dealer's Hand -->
     <div class="row justify-content-center" v-if="gameStarted">
@@ -37,6 +38,11 @@
         <div class="row">
           <div class="col-md-6">
             <h1>Place Your Bet!</h1>
+            <p>Your Credits: {{ playerCredits }}</p>
+            <p>Current Bet: <span class="current-bet">{{ currentBet }}</span></p>
+          </div>
+          <div class="col-md-6 text-right">
+
           </div>
         </div>
         <div class="row betButtons">
@@ -55,7 +61,9 @@
         </div>
         <div class="row">
           <div class="col-md-12">
-            <button class="btn btn-primary" @click="dealCards" :disabled="!betPlaced || gameStarted">Deal cards</button>
+            <button v-if="betPlaced && !gameStarted && currentBet !== 0" class="btn btn-deal-cards" @click="dealCards">Deal cards</button>
+
+
           </div>
         </div>
       </div>
@@ -74,18 +82,18 @@
         </div>
       </div>
     </div>
+
+
+
     <!-- Result Display -->
     <div class="row" v-if="gameOver">
       <div class="col-md-12">
         <h3>{{ result }}</h3>
+        <button class="btn btn-primary" @click="playAgain">Play Again</button>
       </div>
     </div>
   </div>
 </template>
-
-
-
-
 
 <script>
 import Card from './PlayingCard.vue';
@@ -104,15 +112,22 @@ export default {
       gameOver: false,
       result: '',
       betPlaced: false,
-      betAmount: 0,
+      currentBet: 0,
+      playerCredits: 10000,
       deck: []
     }
   },
   methods: {
     placeBet(amount) {
-      this.betPlaced = true;
-      this.betAmount = amount;
+      if (this.playerCredits >= amount) {
+        this.currentBet += amount;
+        this.playerCredits -= amount;
+        this.betPlaced = true; // Added to enable the deal cards button after placing a bet
+      } else {
+        alert("You don't have enough credits to place this bet!");
+      }
     },
+
     initializeDeck() {
       const suits = ['Hearts', 'Diamonds', 'Clubs', 'Spades'];
       const values = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
@@ -135,6 +150,10 @@ export default {
       return this.deck.pop();
     },
     dealCards() {
+      if (this.currentBet === 0) { // Check if the current bet is zero
+        alert("Please place a bet before dealing cards.");
+        return;
+      }
       this.gameStarted = true;
       this.initializeDeck();
       this.shuffleDeck();
@@ -148,6 +167,7 @@ export default {
       this.dealerHand.push(this.drawCard());
       this.dealerHand.push({ value: 'Hidden', suit: 'Hidden' });
     },
+
     stand() {
       // Reveal the hidden card
       this.dealerHand.splice(1, 1, this.drawCard());
@@ -176,7 +196,7 @@ export default {
           numAces++;
         } else if (card && (card.value === 'J' || card.value === 'Q' || card.value === 'K')) {
           value += 10;
-        } else if (card) {
+        } else if (card && card.value !== 'Hidden') { // Skip the "Hidden" card
           value += parseInt(card.value);
         }
       }
@@ -189,6 +209,7 @@ export default {
       }
       return value;
     },
+
     determineWinner() {
       const playerValue = this.calculateHandValue(this.playerHand);
       const dealerValue = this.calculateHandValue(this.dealerHand);
@@ -197,25 +218,41 @@ export default {
         this.result = 'Player Busts! Dealer wins.';
       } else if (dealerValue > 21) {
         this.result = 'Dealer Busts! Player wins.';
+        this.playerCredits += this.currentBet * 2;
+      } else if (playerValue === 21 && this.playerHand.length === 2) { // Check for blackjack
+        this.result = 'Blackjack! Player wins!';
+        this.playerCredits += this.currentBet * 2.5; // Blackjack pays 3:2
       } else if (playerValue === dealerValue) {
         this.result = 'It\'s a tie!';
+        this.playerCredits += this.currentBet;
       } else if (playerValue > dealerValue) {
         this.result = 'Player wins!';
+        this.playerCredits += this.currentBet * 2;
       } else {
         this.result = 'Dealer wins!';
       }
 
       this.gameOver = true;
     },
+    playAgain() {
+      this.gameStarted = false;
+      this.gameOver = false;
+      this.result = '';
+      this.betPlaced = false;
+      this.currentBet = 0;
+      this.playerHand = [];
+      this.dealerHand = [];
+    }
   }
 }
 </script>
 
 <style scoped>
-.container {
-  position: relative;
-  height: 100vh;
-}
+
+ .container {
+   position: relative;
+   height: 100vh;
+ }
 
 .betBox {
   position: absolute;
@@ -247,18 +284,54 @@ h1, h2, h3, p {
   margin-bottom: 50px;
 }
 
-
 .betButtons {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-start;
+  justify-content: center;
 }
 
-.betButtons .col-md-6 {
-  margin-bottom: 10px;
+ .btn {
+   color: white;
+   padding: 10px 20px;
+   font-size: 18px;
+   margin: 10px;
+   background-color: #1a713c;
+   border: 1px solid black;
+   width: 35%;
+   border-radius: 5px;
+   cursor: pointer;
+   transition: background-color 0.3s ease;
+ }
+
+ .btn:hover {
+   background-color: #238741;
+   border: 1px solid black;
+ }
+
+
+.btn:last-child {
+  margin-bottom: 20px;
 }
+
+ .btn-deal-cards {
+   background-color: #1a713c;
+ }
+
+ .btn-deal-cards:hover {
+   background-color: #238741;
+   color: white;
+ }
+
+ .rules-icon {
+   position: absolute;
+   top: 10px;
+   right: 10px;
+   width: 30px; /* Adjust size as needed */
+   height: 30px; /* Adjust size as needed */
+   border: none;
+   background: transparent;
+   cursor: pointer;
+ }
 </style>
-
-
 
 
