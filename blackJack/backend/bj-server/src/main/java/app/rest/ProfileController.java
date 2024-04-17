@@ -77,7 +77,6 @@ public class ProfileController {
         profileRepository.save(new Profile(1L,"vds","12","Nederland","noffddw@fes.com",6,64,34));
         profileRepository.save(new Profile(2L,"vdsfddfff","1vfd2","Nedersdsdland","nddcofw@fes.com",6,64,34));
         profileRepository.save(new Profile(3L,"vdsDSA","12","Nederlandw123","nofw@fefefefs.com",6,64,34));
-        profileRepository.save(new Profile(4L,"kkkk","15","Nederlandw00","n55@ft.com",7,67,355));
         return 0;
     }
 

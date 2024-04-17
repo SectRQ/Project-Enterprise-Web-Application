@@ -7,20 +7,25 @@ import jakarta.persistence.Entity;
 import org.springframework.data.annotation.Id;
 
 @Entity
-
-public class Profile{
+public class Profile {
 
     @Id
     private Long id;
 
-     private String name;
-     private String age;
-     private String country;
-     private String email;
-     private int matchesWon;
-     private double credits;
-     private int totalGamesPlayed;
-     private int jnodson;
+    @Column
+    private String name;
+    @Column
+    private String age;
+    @Column
+    private String country;
+    @Column
+    private String email;
+    @Column
+    private int matchesWon;
+    @Column
+    private double credits;
+    @Column
+    private int totalGamesPlayed;
 
     public Profile(Long id, String name, String age, String country, String email, int matchesWon, double credits, int totalGamesPlayed) {
         this.id = id;
@@ -54,60 +59,60 @@ public class Profile{
     }
 
     public String getName() {
-         return name;
-     }
+        return name;
+    }
 
-     public void setName(String name) {
-         this.name = name;
-     }
+    public void setName(String name) {
+        this.name = name;
+    }
 
-     public String getAge() {
-         return age;
-     }
+    public String getAge() {
+        return age;
+    }
 
-     public void setAge(String age) {
-         this.age = age;
-     }
+    public void setAge(String age) {
+        this.age = age;
+    }
 
-     public String getCountry() {
-         return country;
-     }
+    public String getCountry() {
+        return country;
+    }
 
-     public void setCountry(String country) {
-         this.country = country;
-     }
+    public void setCountry(String country) {
+        this.country = country;
+    }
 
-     public String getEmail() {
-         return email;
-     }
+    public String getEmail() {
+        return email;
+    }
 
-     public void setEmail(String email) {
-         this.email = email;
-     }
+    public void setEmail(String email) {
+        this.email = email;
+    }
 
-     public int getMatchesWon() {
-         return matchesWon;
-     }
+    public int getMatchesWon() {
+        return matchesWon;
+    }
 
-     public void setMatchesWon(int matchesWon) {
-         this.matchesWon = matchesWon;
-     }
+    public void setMatchesWon(int matchesWon) {
+        this.matchesWon = matchesWon;
+    }
 
-     public double getCredits() {
-         return credits;
-     }
+    public double getCredits() {
+        return credits;
+    }
 
-     public void setCredits(double credits) {
-         this.credits = credits;
-     }
+    public void setCredits(double credits) {
+        this.credits = credits;
+    }
 
-     public int getTotalGamesPlayed() {
-         return totalGamesPlayed;
-     }
+    public int getTotalGamesPlayed() {
+        return totalGamesPlayed;
+    }
 
-     public void setTotalGamesPlayed(int totalGamesPlayed) {
-         this.totalGamesPlayed = totalGamesPlayed;
-     }
+    public void setTotalGamesPlayed(int totalGamesPlayed) {
+        this.totalGamesPlayed = totalGamesPlayed;
+    }
 
 
 }
