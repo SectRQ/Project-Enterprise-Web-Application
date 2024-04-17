@@ -3,18 +3,30 @@ package app.models;
 import com.fasterxml.jackson.annotation.JsonView;
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
+import java.util.Random;
 import java.util.Set;
+import java.util.UUID;
 
+@NamedQueries({
+        @NamedQuery(name = "find_right_email", query = "SELECT a FROM Account a WHERE a.email = ?1"),
+
+})
 @Entity
 public class Account {
     @JsonView({ViewClasses.Summary.class})
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
     private Long id;
+
+    private boolean active;
+    private String activationCode;
+    private LocalDateTime expiration;
     private String displayName;
     private String email;
     private String hashedPassword;
     private String role;
+    private static Random randomizer = new Random();
 
     @ManyToOne
     private Lobby lobby;
@@ -27,10 +39,24 @@ public class Account {
     @JsonView({ViewClasses.Summary.class})
     private Set<Account> friends;
 
-    public Account() {
+    public Account(){
 
     }
 
+    // constructor for the sign-up
+    public Account(String email, String hashedPassword, String displayName) {
+        this.id = 0L;
+        this.email = email;
+        this.hashedPassword = hashedPassword;
+        this.displayName = displayName;
+
+        // activation code and expiration for new accounts
+        this.active = false; // new accs are inactive at first
+        this.activationCode = generateActivationCode();
+        this.expiration = getExpiration();
+    }
+
+    // constructor for the login
     public Account(Long id, String email, String hashedPassword, String role){
         this.id = id;
         this.email = email;
@@ -38,6 +64,17 @@ public class Account {
         this.displayName = parts[0];
         this.hashedPassword = hashedPassword;
         this.role = role;
+    }
+
+
+    // generate unique line of numbers and letters
+    public String generateActivationCode() {
+        return UUID.randomUUID().toString();
+    }
+
+
+    public void setExpiration() {
+        this.expiration = LocalDateTime.now().plusMinutes(30);
     }
 
     public Set<Account> getFriends() {
@@ -66,6 +103,18 @@ public class Account {
 
     public String getDisplayName() {
         return displayName;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public String getActivationCode() {
+        return activationCode;
+    }
+
+    public LocalDateTime getExpiration() {
+        return expiration;
     }
 
     public void setDisplayName(String displayName) {

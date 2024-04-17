@@ -1,22 +1,22 @@
 <template>
   <div class="container-fluid">
     <h2>Sign up</h2>
-    <form>
+    <form @submit.prevent="signUp">
       <div class="form-group">
         <label for="exampleInputEmail1">DISPLAY NAME</label>
-        <input type="name" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter name">
+        <input v-model="displayName" type="text" class="form-control" id="name" aria-describedby="emailHelp" placeholder="Enter name">
       </div>
       <div class="form-group">
         <label for="exampleInputEmail1">EMAIL</label>
-        <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter email">
+        <input v-model="email" type="email" class="form-control" id="email" aria-describedby="emailHelp" placeholder="Enter email">
       </div>
       <div class="form-group">
         <label for="exampleInputPassword1">PASSWORD</label>
-        <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Password">
+        <input v-model="password" type="password" class="form-control" id="password" placeholder="Password">
       </div>
       <div class="form-group">
         <label for="exampleInputPassword1">CONFIRM PASSWORD</label>
-        <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Confirm password">
+        <input v-model="confirmPassword" type="password" class="form-control" id="confirm" placeholder="Confirm password">
       </div>
       <div class="second-container">
         <button type="submit" class="btn btn-primary">Register</button>
@@ -27,7 +27,38 @@
 
 <script>
 export default {
-  name: "LoginComponent"
+  name: "SignupComponent",
+  inject: ['sessionService'],
+  data(){
+    return {
+      displayName: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+    }
+  },
+  methods:{
+    async signUp(){
+      try {
+        if (!this.displayName || !this.email || !this.password || !this.confirmPassword) {
+          console.log("Please fill in the sign-up form");
+          return;
+        }
+
+        const newUser = await this.sessionService.signUp(this.displayName, this.email, this.password, this.confirmPassword);
+        if (newUser) {
+          // User is successfully signed in
+          this.$router.push("/login")
+        } else {
+          // Clear the token if the login fails
+          console.error("Could not authenticate with provided credentials");
+        }
+
+      } catch(error){
+        console.error("Error signing in:", error);
+      }
+    }
+  }
 }
 </script>
 
