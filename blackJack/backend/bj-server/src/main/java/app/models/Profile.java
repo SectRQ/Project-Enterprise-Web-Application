@@ -2,14 +2,17 @@ package app.models;
 
 
 import app.repositories.ProfileRepository;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import org.springframework.data.annotation.Id;
 
 @Entity
+
 public class Profile{
 
     @Id
     private Long id;
+
      private String name;
      private String age;
      private String country;
@@ -17,6 +20,7 @@ public class Profile{
      private int matchesWon;
      private double credits;
      private int totalGamesPlayed;
+     private int jnodson;
 
     public Profile(Long id, String name, String age, String country, String email, int matchesWon, double credits, int totalGamesPlayed) {
         this.id = id;

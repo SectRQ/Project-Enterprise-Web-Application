@@ -2,7 +2,6 @@ package app.rest;
 
 import app.models.Profile;
 import app.repositories.ProfileRepository;
-import app.rest.exceptions.BadRequestException;
 import app.rest.exceptions.PreConditionFailedException;
 import app.rest.exceptions.PreConditionNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -69,7 +68,20 @@ public class ProfileController {
             throw new PreConditionNotFoundException("Profile with id " + id + " not found");
         }
         profileRepository.deleteById(id); // Hier wordt de delete-methode uitgevoerd
+
         return ResponseEntity.noContent().build();
     }
+
+    @PostMapping ("/addTest")
+    public int addTests(){
+        profileRepository.save(new Profile(1L,"vds","12","Nederland","noffddw@fes.com",6,64,34));
+        profileRepository.save(new Profile(2L,"vdsfddfff","1vfd2","Nedersdsdland","nddcofw@fes.com",6,64,34));
+        profileRepository.save(new Profile(3L,"vdsDSA","12","Nederlandw123","nofw@fefefefs.com",6,64,34));
+        profileRepository.save(new Profile(4L,"kkkk","15","Nederlandw00","n55@ft.com",7,67,355));
+        return 0;
+    }
+
+
+
 
 }
