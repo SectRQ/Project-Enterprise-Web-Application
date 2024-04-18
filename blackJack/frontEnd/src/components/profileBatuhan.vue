@@ -4,7 +4,7 @@
     <div class="profile-container">
       <div class="profile-header">
         <div class="profile-image">
-          <img :src="loggedInUser.profileImage" alt="Profile image"> <!-- Bind the src to loggedInUser.profileImage -->
+          <img :src="loggedInUser.profilePicture" alt="Profile image"> <!-- Bind the src to loggedInUser.profileImage -->
         </div>
         <div class="profile-information">
           <h2 class="username">{{ loggedInUser.displayName }}</h2>
