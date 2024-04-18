@@ -15,6 +15,10 @@ export class SessionService {
     get token() {
         return this._token;
     }
+    //How to test this in console.log?
+    get user() {
+        return this._user;
+    }
 
     async asyncSignIn(email, password) {
         const body = JSON.stringify({ email: email, password: password });

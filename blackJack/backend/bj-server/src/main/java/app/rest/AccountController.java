@@ -2,12 +2,16 @@ package app.rest;
 
 import app.models.Account;
 import app.models.Lobby;
+import app.models.ProfileBatuhan;
 import app.repositories.EntityRepository;
+import app.repositories.ProfileBatuhanRepository;
 import app.rest.exceptions.PreConditionFailedException;
 import app.rest.exceptions.PreConditionNotFoundException;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,7 +22,8 @@ public class AccountController {
 
     @Autowired
     private EntityRepository<Account> accountEntityRepository;
-
+    @Autowired
+    private ProfileBatuhanRepository profileBatuhanRepository;
     @PostMapping(path = "makeAccount", produces = "application/json")
     public Account addAccount(@RequestBody Account account) {
 
@@ -68,4 +73,26 @@ public class AccountController {
 
         return ResponseEntity.ok().body(account);
     }
+    @PostMapping("/update")
+    public ProfileBatuhan updateProfileBatuhan(@RequestBody ProfileBatuhan updatedProfileBatuhan) {
+        // Fetch the existing profile
+        ProfileBatuhan existingProfileBatuhan = profileBatuhanRepository.findById(updatedProfileBatuhan.getId());
+
+        if (existingProfileBatuhan != null) {
+            // Update the existing profile with the new data
+            existingProfileBatuhan.setCountry(updatedProfileBatuhan.getCountry());
+            existingProfileBatuhan.setAge(updatedProfileBatuhan.getAge());
+            existingProfileBatuhan.setCredits(updatedProfileBatuhan.getCredits());
+            existingProfileBatuhan.setMatchesWon(updatedProfileBatuhan.getMatchesWon());
+            existingProfileBatuhan.setTotalGamesPlayed(updatedProfileBatuhan.getTotalGamesPlayed());
+            existingProfileBatuhan.setEmail(updatedProfileBatuhan.getEmail());
+            existingProfileBatuhan.setName(updatedProfileBatuhan.getName());
+
+            // Save the updated profile
+            profileBatuhanRepository.save(existingProfileBatuhan);
+        }
+
+        return existingProfileBatuhan;
+    }
+
 }

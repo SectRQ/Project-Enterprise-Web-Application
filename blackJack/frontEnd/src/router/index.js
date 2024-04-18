@@ -11,6 +11,7 @@ import BlackJackComponent from "@/components/BlackJackComponent.vue";
 import Lobby from "@/components/lobbyComponents/lobby.vue";
 import FriendList from "@/components/FriendList.vue";
 import imageStoringFireBase from "@/components/imageStoringFireBase.vue";
+import profileBatuhan from "@/components/profileBatuhan.vue";
 // import { SessionService } from "@/services/session-service"; // Adjust the path as needed
 // const sessionService = new SessionService();
 
@@ -28,6 +29,7 @@ const routes = [
     {name: 'friendList', path: '/friendList', component: FriendList},
     {name: 'notfound', path: '/:notFound(.*)', component: UnkownRoute},
     {name:'imageStoringFireBase', path: '/imageStoringFireBase', imageStoringFireBase},
+    {name: 'profileBatuhan', path: '/profileBatuhan', component: profileBatuhan},
 ];
 
 
