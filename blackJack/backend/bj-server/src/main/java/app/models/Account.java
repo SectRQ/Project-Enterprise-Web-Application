@@ -60,8 +60,6 @@ public class Account {
     public Account(Long id, String email, String hashedPassword, String role){
         this.id = id;
         this.email = email;
-        String[] parts = email.split("@");
-        this.displayName = parts[0];
         this.hashedPassword = hashedPassword;
         this.role = role;
     }

@@ -13,10 +13,10 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.Objects;
-
 
 
 @RestController
@@ -29,33 +29,31 @@ public class AuthenticationController {
 //    emailService emailService;
 
 
-
     @Autowired
     private EntityRepository<Account> accountEntityRepository;
 
     @PostMapping(path = "/login")
-    public ResponseEntity<Account> authenticateAccount(@RequestBody ObjectNode requestBody){
+    public ResponseEntity<Account> authenticateAccount(@RequestBody ObjectNode requestBody) {
         String email = requestBody.get("email").asText();
         String password = requestBody.get("password").asText();
-        boolean authenticated =  false;
-
+        Account authenticatedAccount = null;
         List<Account> accounts = this.accountEntityRepository.findByQuery("find_right_email", email);
         String hashedPassword = SecureHasher.secureHash("Email-" + email + ":" + password);
 
-        for (Account account: accounts){
+
+        for (Account account : accounts) {
             // if the email in form not found in h2
-            if (!Objects.equals(account.getEmail(), email)){
-                throw new NotAcceptableException("user not found with email: " + email);
+            if (!Objects.equals(account.getEmail(), email)) {
+                throw new NotAcceptableException("User not found with email: " + email);
             }
-            if (account.getHashedPassword().equals(hashedPassword)){
-                authenticated = true;
+            if (account.getHashedPassword().equals(hashedPassword)) {
+                authenticatedAccount = account;
                 break;
             }
         }
 
-        if (authenticated) {
-            Account account = new Account(0L, email, password, "registered user");
-            JWToken jwToken = new JWToken(account.getDisplayName(), account.getId(), account.getRole());
+        if (authenticatedAccount != null) {
+            JWToken jwToken = new JWToken(authenticatedAccount.getDisplayName(), authenticatedAccount.getId(), authenticatedAccount.getRole());
             String tokenString = jwToken.encode(
                     apiConfig.getIssuer(),
                     apiConfig.getPassphrase(),
@@ -64,14 +62,15 @@ public class AuthenticationController {
 
             return ResponseEntity.accepted()
                     .header(HttpHeaders.AUTHORIZATION, "Bearer " + tokenString)
-                    .body(account);
+                    .body(authenticatedAccount);
         } else {
             throw new NotAcceptableException("Cannot authenticate user by email=" + requestBody.get("email").asText());
         }
     }
 
+
     @PostMapping(path = "/signup", produces = "application/json")
-    public ResponseEntity<Account> makeAnAccount(@RequestBody ObjectNode signUpInfo){
+    public ResponseEntity<Account> makeAnAccount(@RequestBody ObjectNode signUpInfo) {
         String displayName = signUpInfo.get("displayName").asText();
         String email = signUpInfo.get("email").asText();
         String password = signUpInfo.get("password").asText();
