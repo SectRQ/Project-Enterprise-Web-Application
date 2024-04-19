@@ -19,8 +19,6 @@ public class Account {
     @Id
     private Long id;
 
-    @Embedded
-    private ProfileBatuhan profileBatuhan;
     private boolean active;
     private String activationCode;
     private LocalDateTime expiration;
@@ -72,37 +70,6 @@ public class Account {
         return UUID.randomUUID().toString();
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public ProfileBatuhan getProfileBatuhan() {
-        return profileBatuhan;
-    }
-
-    public void setProfileBatuhan(ProfileBatuhan profileBatuhan) {
-        this.profileBatuhan = profileBatuhan;
-    }
-
-    public void setActive(boolean active) {
-        this.active = active;
-    }
-
-    public void setActivationCode(String activationCode) {
-        this.activationCode = activationCode;
-    }
-
-    public void setExpiration(LocalDateTime expiration) {
-        this.expiration = expiration;
-    }
-
-    public static Random getRandomizer() {
-        return randomizer;
-    }
-
-    public static void setRandomizer(Random randomizer) {
-        Account.randomizer = randomizer;
-    }
 
     public void setExpiration() {
         this.expiration = LocalDateTime.now().plusMinutes(30);

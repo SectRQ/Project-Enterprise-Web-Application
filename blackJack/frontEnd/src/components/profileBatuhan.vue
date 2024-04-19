@@ -8,22 +8,28 @@
           <img src="/flags/belgium.png" alt="Profile image">
         </div>
         <div class="profile-information">
-          <h2 class="username">{{ loggedInUser.displayName }}</h2>
-          <p class="user-detail">{{ loggedInUser.email }}</p>
+<!--          Displayname-->
+          <h2 class="username">{}}</h2>
+<!--          Email-->
+          <p class="user-detail">{}</p>
         </div>
       </div>
       <div class="profile-stats">
         <div class="stat">
           <p>Matches won</p>
-          <h3>{{ loggedInUser.gamesWon}}</h3>
+<!--          Gameswon-->
+          <h3>{}</h3>
         </div>
         <div class="stat">
           <p>Credits</p>
-          <h3>${{ loggedInUser.credits }}</h3>
+          <!--Credits-->
+
+          <h3>${}</h3>
         </div>
         <div class="stat">
           <p>Total Games Played</p>
-          <h3>{{ loggedInUser.totalGamesPlayed }}</h3>
+          <!--Total Games Playe-->
+          <h3>{}</h3>
         </div>
       </div>
       <button class="saveData">Save</button>
@@ -40,19 +46,11 @@ export default {
   name: "ProfilePage",
   data() {
     return {
-      loggedInUser: null,
+
     };
   },
   async created() {
-    const userId = localStorage.getItem('userId');
-    this.loggedInUser = await accountAdaptor.asyncFindById(userId);
-    localStorage.setItem('user', JSON.stringify(this.loggedInUser));
-  },
-  mounted() {
-    const user = localStorage.getItem('user');
-    if (user) {
-      this.loggedInUser = JSON.parse(user);
-    }
+
   }
 }
 </script>
