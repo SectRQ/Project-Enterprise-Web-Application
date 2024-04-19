@@ -1,11 +1,11 @@
 export class ProfilesBatuhan {
-    constructor(id, name, age, country,profilePicture ,email, gamesWon, credits, totalGamesPlayed) {
+    constructor(id, age, country,profilePicture, gamesWon, credits, totalGamesPlayed) {
         this.id = id;
-        this.name = name;
+        // this.name = name;
         this.age = age;
         this.country = country;
         this.profilePicture = profilePicture;
-        this.email = email;
+        // this.email = email;
         this.gamesWon = gamesWon;
         this.credits = credits;
         this.totalGamesPlayed = totalGamesPlayed;

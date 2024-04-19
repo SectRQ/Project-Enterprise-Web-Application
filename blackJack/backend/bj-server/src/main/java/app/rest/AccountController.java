@@ -85,8 +85,7 @@ public class AccountController {
             existingProfileBatuhan.setCredits(updatedProfileBatuhan.getCredits());
             existingProfileBatuhan.setMatchesWon(updatedProfileBatuhan.getMatchesWon());
             existingProfileBatuhan.setTotalGamesPlayed(updatedProfileBatuhan.getTotalGamesPlayed());
-            existingProfileBatuhan.setEmail(updatedProfileBatuhan.getEmail());
-            existingProfileBatuhan.setName(updatedProfileBatuhan.getName());
+
 
             // Save the updated profile
             profileBatuhanRepository.save(existingProfileBatuhan);

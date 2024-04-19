@@ -9,6 +9,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Repository;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Transactional
@@ -19,7 +20,7 @@ public class ProfileBatuhanRepository implements EntityRepository<ProfileBatuhan
     @PersistenceContext
     protected EntityManager entityManager;
 
-//    @Override
+    //    @Override
 //    public List<ProfileBatuhan> findAll() {
 //        TypedQuery<ProfileBatuhan> query = entityManager.createQuery("select p from ProfileBatuhan p", ProfileBatuhan.class);
 //        return query.getResultList();
@@ -33,32 +34,73 @@ public class ProfileBatuhanRepository implements EntityRepository<ProfileBatuhan
 //        TypedQuery<Object[]> query = entityManager.createQuery(queryStr, Object[].class);
 //        return query.getResultList();
 //    }
-    @Transactional
-    public List<Object[]> findAllJoined() {
-        String queryStr = "SELECT \n" +
-                "    A.id,\n" +
-                "    A.displayName,\n" +
-                "    A.email,\n" +
-                "    P.credits,\n" +
-                "    P.matchesWon,\n" +
-                "    P.totalGamesPlayed,\n" +
-                "p.age,\n" +
-                "p.country\n" +
-                "FROM \n" +
-                "    Account A\n" +
-                "LEFT JOIN \n" +
-                "    ProfileBatuhan P ON A.email = P.email\n";
-        TypedQuery<Object[]> query = entityManager.createQuery(queryStr, Object[].class);
-        return query.getResultList();
-    }
+//    @Transactional
+//    public List<Object[]> findAllJoined() {
+//        String queryStr = "SELECT \n" +
+//                "    A.id,\n" +
+//                "    A.displayName,\n" +
+//                "    A.email,\n" +
+//                "    P.credits,\n" +
+//                "    P.matchesWon,\n" +
+//                "    P.totalGamesPlayed,\n" +
+//                "P.profilePicture,\n" +
+//                "p.age,\n" +
+//                "p.country\n" +
+//                "FROM \n" +
+//                "    Account A\n" +
+//                "LEFT JOIN \n" +
+//                "    ProfileBatuhan P ON A.email = P.email\n";
+//        TypedQuery<Object[]> query = entityManager.createQuery(queryStr, Object[].class);
+//        return query.getResultList();
+//    }
+//    @Transactional
+//    public void updateProfileBatuhanFromJoined() {
+//        List<Object[]> joinedData = findAllJoined();
+//
+//        for (Object[] row : joinedData) {
+//            Long id = (Long) row[0];
+//            String displayName = (String) row[1];
+//            String email = (String) row[2];
+//            double credits = (double) row[3];
+//            int matchesWon = (int) row[4];
+//            int totalGamesPlayed = (int) row[5];
+//            String profilePicture = (String) row[6];
+//            String age = (String) row[7];
+//            String country = (String) row[8];
+//
+//            ProfileBatuhan profileBatuhan = findById(id);
+//            if (profileBatuhan != null) {
+////                profileBatuhan.setName(displayName);
+////                profileBatuhan.setEmail(email);
+//                profileBatuhan.setCredits(credits);
+//                profileBatuhan.setMatchesWon(matchesWon);
+//                profileBatuhan.setTotalGamesPlayed(totalGamesPlayed);
+//                profileBatuhan.setProfilePicture(profilePicture);
+//                profileBatuhan.setAge(age);
+//                profileBatuhan.setCountry(country);
+//
+//                save(profileBatuhan);
+//            }
+//        }
+//    }
+
+//    @Override
+//    public List<ProfileBatuhan> findAll() {
+//        TypedQuery<ProfileBatuhan> query = entityManager.createQuery("SELECT p FROM ProfileBatuhan p", ProfileBatuhan.class);
+//        return query.getResultList();
+//    }
+
+
     @Override
     public List<ProfileBatuhan> findAll() {
-        TypedQuery<ProfileBatuhan> query = entityManager.createQuery("SELECT p FROM ProfileBatuhan p", ProfileBatuhan.class);
-        return query.getResultList();
+        TypedQuery<Account> query = entityManager.createQuery("SELECT a FROM Account a", Account.class);
+        List<Account> accounts = query.getResultList();
+        List<ProfileBatuhan> profileBatuhanList = new ArrayList<>();
+        for (Account account : accounts) {
+            profileBatuhanList.add(account.getProfileBatuhan());
+        }
+        return profileBatuhanList;
     }
-
-
-
 
     @Override
     public ProfileBatuhan findById(long id) {

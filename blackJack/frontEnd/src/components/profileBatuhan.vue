@@ -1,19 +1,16 @@
 <template>
   <navBar></navBar>
-  <div class="profile-page" v-if="loggedInUser">
+  <div class="profile-page">
     <div class="profile-container">
       <div class="profile-header">
         <div class="profile-image">
-          <img :src="loggedInUser.profilePicture" alt="Profile image"> <!-- Bind the src to loggedInUser.profileImage -->
+<!--          <img :src="loggedInUser.profilePicture" alt="Profile image">-->
+          <img src="/flags/belgium.png" alt="Profile image">
         </div>
         <div class="profile-information">
           <h2 class="username">{{ loggedInUser.displayName }}</h2>
           <p class="user-detail">{{ loggedInUser.email }}</p>
-          <img :src="loggedInUser.country" alt="Country image"> <!-- Bind the src to loggedInUser.countryImage -->
-          <p class="user-detail">{{ loggedInUser.profilePicture }}</p>
-          <p class="user-detail">{{ loggedInUser.email }}</p>
         </div>
-      </div>
       </div>
       <div class="profile-stats">
         <div class="stat">
@@ -29,13 +26,13 @@
           <h3>{{ loggedInUser.totalGamesPlayed }}</h3>
         </div>
       </div>
-
       <button class="saveData">Save</button>
     </div>
+  </div>
 </template>
 <script>
 import navBar from "@/components/NavBar.vue";
-import { accountAdaptor } from "@/services/accountAdaptor"; // Import the accountAdaptor class
+import { accountAdaptor } from "@/services/accountAdaptor";
 
 export default {
   components: {navBar},
@@ -43,23 +40,14 @@ export default {
   name: "ProfilePage",
   data() {
     return {
-      profilesBatuhan: [], // change this to an array
-      loggedInUser: null, // add this to store the logged-in user data
+      loggedInUser: null,
     };
   },
   async created() {
-    // Fetch the logged-in user data from the API when the component is created
-    const response = await accountAdaptor.getLoggedInUser();
-    this.loggedInUser = response.data;
-
-     },
-  // mounted() {
-  //   // Fetch the logged-in user data from the session storage when the component is mounted
-  //   const user = sessionStorage.getItem('user');
-  //   if (user) {
-  //     this.loggedInUser = JSON.parse(user);
-  //   }
-  // },
+    const userId = localStorage.getItem('userId');
+    this.loggedInUser = await accountAdaptor.asyncFindById(userId);
+    localStorage.setItem('user', JSON.stringify(this.loggedInUser));
+  },
   mounted() {
     const user = localStorage.getItem('user');
     if (user) {
@@ -67,7 +55,8 @@ export default {
     }
   }
 }
-</script><style scoped>
+</script>
+<style scoped>
 .profile-page {
   padding: 20px;
   display: flex;

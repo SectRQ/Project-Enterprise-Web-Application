@@ -1,7 +1,9 @@
 package app.rest;
 
+import app.models.Account;
 import app.models.ProfileBatuhan;
 import app.repositories.ProfileBatuhanRepository;
+import org.apache.tomcat.util.net.openssl.ciphers.Authentication;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -57,9 +59,5 @@ public class ProfileBatuhanController {
         } else {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
-    }
-    @GetMapping("/joined")
-    public List<Object[]> getAllJoined() {
-        return profileBatuhanRepository.findAllJoined();
     }
 }

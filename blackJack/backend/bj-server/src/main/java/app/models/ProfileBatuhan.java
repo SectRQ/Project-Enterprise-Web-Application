@@ -1,33 +1,34 @@
 package app.models;
 
+import jakarta.persistence.Embeddable;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 
-@Entity
+@Embeddable
 public class ProfileBatuhan{
 
     @Id
     private Long id;
-    private String name;
+//    private String name;
     private String age;
 
     private String profilePicture;
 
     private String country;
 
-    private String email;
+//    private String email;
     private int matchesWon;
     private double credits;
     private int totalGamesPlayed;
 
 
-    public ProfileBatuhan(Long id, String name, String age, String country,String profilePicture ,String email, int matchesWon, double credits, int totalGamesPlayed) {
+    public ProfileBatuhan(Long id,  String age, String country,String profilePicture , int matchesWon, double credits, int totalGamesPlayed) {
         this.id = id;
-        this.name = name;
+//        this.name = name;
         this.age = age;
         this.country = country;
         this.profilePicture = profilePicture;
-        this.email = email;
+//        this.email = email;
         this.matchesWon = matchesWon;
         this.credits = credits;
         this.totalGamesPlayed = totalGamesPlayed;
@@ -45,13 +46,13 @@ public class ProfileBatuhan{
         this.id = id;
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
+//    public String getName() {
+//        return name;
+//    }
+//
+//    public void setName(String name) {
+//        this.name = name;
+//    }
 
     public String getAge() {
         return age;
@@ -77,13 +78,13 @@ public class ProfileBatuhan{
         this.profilePicture = profilePicture;
     }
 
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
+//    public String getEmail() {
+//        return email;
+//    }
+//
+//    public void setEmail(String email) {
+//        this.email = email;
+//    }
 
     public int getMatchesWon() {
         return matchesWon;

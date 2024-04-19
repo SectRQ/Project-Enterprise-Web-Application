@@ -121,7 +121,7 @@ export class accountAdaptor {
         }
     }
 
-     async asyncFindById(id) {
+   static async asyncFindById(id) {
         console.log('found (' + id + ')...');
         console.log('resourcesUrl:', this.resourcesUrl);
 
@@ -140,34 +140,6 @@ export class accountAdaptor {
             return null; // Handle the error by returning null or another default value
         }
     }
-    static async getLoggedInUser() {
-        try {
-            const response = await fetch(this.resourcesUrl + "/getLoggedInUser", {
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            });
-
-            if (!response.ok) {
-                console.error("Error getting logged in user:", response.status, response.statusText);
-                return null;
-            }
-
-            // Check if response body is not empty before parsing as JSON
-            const responseBody = await response.text();
-            if (!responseBody.trim()) {
-                return null; // Return null if the response body is empty
-            }
-
-            // Map JSON object to an instance of the Offer class
-            return JSON.parse(responseBody);
-    }
-    catch (error) {
-        console.error("Error getting logged in user:", error);
-        return null;
-    }
-}
 }
 
 
