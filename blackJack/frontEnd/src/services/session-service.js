@@ -15,16 +15,12 @@ export class SessionService {
     get token() {
         return this._token;
     }
-    //How to test this in console.log?
-    get user() {
-        return this._user;
-    }
 
     async asyncSignIn(email, password) {
-        const body = JSON.stringify({ email: email, password: password });
+        const body = JSON.stringify({email: email, password: password});
         let response = await fetch(this.RESOURCES_URL + "/login", {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {'Content-Type': 'application/json'},
             body: body,
             credentials: 'include',
         });
@@ -47,11 +43,17 @@ export class SessionService {
             return response;
         }
     }
-    async signUp(displayName, email, password, confirmPassword){
-        const body = JSON.stringify({ displayName: displayName, email: email, password: password, confirmPassword: confirmPassword });
+
+    async signUp(displayName, email, password, confirmPassword) {
+        const body = JSON.stringify({
+            displayName: displayName,
+            email: email,
+            password: password,
+            confirmPassword: confirmPassword
+        });
         let response = await fetch(this.RESOURCES_URL + "/signup", {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {'Content-Type': 'application/json'},
             body: body,
             credentials: 'include',
         });
@@ -79,18 +81,18 @@ export class SessionService {
             // removes the token from localStorage if localStorage and sessionStorage are equal
             if (window.localStorage === window.sessionStorage) {
                 window.sessionStorage.removeItem(this.BROWSER_STORAGE_ITEM_NAME);
-                window.sessionStorage.removeItem(this.BROWSER_STORAGE_ITEM_NAME+"_ACC");
+                window.sessionStorage.removeItem(this.BROWSER_STORAGE_ITEM_NAME + "_ACC");
 
                 window.localStorage.removeItem(this.BROWSER_STORAGE_ITEM_NAME);
-                window.localStorage.removeItem(this.BROWSER_STORAGE_ITEM_NAME+"_ACC");
+                window.localStorage.removeItem(this.BROWSER_STORAGE_ITEM_NAME + "_ACC");
 
             }
         } else {
             // save the new token in localStorage and sessionStorage
             window.sessionStorage.setItem(this.BROWSER_STORAGE_ITEM_NAME, token);
             window.localStorage.setItem(this.BROWSER_STORAGE_ITEM_NAME, token);
-            window.sessionStorage.setItem(this.BROWSER_STORAGE_ITEM_NAME+"_ACC", JSON.stringify(user));
-            window.localStorage.setItem(this.BROWSER_STORAGE_ITEM_NAME+"_ACC", JSON.stringify(user));
+            window.sessionStorage.setItem(this.BROWSER_STORAGE_ITEM_NAME + "_ACC", JSON.stringify(user));
+            window.localStorage.setItem(this.BROWSER_STORAGE_ITEM_NAME + "_ACC", JSON.stringify(user));
 
         }
     }
@@ -118,11 +120,26 @@ export class SessionService {
         return this._token;
     }
 
+    async fetchUserProfile(id) {
+        const response = await fetch(this.RESOURCES_URL + "/profileBatuhan/" + id, {
+            method: 'GET',
+            headers: {
+                'Authorization': this.token,
+            }
+        });
+
+        if (response.ok) {
+            return await response.json();
+        } else {
+            throw new Error('Failed to fetch user profile');
+        }
+    }
+
+
     signOut() {
         console.log("Signing out...");
         this.saveTokenIntoBrowserStorage(null, null);
-        this._user = null;
-        console.log("Signed out. User:", this._user);
+        console.log("Signed out. token:", this._token);
     }
 
     isAuthenticated() {

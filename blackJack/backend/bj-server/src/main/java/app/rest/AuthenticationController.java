@@ -103,4 +103,16 @@ public class AuthenticationController {
 
 
     }
+
+    @GetMapping(path = "/profileBatuhan/{id}", produces = "application/json")
+    public ResponseEntity<Account> getUserProfile(@PathVariable Long id) {
+        Account account = accountEntityRepository.findById(id);
+
+        if (account != null) {
+            return ResponseEntity.ok(account);
+        } else {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
+        }
+    }
+
 }
