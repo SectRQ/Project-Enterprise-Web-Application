@@ -29,15 +29,19 @@
       <button class="saveData">Save</button>
     </div>
   </div>
-<!--  <form @submit.prevent="updateEmail">-->
+  <form @submit.prevent="updateEmail">
     <input class="changeEmail" type="email" v-model="newEmail" required>
     <button type="submit">Update Email</button>
+  </form>
+<!--  <form @submit.prevent="updateEmail">-->
+<!--    <input class="changeEmail" type="email" v-model="newEmail" required>-->
+<!--    <button type="submit">Update Email</button>-->
 <!--  </form>-->
 </template>
 <script>
 import navBar from "@/components/NavBar.vue";
+import {accountAdaptor} from "@/services/accountAdaptor";
 // import axios from "axios";
-
 export default {
   components: {navBar},
   inject: ['sessionService'],
@@ -75,6 +79,19 @@ export default {
         console.error('Error fetching user profile:', error);
       }
     },
+    async updateEmail() {
+      try {
+        const response = await this.sessionService.updateMailProfile(this.userId, this.newEmail);
+
+        // Update the email in the frontend
+        this.email = this.newEmail;
+
+        // Clear the newEmail field
+        this.newEmail = '';
+      } catch (error) {
+        console.error('Error updating email:', error);
+      }
+    }
     // async updateEmail() {
     //   try {
     //     const response = await axios.put(`http://localhost:8085/authentication/updateEmail/${this.userId}`, {

@@ -114,4 +114,26 @@ public class AuthenticationController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
         }
     }
+    //In authentication controller, add a new endpoint that updates the email of an account with a given id.
+    @PutMapping(path = "/updateEmail/{id}", produces = "application/json")
+    public ResponseEntity<Account> updateEmail(@PathVariable Long id, @RequestBody ObjectNode requestBody) {
+        // Retrieve the new email from the request body
+        String newEmail = requestBody.get("email").asText();
+
+        // Find the account with the given id
+        Account account = accountEntityRepository.findById(id);
+
+        if (account != null) {
+            // Update the email of the account
+            account.setEmail(newEmail);
+
+            // Save the updated account to the database
+            accountEntityRepository.save(account);
+
+            // Return the updated account
+            return ResponseEntity.ok(account);
+        } else {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
+        }
+    }
 }

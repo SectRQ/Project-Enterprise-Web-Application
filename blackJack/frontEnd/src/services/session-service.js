@@ -145,4 +145,27 @@ export class SessionService {
     isAuthenticated() {
         return !!this._user;
     }
+    async updateMailProfile(id, email) {
+        const body = JSON.stringify({email: email});
+        let response = await fetch(this.RESOURCES_URL + "/updateEmail/" + id, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': this.token,
+            },
+            body: body,
+        });
+
+        if (!response.ok) {
+            console.error('Update failed session service:', response);
+            return null;
+        }
+
+        if (response.ok) {
+            return await response.json();
+        } else {
+            console.log(response);
+            return response;
+        }
+    }
 }

@@ -166,6 +166,28 @@ return await this.fetchJson(this.resourcesUrl + "/getProfile")
             return null;
         }
     }
+
+
+    // static async updateEmail(id, newEmail) {
+    //     try {
+    //         const response = await fetch(this.resourcesUrl + "/updateEmail/" + id, {
+    //             method: 'PUT',
+    //             headers: {
+    //                 'Content-Type': 'application/json'
+    //             },
+    //             body: JSON.stringify({ email: newEmail })
+    //         });
+    //
+    //         if (!response.ok) {
+    //             throw new Error(`Failed to update email. Status: ${response.status}`);
+    //         }
+    //
+    //         return await response.json();
+    //     } catch (error) {
+    //         console.error(`Error updating email:`, error);
+    //         return null;
+    //     }
+    // }
 }
 
 
