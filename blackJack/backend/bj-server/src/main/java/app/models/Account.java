@@ -28,6 +28,73 @@ public class Account {
     private String role;
     private static Random randomizer = new Random();
 
+    @Column(columnDefinition = "int default 0")
+    private int age;
+
+    private String country;
+
+    @Column(columnDefinition = "int default 0")
+    private String profilePicture;
+
+    @Column(columnDefinition = "int default 0")
+    private int matchesWon;
+
+    @Column(columnDefinition = "int default 0")
+    private double credits;
+
+    @Column(columnDefinition = "int default 0")
+    private int totalGamesPlayed;
+
+
+
+
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    public String getCountry() {
+        return country;
+    }
+
+    public void setCountry(String country) {
+        this.country = country;
+    }
+
+    public String getProfilePicture() {
+        return profilePicture;
+    }
+
+    public void setProfilePicture(String profilePicture) {
+        this.profilePicture = profilePicture;
+    }
+
+    public int getMatchesWon() {
+        return matchesWon;
+    }
+
+    public void setMatchesWon(int matchesWon) {
+        this.matchesWon = matchesWon;
+    }
+
+    public double getCredits() {
+        return credits;
+    }
+
+    public void setCredits(double credits) {
+        this.credits = credits;
+    }
+
+    public int getTotalGamesPlayed() {
+        return totalGamesPlayed;
+    }
+
+    public void setTotalGamesPlayed(int totalGamesPlayed) {
+        this.totalGamesPlayed = totalGamesPlayed;
+    }
     @ManyToOne
     private Lobby lobby;
     @ManyToMany
@@ -54,6 +121,8 @@ public class Account {
         this.active = false; // new accs are inactive at first
         this.activationCode = generateActivationCode();
         this.expiration = getExpiration();
+
+
     }
 
     // constructor for the login

@@ -9,7 +9,7 @@ public class ProfileBatuhan{
     @Id
     private Long id;
     private String name;
-    private String age;
+    private int age;
 
     private String profilePicture;
 
@@ -21,7 +21,7 @@ public class ProfileBatuhan{
     private int totalGamesPlayed;
 
 
-    public ProfileBatuhan(Long id, String name, String age, String country,String profilePicture ,String email, int matchesWon, double credits, int totalGamesPlayed) {
+    public ProfileBatuhan(Long id, String name, int age, String country,String profilePicture ,String email, int matchesWon, double credits, int totalGamesPlayed) {
         this.id = id;
         this.name = name;
         this.age = age;
@@ -53,11 +53,11 @@ public class ProfileBatuhan{
         this.name = name;
     }
 
-    public String getAge() {
+    public int getAge() {
         return age;
     }
 
-    public void setAge(String age) {
+    public void setAge(int age) {
         this.age = age;
     }
 

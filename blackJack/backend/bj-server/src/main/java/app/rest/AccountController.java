@@ -7,11 +7,14 @@ import app.rest.exceptions.PreConditionFailedException;
 import app.rest.exceptions.PreConditionNotFoundException;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/account")
@@ -69,5 +72,26 @@ public class AccountController {
 
         return ResponseEntity.ok().body(account);
     }
+    @Transactional
+    @PutMapping(path = "/updateEmail/{id}", produces = "application/json")
+    public ResponseEntity<Account> updateEmail(@PathVariable Long id, @RequestBody Map<String, String> requestBody) {
+        // Retrieve the new email from the request body
+        String newEmail = requestBody.get("email");
 
+        // Find the account with the given id
+        Account account = accountEntityRepository.findById(id);
+
+        if (account != null) {
+            // Update the email of the account
+            account.setEmail(newEmail);
+
+            // Save the updated account to the database
+            accountEntityRepository.save(account);
+
+            // Return the updated account
+            return ResponseEntity.ok(account);
+        } else {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
+        }
+    }
 }

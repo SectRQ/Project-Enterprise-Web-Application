@@ -140,6 +140,32 @@ export class accountAdaptor {
             return null; // Handle the error by returning null or another default value
         }
     }
+    async getProfile(){
+return await this.fetchJson(this.resourcesUrl + "/getProfile")
+
+    }
+
+    static async getProfileData() {
+        // Define the URL for fetching the profile data
+        const url = this.resourcesUrl + "/getProfile";
+
+        try {
+            // Fetch the data from the backend
+            const response = await fetch(url);
+
+            // If the response is not ok (status code is not in the range 200-299), throw an error
+            if (!response.ok) {
+                throw new Error(`Failed to fetch profile data. Status: ${response.status}`);
+            }
+
+            // Parse the response body as JSON and return it
+            return await response.json();
+        } catch (error) {
+            // If an error occurred (network error, or response was not ok), log it and return null
+            console.error(`Error fetching profile data:`, error);
+            return null;
+        }
+    }
 }
 
 
