@@ -9,12 +9,18 @@ import app.security.JWToken;
 import app.security.SecureHasher;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.List;
 import java.util.Objects;
 
@@ -28,6 +34,7 @@ public class AuthenticationController {
 //    @Autowired
 //    emailService emailService;
 
+    private static String UPLOADED_FOLDER = "/blackJack/backend/imageStore/";
 
     @Autowired
     private EntityRepository<Account> accountEntityRepository;
@@ -136,4 +143,37 @@ public class AuthenticationController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
         }
     }
+    //insert profile image
+    @PostMapping(path = "/uploadProfileImage/{id}", produces = "application/json")
+    public ResponseEntity<Account> insertProfileImage(@PathVariable Long id, @RequestParam("file") MultipartFile file) {
+        if (file.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "File is empty");
+        }
+
+        Account account = accountEntityRepository.findById(id);
+
+        if (account != null) {
+            try {
+                byte[] bytes = file.getBytes();
+                String filename = sanitizeFilename(file.getOriginalFilename());
+                Path path = Paths.get(UPLOADED_FOLDER + filename);
+                Files.write(path, bytes);
+                account.setProfilePicture(path.toString());
+                accountEntityRepository.save(account);
+                return ResponseEntity.ok(account);
+            } catch (IOException e) {
+                throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Error while uploading the file");
+            } catch (DataAccessException e) {
+                throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Error while saving the account");
+            }
+        } else {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
+        }
+    }
+
+    private String sanitizeFilename(String filename) {
+        return filename.replaceAll("[^a-zA-Z0-9\\.\\-]", "_");
+    }
+
+
 }

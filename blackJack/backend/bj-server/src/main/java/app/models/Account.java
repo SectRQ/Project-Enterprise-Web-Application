@@ -28,21 +28,22 @@ public class Account {
     private String role;
     private static Random randomizer = new Random();
 
-    @Column(columnDefinition = "int default 0")
+    @Column
     private int age;
 
+    @Column
     private String country;
 
-    @Column(columnDefinition = "int default 0")
+    @Column
     private String profilePicture;
 
-    @Column(columnDefinition = "int default 0")
+    @Column
     private int matchesWon;
 
-    @Column(columnDefinition = "int default 0")
+    @Column
     private double credits;
 
-    @Column(columnDefinition = "int default 0")
+    @Column
     private int totalGamesPlayed;
 
 

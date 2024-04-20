@@ -4,8 +4,16 @@
     <div class="profile-container">
       <div class="profile-header">
         <div class="profile-image">
-          <!--          <img :src="loggedInUser.profilePicture" alt="Profile image">-->
-          <img src="/flags/belgium.png" alt="Profile image">
+<!--                    <img :src="matchesWon.profilePicture" alt="Profile image">-->
+<!--          <img src="/flags/belgium.png" alt="Profile image">-->
+          <img :src="profilePicture" alt="Profile image">
+          <form @submit.prevent="updateProfile">
+            <!-- ... -->
+            <input type="file" @change="onFileChange">
+            <button type="submit">Updata image</button>
+
+            <!-- ... -->
+          </form>
         </div>
         <div class="profile-information">
           <h2 class="username">{{ this.displayName }}</h2>
@@ -15,7 +23,7 @@
       <div class="profile-stats">
         <div class="stat">
           <p>Matches won</p>
-          <h3>{{ this.gamesWon}}</h3>
+          <h3>{{ this.matchesWon }}</h3>
         </div>
         <div class="stat">
           <p>Credits</p>
@@ -33,14 +41,15 @@
     <input class="changeEmail" type="email" v-model="newEmail" required>
     <button type="submit">Update Email</button>
   </form>
-<!--  <form @submit.prevent="updateEmail">-->
-<!--    <input class="changeEmail" type="email" v-model="newEmail" required>-->
-<!--    <button type="submit">Update Email</button>-->
-<!--  </form>-->
+  <!--  <form @submit.prevent="updateEmail">-->
+  <!--    <input class="changeEmail" type="email" v-model="newEmail" required>-->
+  <!--    <button type="submit">Update Email</button>-->
+  <!--  </form>-->
 </template>
 <script>
 import navBar from "@/components/NavBar.vue";
 import {accountAdaptor} from "@/services/accountAdaptor";
+import axios from "axios";
 // import axios from "axios";
 export default {
   components: {navBar},
@@ -51,10 +60,12 @@ export default {
       authenticatedUser: null,
       email: null,
       displayName: null,
-      gamesWon: 0,
+      matchesWon: 0,
       credits: 0,
       totalGamesPlayed: 0,
-      newEmail: ''
+      newEmail: '',
+      profilePicture: null,  // Default image
+      selectedFile: null
     };
   },
   mounted() {
@@ -73,7 +84,18 @@ export default {
         this.email = accountInfo.email;
         this.displayName = accountInfo.displayName;
 
-        this.authenticatedUser = await this.sessionService.fetchUserProfile(this.userId);
+        //Get the account information from the backend
+        const account = await this.sessionService.fetchUserProfile(this.userId);
+        // access the gamesWon, credits and totalGamesPlayed properties of the account information object
+        this.matchesWon = account.matchesWon;
+        this.credits = account.credits;
+        this.totalGamesPlayed = account.totalGamesPlayed;
+
+        this.authenticatedUser = account;
+
+        console.log("userNigga: ", this.authenticatedUser)
+
+        // this.authenticatedUser = await this.sessionService.fetchUserProfile(this.userId);
         console.log("user: ", this.authenticatedUser)
       } catch (error) {
         console.error('Error fetching user profile:', error);
@@ -91,7 +113,29 @@ export default {
       } catch (error) {
         console.error('Error updating email:', error);
       }
-    }
+    },
+    onFileChange(e) {
+      this.selectedFile = e.target.files[0];
+      this.profilePicture = URL.createObjectURL(this.selectedFile);
+    },
+    async updateProfile() {
+      try {
+        await this.sessionService.updateProfilePicture(this.userId, this.selectedFile);
+        // Clear the selectedFile field
+        this.selectedFile = null;
+      } catch (error) {
+        console.error('Error updating profile picture:', error);
+      }
+    },
+
+
+
+    // onFileChange(e) {
+    //   const file = e.target.files[0];
+    //   this.profilePicture = URL.createObjectURL(file);
+    // },
+
+
     // async updateEmail() {
     //   try {
     //     const response = await axios.put(`http://localhost:8085/authentication/updateEmail/${this.userId}`, {
@@ -111,11 +155,12 @@ export default {
 }
 </script>
 <style scoped>
-.changeEmail{
+.changeEmail {
   margin-bottom: 90px;
   margin-left: 300px;
   width: 50%;
 }
+
 .profile-page {
   padding: 20px;
   display: flex;
@@ -126,6 +171,7 @@ export default {
   background-repeat: repeat;
   background-size: 0px;
 }
+
 .profile-container {
   width: 100%;
   max-width: 960px;
@@ -134,6 +180,7 @@ export default {
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   overflow: hidden;
 }
+
 .profile-header {
   display: flex;
   background-color: #4CAF50;
@@ -141,6 +188,7 @@ export default {
   padding: 20px;
   align-items: center;
 }
+
 .profile-image img {
   width: 120px;
   height: 120px;
@@ -148,31 +196,38 @@ export default {
   border: 4px solid white;
   object-fit: cover;
 }
+
 .profile-information {
   margin-left: 20px;
 }
+
 .username {
   margin: 0;
   font-size: 1.5em;
 }
+
 .user-detail {
   margin: 5px 0;
   font-size: 1em;
 }
+
 .profile-stats {
   display: flex;
   background: #f0f0f0;
   padding: 20px;
 }
+
 .stat {
   flex: 1;
   text-align: center;
 }
+
 .stat h3 {
   margin: 0;
   color: #4CAF50;
   font-size: 1.5em;
 }
+
 .editBtn {
   display: block;
   width: 100%;
@@ -185,25 +240,31 @@ export default {
   cursor: pointer;
   transition: background-color 0.3s;
 }
+
 .editBtn:hover {
   background-color: #367c39;
 }
+
 @media (max-width: 768px) {
   .profile-header {
     flex-direction: column;
     text-align: center;
   }
+
   .profile-image img {
     margin-bottom: 15px;
   }
+
   .profile-information {
     margin-left: 0;
   }
 }
+
 @media (max-width: 480px) {
   .profile-stats {
     flex-direction: column;
   }
+
   .stat {
     padding: 10px 0;
   }
