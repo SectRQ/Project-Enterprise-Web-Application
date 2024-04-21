@@ -34,7 +34,7 @@ public class Account {
     @Column
     private String country;
 
-    @Column
+    @Column(columnDefinition="LONGTEXT")
     private String profilePicture;
 
     @Column

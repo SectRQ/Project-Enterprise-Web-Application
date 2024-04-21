@@ -4,9 +4,11 @@
     <div class="profile-container">
       <div class="profile-header">
         <div class="profile-image">
-<!--                    <img :src="matchesWon.profilePicture" alt="Profile image">-->
-<!--          <img src="/flags/belgium.png" alt="Profile image">-->
-          <img :src="profilePicture" alt="Profile image">
+          <!--                    <img :src="matchesWon.profilePicture" alt="Profile image">-->
+          <!--          <img src="/flags/belgium.png" alt="Profile image">-->
+          <!--          Base64 image profile-->
+          <img :src="profilePictureUrl" alt="Profile image">          <!-- Default image
+          <img :src="profilePicture" alt="Profile image">-->
           <form @submit.prevent="updateProfile">
             <!-- ... -->
             <input type="file" @change="onFileChange">
@@ -46,6 +48,13 @@
   <!--    <button type="submit">Update Email</button>-->
   <!--  </form>-->
 </template>
+
+
+
+
+
+
+
 <script>
 import navBar from "@/components/NavBar.vue";
 import {accountAdaptor} from "@/services/accountAdaptor";
@@ -90,10 +99,11 @@ export default {
         this.matchesWon = account.matchesWon;
         this.credits = account.credits;
         this.totalGamesPlayed = account.totalGamesPlayed;
+        this.profilePicture = account.profilePicture; // Set the base64 string
 
         this.authenticatedUser = account;
 
-        console.log("userNigga: ", this.authenticatedUser)
+        console.log("user: ", this.authenticatedUser)
 
         // this.authenticatedUser = await this.sessionService.fetchUserProfile(this.userId);
         console.log("user: ", this.authenticatedUser)
@@ -123,38 +133,67 @@ export default {
         await this.sessionService.updateProfilePicture(this.userId, this.selectedFile);
         // Clear the selectedFile field
         this.selectedFile = null;
+        // Fetch the user's profile data again to update the authenticatedUser object
+        await this.fetchUserProfile();
       } catch (error) {
         console.error('Error updating profile picture:', error);
       }
     },
-
-
-
-    // onFileChange(e) {
-    //   const file = e.target.files[0];
-    //   this.profilePicture = URL.createObjectURL(file);
-    // },
-
-
-    // async updateEmail() {
-    //   try {
-    //     const response = await axios.put(`http://localhost:8085/authentication/updateEmail/${this.userId}`, {
-    //       email: this.newEmail
-    //     });
-    //
-    //     // Update the email in the frontend
-    //     this.email = this.newEmail;
-    //
-    //     // Clear the newEmail field
-    //     this.newEmail = '';
-    //   } catch (error) {
-    //     console.error('Error updating email:', error);
-    //   }
-    // }
+  },
+  computed: {
+    profilePictureUrl() {
+      return `data:image/png;base64,${this.profilePicture}`;
+    }
   }
+
+
+
+  // onFileChange(e) {
+  //   const file = e.target.files[0];
+  //   this.profilePicture = URL.createObjectURL(file);
+  // },
+
+
+  // async updateEmail() {
+  //   try {
+  //     const response = await axios.put(`http://localhost:8085/authentication/updateEmail/${this.userId}`, {
+  //       email: this.newEmail
+  //     });
+  //
+  //     // Update the email in the frontend
+  //     this.email = this.newEmail;
+  //
+  //     // Clear the newEmail field
+  //     this.newEmail = '';
+  //   } catch (error) {
+  //     console.error('Error updating email:', error);
+  //   }
+  // }
+
 }
 </script>
 <style scoped>
+.photoStore {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 45%;
+  height: 40%;
+  width: 45%;
+}
+.photo-container {
+  background-color: #1a713c;
+  width: 20%  ;
+  height: 50%;
+}
+.photo {
+  justify-content: center;
+  align-items: center;
+  margin-right: 45%;
+  height: 40%;
+  width: 45%;
+}
+
 .changeEmail {
   margin-bottom: 90px;
   margin-left: 300px;

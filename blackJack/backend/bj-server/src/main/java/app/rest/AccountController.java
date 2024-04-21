@@ -18,6 +18,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Base64;
 import java.util.List;
 import java.util.Map;
 
@@ -113,11 +114,8 @@ public class AccountController {
 
         if (account != null) {
             try {
-                byte[] bytes = file.getBytes();
-                String filename = sanitizeFilename(file.getOriginalFilename());
-                Path path = Paths.get(UPLOADED_FOLDER + filename);
-                Files.write(path, bytes);
-                account.setProfilePicture(path.toString());
+                String base64Image = Base64.getEncoder().encodeToString(file.getBytes());
+                account.setProfilePicture(base64Image);
                 accountEntityRepository.save(account);
                 return ResponseEntity.ok(account);
             } catch (IOException e) {
@@ -128,8 +126,8 @@ public class AccountController {
         }
     }
 
-    private String sanitizeFilename(String filename) {
-        return filename.replaceAll("[^a-zA-Z0-9\\.\\-]", "_");
-    }
+//    private String sanitizeFilename(String filename) {
+//        return filename.replaceAll("[^a-zA-Z0-9\\.\\-]", "_");
+//    }
 
 }
