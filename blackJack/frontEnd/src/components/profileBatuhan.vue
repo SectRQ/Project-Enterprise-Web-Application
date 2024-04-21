@@ -76,11 +76,23 @@
           <span v-if="!editingAge" @click="editingAge = true">Age: {{ this.age }}</span>
           <input v-else type="number" v-model="age" @blur="editingAge = false; updateAge()" required>
         </h2>
-        <select v-model="selectedCountry" @change="updateCountry">
-          <option v-for="country in countries" :value="country.code" :key="country.code">
-            {{ country.code }}
-          </option>
-        </select>
+
+        <div class="optionBar" style="display: flex; align-items: center;">
+          <h3 class="country">Country</h3>
+          <select class="selected" v-model="selectedCountry" @change="updateCountry">
+            <option v-for="country in countries" :value="country.code" :key="country.code">
+              {{ country.code }}
+            </option>
+          </select>
+        </div>
+<!--        <h3 class="country">Country</h3>-->
+<!--        <div class="optionBar">-->
+<!--        <select class="selected" v-model="selectedCountry" @change="updateCountry">-->
+<!--          <option v-for="country in countries" :value="country.code" :key="country.code">-->
+<!--           {{ country.code }}-->
+<!--          </option>-->
+<!--        </select>-->
+<!--        </div>-->
       </div>
       <div class="profile-stats">
         <div class="stat">
@@ -295,6 +307,21 @@ export default {
 
 
 <style scoped>
+
+.selected{
+  width: 27em;
+  height: 30px;
+  border-radius: 5px;
+  background-color: darkolivegreen;
+  color: white;
+  font-size: 20px;
+  margin-left: 10px;
+}
+.optionBar {
+  margin-top: 3%;
+width: 60%;
+  height: 20%;
+}
 .editIcon {
   margin-bottom: 7px;
   width: 28px;
