@@ -49,16 +49,29 @@
   <navBar></navBar>
   <article class="total">
     <div class="profile-page">
-      <img :src="profilePictureUrl" alt="Profile image" class="round-image">
+<!--      <img :src="profilePictureUrl" alt="Profile image" class="round-image">-->
+      <img :src="profilePictureUrl" alt="Profile image" class="round-image" @click="triggerFileInput">
+
+      <form @submit.prevent="updateProfile">
+        <input type="file" @change="onFileChange" ref="fileInput">
+
+        <!-- ... -->
+<!--        <input type="file" @change="onFileChange">-->
+<!--        <button type="submit">Updata image</button>-->
+      </form>
+
     </div>
     <div class="profile-container">
       <div class="profile-header">
 
-
       </div>
       <div class="profile-information">
-        <h2 class="username">Name: {{ this.displayName }}</h2>
-        <p class="user-detail">Mail: {{ this.email }}</p>
+        <h2 class="username">
+          <img class="editIcon" src="@/assets/edit.png" alt="Edit icon" @click="editingName = !editingName" />
+          <span v-if="!editingName">Name: {{ this.displayName }}</span>
+          <input v-else type="text" v-model="displayName" @blur="editingName = false; updateName()" />
+        </h2>
+        <p class="user-detail">{{ this.email }}</p>
       </div>
       <div class="profile-stats">
         <div class="stat">
@@ -90,7 +103,151 @@
 
 </template>
 
+<script>
+import navBar from "@/components/NavBar.vue";
+import {accountAdaptor} from "@/services/accountAdaptor";
+import axios from "axios";
+// import axios from "axios";
+export default {
+  components: {navBar},
+  inject: ['sessionService'],
+  name: "ProfilePage",
+  data() {
+    return {
+      authenticatedUser: null,
+      email: null,
+      displayName: null,
+      matchesWon: 0,
+      credits: 0,
+      totalGamesPlayed: 0,
+      newEmail: '',
+      profilePicture: null,  // Default image
+      selectedFile: null,
+      editingName: false,
+
+    };
+  },
+  mounted() {
+    this.fetchUserProfile();
+  },
+  methods: {
+    triggerFileInput() {
+      this.$refs.fileInput.click();
+    },
+    async fetchUserProfile() {
+      try {
+        const accountInfoString = sessionStorage.getItem('token_ACC');
+
+        // Parse the JSON string into a JavaScript object to use the info
+        const accountInfo = JSON.parse(accountInfoString);
+
+        // Access the id property of the account information object
+        this.userId = accountInfo.id;
+        this.email = accountInfo.email;
+        this.displayName = accountInfo.displayName;
+
+        //Get the account information from the backend
+        const account = await this.sessionService.fetchUserProfile(this.userId);
+        // access the gamesWon, credits and totalGamesPlayed properties of the account information object
+        this.matchesWon = account.matchesWon;
+        this.credits = account.credits;
+        this.totalGamesPlayed = account.totalGamesPlayed;
+        this.profilePicture = account.profilePicture; // Set the base64 string
+
+        this.authenticatedUser = account;
+
+        console.log("user: ", this.authenticatedUser)
+
+        // this.authenticatedUser = await this.sessionService.fetchUserProfile(this.userId);
+        console.log("user: ", this.authenticatedUser)
+      } catch (error) {
+        console.error('Error fetching user profile:', error);
+      }
+    },
+    async updateEmail() {
+      try {
+        const response = await this.sessionService.updateMailProfile(this.userId, this.newEmail);
+
+        // Update the email in the frontend
+        this.email = this.newEmail;
+
+        // Clear the newEmail field
+        this.newEmail = '';
+      } catch (error) {
+        console.error('Error updating email:', error);
+      }
+    },
+    async updateName() {
+      try {
+        const updatedUser = await this.sessionService.updateName(this.userId, this.displayName);
+        // Update the displayName with the updated user profile
+        this.displayName = updatedUser.displayName;
+      } catch (error) {
+        console.error('Error updating name:', error);
+      }
+    },
+    // onFileChange(e) {
+    //   this.selectedFile = e.target.files[0];
+    //   this.profilePicture = URL.createObjectURL(this.selectedFile);
+    // },
+    onFileChange(e) {
+      this.selectedFile = e.target.files[0];
+      this.profilePicture = URL.createObjectURL(this.selectedFile);
+      this.updateProfile(); // Call the updateProfile method immediately after file selection
+    },
+    async updateProfile() {
+      try {
+        await this.sessionService.updateProfilePicture(this.userId, this.selectedFile);
+        // Clear the selectedFile field
+        this.selectedFile = null;
+        // Fetch the user's profile data again to update the authenticatedUser object
+        await this.fetchUserProfile();
+      } catch (error) {
+        console.error('Error updating profile picture:', error);
+      }
+    },
+  },
+  computed: {
+    profilePictureUrl() {
+      return `data:image/png;base64,${this.profilePicture}`;
+    }
+  }
+
+
+
+  // onFileChange(e) {
+  //   const file = e.target.files[0];
+  //   this.profilePicture = URL.createObjectURL(file);
+  // },
+
+
+  // async updateEmail() {
+  //   try {
+  //     const response = await axios.put(`http://localhost:8085/authentication/updateEmail/${this.userId}`, {
+  //       email: this.newEmail
+  //     });
+  //
+  //     // Update the email in the frontend
+  //     this.email = this.newEmail;
+  //
+  //     // Clear the newEmail field
+  //     this.newEmail = '';
+  //   } catch (error) {
+  //     console.error('Error updating email:', error);
+  //   }
+  // }
+
+}
+</script>
+
+
 <style scoped>
+.editIcon{
+  margin-bottom: 7px;
+  width: 28px;
+  height: 30px;
+  margin-right: 10px;
+}
 .profile-header {
   font-size: 25px;
   color: white;
@@ -101,8 +258,8 @@
 .profile-information {
   font-size: 25px;
   color: white;
-  margin-left: 30em;
-  margin-top: 20em;
+  margin-left: 25em;
+  margin-top: 14em;
 }
 
 .profile-stats {
@@ -170,123 +327,3 @@
 
 
 </style>
-
-
-<script>
-import navBar from "@/components/NavBar.vue";
-import {accountAdaptor} from "@/services/accountAdaptor";
-import axios from "axios";
-// import axios from "axios";
-export default {
-  components: {navBar},
-  inject: ['sessionService'],
-  name: "ProfilePage",
-  data() {
-    return {
-      authenticatedUser: null,
-      email: null,
-      displayName: null,
-      matchesWon: 0,
-      credits: 0,
-      totalGamesPlayed: 0,
-      newEmail: '',
-      profilePicture: null,  // Default image
-      selectedFile: null
-    };
-  },
-  mounted() {
-    this.fetchUserProfile();
-  },
-  methods: {
-    async fetchUserProfile() {
-      try {
-        const accountInfoString = sessionStorage.getItem('token_ACC');
-
-        // Parse the JSON string into a JavaScript object to use the info
-        const accountInfo = JSON.parse(accountInfoString);
-
-        // Access the id property of the account information object
-        this.userId = accountInfo.id;
-        this.email = accountInfo.email;
-        this.displayName = accountInfo.displayName;
-
-        //Get the account information from the backend
-        const account = await this.sessionService.fetchUserProfile(this.userId);
-        // access the gamesWon, credits and totalGamesPlayed properties of the account information object
-        this.matchesWon = account.matchesWon;
-        this.credits = account.credits;
-        this.totalGamesPlayed = account.totalGamesPlayed;
-        this.profilePicture = account.profilePicture; // Set the base64 string
-
-        this.authenticatedUser = account;
-
-        console.log("user: ", this.authenticatedUser)
-
-        // this.authenticatedUser = await this.sessionService.fetchUserProfile(this.userId);
-        console.log("user: ", this.authenticatedUser)
-      } catch (error) {
-        console.error('Error fetching user profile:', error);
-      }
-    },
-    async updateEmail() {
-      try {
-        const response = await this.sessionService.updateMailProfile(this.userId, this.newEmail);
-
-        // Update the email in the frontend
-        this.email = this.newEmail;
-
-        // Clear the newEmail field
-        this.newEmail = '';
-      } catch (error) {
-        console.error('Error updating email:', error);
-      }
-    },
-    onFileChange(e) {
-      this.selectedFile = e.target.files[0];
-      this.profilePicture = URL.createObjectURL(this.selectedFile);
-    },
-    async updateProfile() {
-      try {
-        await this.sessionService.updateProfilePicture(this.userId, this.selectedFile);
-        // Clear the selectedFile field
-        this.selectedFile = null;
-        // Fetch the user's profile data again to update the authenticatedUser object
-        await this.fetchUserProfile();
-      } catch (error) {
-        console.error('Error updating profile picture:', error);
-      }
-    },
-  },
-  computed: {
-    profilePictureUrl() {
-      return `data:image/png;base64,${this.profilePicture}`;
-    }
-  }
-
-
-
-  // onFileChange(e) {
-  //   const file = e.target.files[0];
-  //   this.profilePicture = URL.createObjectURL(file);
-  // },
-
-
-  // async updateEmail() {
-  //   try {
-  //     const response = await axios.put(`http://localhost:8085/authentication/updateEmail/${this.userId}`, {
-  //       email: this.newEmail
-  //     });
-  //
-  //     // Update the email in the frontend
-  //     this.email = this.newEmail;
-  //
-  //     // Clear the newEmail field
-  //     this.newEmail = '';
-  //   } catch (error) {
-  //     console.error('Error updating email:', error);
-  //   }
-  // }
-
-}
-</script>
-

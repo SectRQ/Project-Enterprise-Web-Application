@@ -169,10 +169,34 @@ public class AuthenticationController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
         }
     }
+    @PutMapping(path = "/updateDisplayName/{id}", produces = "application/json")
+    public ResponseEntity<Account> updateDisplayName(@PathVariable Long id, @RequestBody ObjectNode requestBody) {
+        // Retrieve the new display name from the request body
+        String newDisplayName = requestBody.get("displayName").asText();
+
+        // Find the account with the given id
+        Account account = accountEntityRepository.findById(id);
+
+        if (account != null) {
+            // Update the display name of the account
+            account.setDisplayName(newDisplayName);
+
+            // Save the updated account to the database
+            accountEntityRepository.save(account);
+
+            // Return the updated account
+            return ResponseEntity.ok(account);
+        } else {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
+        }
+    }
+
+
 
     private String sanitizeFilename(String filename) {
         return filename.replaceAll("[^a-zA-Z0-9\\.\\-]", "_");
     }
+
 
 
 }
