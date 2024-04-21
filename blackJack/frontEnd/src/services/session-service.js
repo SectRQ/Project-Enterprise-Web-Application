@@ -218,6 +218,53 @@ export class SessionService {
             return response;
         }
     }
+    async updateAge(id, age) {
+        const body = JSON.stringify({age: age});
+        let response = await fetch(this.RESOURCES_URL + "/updateAge/" + id, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': this.token,
+            },
+            body: body,
+        });
+
+        if (!response.ok) {
+            console.error('Update failed session service:', response);
+            return null;
+        }
+
+        if (response.ok) {
+            return await this.fetchUserProfile(id);
+        } else {
+            console.log(response);
+            return response;
+        }
+
+    }
+    async updateCountry(id, country) {
+        const body = JSON.stringify({country: country});
+        let response = await fetch(this.RESOURCES_URL + "/updateCountry/" + id, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': this.token,
+            },
+            body: body,
+        });
+
+        if (!response.ok) {
+            console.error('Update failed session service:', response);
+            return null;
+        }
+
+        if (response.ok) {
+            return await this.fetchUserProfile(id);
+        } else {
+            console.log(response);
+            return response;
+        }
+    }
 
     // async updateProfilePicture(id, profilePicture) {
     //     let response = await fetch(this.RESOURCES_URL + "/updateProfilePicture/" + id, {

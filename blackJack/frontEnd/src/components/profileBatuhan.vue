@@ -49,16 +49,13 @@
   <navBar></navBar>
   <article class="total">
     <div class="profile-page">
-<!--      <img :src="profilePictureUrl" alt="Profile image" class="round-image">-->
+      <!--      <img :src="profilePictureUrl" alt="Profile image" class="round-image">-->
+
       <img :src="profilePictureUrl" alt="Profile image" class="round-image" @click="triggerFileInput">
-
-      <form @submit.prevent="updateProfile">
-        <input type="file" @change="onFileChange" ref="fileInput">
-
-        <!-- ... -->
-<!--        <input type="file" @change="onFileChange">-->
-<!--        <button type="submit">Updata image</button>-->
-      </form>
+      <input type="file" @change="onFileChange" ref="fileInput" style="display: none">
+      <!--      <form @submit.prevent="updateProfile">-->
+      <!--        <input type="file" @change="onFileChange" ref="fileInput">-->
+      <!--      </form>-->
 
     </div>
     <div class="profile-container">
@@ -67,11 +64,23 @@
       </div>
       <div class="profile-information">
         <h2 class="username">
-          <img class="editIcon" src="@/assets/edit.png" alt="Edit icon" @click="editingName = !editingName" />
+          <img class="editIcon" src="@/assets/edit.png" alt="Edit icon" @click="editingName = !editingName"/>
           <span v-if="!editingName">Name: {{ this.displayName }}</span>
-          <input v-else type="text" v-model="displayName" @blur="editingName = false; updateName()" />
+          <input v-else type="text" v-model="displayName" @blur="editingName = false; updateName()"/>
         </h2>
-        <p class="user-detail">{{ this.email }}</p>
+        <h2 class="user-detail">Mail: {{ this.email }}</h2>
+
+
+        <h2 class="age">
+          <img class="editIcon" src="@/assets/edit.png" alt="Coin icon" @click="editingAge = !editingAge"/>
+          <span v-if="!editingAge" @click="editingAge = true">Age: {{ this.age }}</span>
+          <input v-else type="number" v-model="age" @blur="editingAge = false; updateAge()" required>
+        </h2>
+        <select v-model="selectedCountry" @change="updateCountry">
+          <option v-for="country in countries" :value="country.code" :key="country.code">
+            {{ country.code }}
+          </option>
+        </select>
       </div>
       <div class="profile-stats">
         <div class="stat">
@@ -89,10 +98,10 @@
       </div>
       <button class="saveData">Save</button>
     </div>
-    <form @submit.prevent="updateEmail">
-      <input class="changeEmail" type="email" v-model="newEmail" required>
-      <button type="submit">Update Email</button>
-    </form>
+    <!--    <form @submit.prevent="updateEmail">-->
+    <!--      <input class="changeEmail" type="email" v-model="newEmail" required>-->
+    <!--      <button type="submit">Update Email</button>-->
+    <!--    </form>-->
 
   </article>
   <!--  <form @submit.prevent="updateEmail">-->
@@ -124,7 +133,32 @@ export default {
       profilePicture: null,  // Default image
       selectedFile: null,
       editingName: false,
-
+      age: 0,
+      editingAge: false,
+      selectedCountry: null,
+      countries: [
+        {code: 'TR'},
+        {code: 'US'},
+        {code: 'UK'},
+        {code: 'DE'},
+        {code: 'FR'},
+        {code: 'ES'},
+        {code: 'IT'},
+        {code: 'RU'},
+        {code: 'JP'},
+        {code: 'CN'},
+        {code: 'BR'},
+        {code: 'CA'},
+        {code: 'AU'},
+        {code: 'IN'},
+        {code: 'KR'},
+        {code: 'MX'},
+        {code: 'ID'},
+        {code: 'NL'},
+        {code: 'SA'},
+        {code: 'SE'},
+        {code: 'CH'},
+      ]
     };
   },
   mounted() {
@@ -145,6 +179,8 @@ export default {
         this.userId = accountInfo.id;
         this.email = accountInfo.email;
         this.displayName = accountInfo.displayName;
+        this.age = accountInfo.age;
+        this.selectedCountry = accountInfo.country;
 
         //Get the account information from the backend
         const account = await this.sessionService.fetchUserProfile(this.userId);
@@ -206,6 +242,23 @@ export default {
         console.error('Error updating profile picture:', error);
       }
     },
+    async updateAge() {
+      try {
+        const response = await this.sessionService.updateAge(this.userId, this.age);
+        // Update the age in the frontend
+        this.age = response.age;
+      } catch (error) {
+        console.error('Error updating age:', error);
+      }
+    },
+    async updateCountry() {
+      try {
+        // Send the selected country to the server
+        await this.sessionService.updateCountry(this.userId, this.selectedCountry);
+      } catch (error) {
+        console.error('Error updating country:', error);
+      }
+    }
   },
   computed: {
     profilePictureUrl() {
@@ -242,12 +295,13 @@ export default {
 
 
 <style scoped>
-.editIcon{
+.editIcon {
   margin-bottom: 7px;
   width: 28px;
   height: 30px;
   margin-right: 10px;
 }
+
 .profile-header {
   font-size: 25px;
   color: white;
@@ -260,6 +314,8 @@ export default {
   color: white;
   margin-left: 25em;
   margin-top: 14em;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* adjust as needed */
 }
 
 .profile-stats {
@@ -273,7 +329,7 @@ export default {
 }
 
 .stat {
-  background-color: #333;
+  background-color: darkolivegreen;
   padding: 1em;
   border-radius: 5px;
   text-align: center;

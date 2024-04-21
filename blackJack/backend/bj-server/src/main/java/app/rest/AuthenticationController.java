@@ -7,6 +7,7 @@ import app.models.Account;
 import app.repositories.EntityRepository;
 import app.security.JWToken;
 import app.security.SecureHasher;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
@@ -122,6 +123,7 @@ public class AuthenticationController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
         }
     }
+
     //In authentication controller, add a new endpoint that updates the email of an account with a given id.
     @PutMapping(path = "/updateEmail/{id}", produces = "application/json")
     public ResponseEntity<Account> updateEmail(@PathVariable Long id, @RequestBody ObjectNode requestBody) {
@@ -144,6 +146,7 @@ public class AuthenticationController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
         }
     }
+
     //insert profile image
     @PostMapping(path = "/uploadProfileImage/{id}", produces = "application/json")
     public ResponseEntity<Account> insertProfileImage(@PathVariable Long id, @RequestParam("file") MultipartFile file) {
@@ -169,6 +172,7 @@ public class AuthenticationController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
         }
     }
+
     @PutMapping(path = "/updateDisplayName/{id}", produces = "application/json")
     public ResponseEntity<Account> updateDisplayName(@PathVariable Long id, @RequestBody ObjectNode requestBody) {
         // Retrieve the new display name from the request body
@@ -191,12 +195,54 @@ public class AuthenticationController {
         }
     }
 
+    //update age
+    @PutMapping(path = "/updateAge/{id}", produces = "application/json")
+    public ResponseEntity<Account> updateAge(@PathVariable Long id, @RequestBody ObjectNode requestBody) {
+        // Retrieve the new age from the request body
+        int newAge = requestBody.get("age").asInt();
 
+        // Find the account with the given id
+        Account account = accountEntityRepository.findById(id);
 
-    private String sanitizeFilename(String filename) {
-        return filename.replaceAll("[^a-zA-Z0-9\\.\\-]", "_");
+        if (account != null) {
+            // Update the age of the account
+            account.setAge(newAge);
+
+            // Save the updated account to the database
+            accountEntityRepository.save(account);
+
+            // Return the updated account
+            return ResponseEntity.ok(account);
+        } else {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
+        }
     }
 
+    //update country
+    @PutMapping(path = "/updateCountry/{id}", produces = "application/json")
+    public ResponseEntity<Account> updateCountry(@PathVariable Long id, @RequestBody ObjectNode requestBody) {
+        // Retrieve the new country from the request body
+        JsonNode countryNode = requestBody.get("country");
+        if (countryNode == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Country is not provided or something" +
+                    " is wrong with the request body.");
+        }
+        String newCountry = countryNode.asText();
 
+        // Find the account with the given id
+        Account account = accountEntityRepository.findById(id);
 
+        if (account != null) {
+            // Update the country of the account
+            account.setCountry(newCountry);
+
+            // Save the updated account to the database
+            accountEntityRepository.save(account);
+
+            // Return the updated account
+            return ResponseEntity.ok(account);
+        } else {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
+        }
+    }
 }
