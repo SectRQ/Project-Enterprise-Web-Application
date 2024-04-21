@@ -342,15 +342,15 @@ width: 60%;
   margin-left: 25em;
   margin-top: 14em;
   display: grid;
-  grid-template-columns: repeat(2, 1fr); /* adjust as needed */
+  grid-template-columns: repeat(2, 1fr);
 }
 
 .profile-stats {
   justify-content: center;
-  align-items: center; /* vertically aligns the grid items */
+  align-items: center;
   margin-top: 10em;
   display: grid;
-  grid-template-columns: repeat(3, 1fr); /* adjust as needed */
+  grid-template-columns: repeat(3, 1fr);
   font-size: 20px;
   color: white;
 }
@@ -361,7 +361,7 @@ width: 60%;
   border-radius: 5px;
   text-align: center;
   width: 50%;
-  margin: auto; /* centers the div in its grid cell */
+  margin: auto;
 }
 
 .profile-page {
@@ -376,8 +376,8 @@ width: 60%;
 
 .round-image {
   position: absolute;
-  top: 10%; /* adjust as needed */
-  left: 10%; /* adjust as needed */
+  top: 10%;
+  left: 10%;
   width: 20%;
   border-radius: 50%;
 }
@@ -388,12 +388,12 @@ width: 60%;
   top: 0;
   left: 0;
   width: 100%;
-  height: 35%; /* covers only top half of the page */
+  height: 35%;
   background-image: url("../assets/img.png");
   background-repeat: no-repeat;
   background-size: cover;
-  background-position: center; /* centers the background image */
-  z-index: -1; /* ensure the background is behind the content */
+  background-position: center;
+  z-index: -1;
 }
 
 .changeEmail {
