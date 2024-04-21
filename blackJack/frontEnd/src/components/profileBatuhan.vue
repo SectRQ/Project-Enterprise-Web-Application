@@ -1,26 +1,64 @@
+<!--<template>-->
+<!--  <navBar></navBar>-->
+<!--  <div class="profile-page">-->
+<!--    <div class="profile-container">-->
+<!--      <div class="profile-header">-->
+<!--        <div class="profile-image">-->
+<!--          <img :src="profilePictureUrl" alt="Profile image">-->
+
+<!--          <form @submit.prevent="updateProfile">-->
+<!--            &lt;!&ndash; ... &ndash;&gt;-->
+<!--            <input type="file" @change="onFileChange">-->
+<!--            <button type="submit">Updata image</button>-->
+
+<!--            &lt;!&ndash; ... &ndash;&gt;-->
+<!--          </form>-->
+<!--        </div>-->
+<!--        <div class="profile-information">-->
+<!--          <h2 class="username">{{ this.displayName }}</h2>-->
+<!--          <p class="user-detail">{{ this.email }}</p>-->
+<!--        </div>-->
+<!--      </div>-->
+<!--      <div class="profile-stats">-->
+<!--        <div class="stat">-->
+<!--          <p>Matches won</p>-->
+<!--          <h3>{{ this.matchesWon }}</h3>-->
+<!--        </div>-->
+<!--        <div class="stat">-->
+<!--          <p>Credits</p>-->
+<!--          <h3>${{ this.credits }}</h3>-->
+<!--        </div>-->
+<!--        <div class="stat">-->
+<!--          <p>Total Games Played</p>-->
+<!--          <h3>{{ this.totalGamesPlayed }}</h3>-->
+<!--        </div>-->
+<!--      </div>-->
+<!--      <button class="saveData">Save</button>-->
+<!--    </div>-->
+<!--  </div>-->
+<!--  <form @submit.prevent="updateEmail">-->
+<!--    <input class="changeEmail" type="email" v-model="newEmail" required>-->
+<!--    <button type="submit">Update Email</button>-->
+<!--  </form>-->
+<!--  &lt;!&ndash;  <form @submit.prevent="updateEmail">&ndash;&gt;-->
+<!--  &lt;!&ndash;    <input class="changeEmail" type="email" v-model="newEmail" required>&ndash;&gt;-->
+<!--  &lt;!&ndash;    <button type="submit">Update Email</button>&ndash;&gt;-->
+<!--  &lt;!&ndash;  </form>&ndash;&gt;-->
+<!--</template>-->
 <template>
   <navBar></navBar>
-  <div class="profile-page">
+  <article class="total">
+    <div class="profile-page">
+      <img :src="profilePictureUrl" alt="Profile image" class="round-image">
+    </div>
     <div class="profile-container">
       <div class="profile-header">
-        <div class="profile-image">
-          <!--                    <img :src="matchesWon.profilePicture" alt="Profile image">-->
-          <!--          <img src="/flags/belgium.png" alt="Profile image">-->
-          <!--          Base64 image profile-->
-          <img :src="profilePictureUrl" alt="Profile image">          <!-- Default image
-          <img :src="profilePicture" alt="Profile image">-->
-          <form @submit.prevent="updateProfile">
-            <!-- ... -->
-            <input type="file" @change="onFileChange">
-            <button type="submit">Updata image</button>
 
-            <!-- ... -->
-          </form>
-        </div>
-        <div class="profile-information">
-          <h2 class="username">{{ this.displayName }}</h2>
-          <p class="user-detail">{{ this.email }}</p>
-        </div>
+
+      </div>
+      <div class="profile-information">
+        <h2 class="username">Name: {{ this.displayName }}</h2>
+        <p class="user-detail">Mail: {{ this.email }}</p>
       </div>
       <div class="profile-stats">
         <div class="stat">
@@ -38,21 +76,100 @@
       </div>
       <button class="saveData">Save</button>
     </div>
-  </div>
-  <form @submit.prevent="updateEmail">
-    <input class="changeEmail" type="email" v-model="newEmail" required>
-    <button type="submit">Update Email</button>
-  </form>
+    <form @submit.prevent="updateEmail">
+      <input class="changeEmail" type="email" v-model="newEmail" required>
+      <button type="submit">Update Email</button>
+    </form>
+
+  </article>
   <!--  <form @submit.prevent="updateEmail">-->
   <!--    <input class="changeEmail" type="email" v-model="newEmail" required>-->
   <!--    <button type="submit">Update Email</button>-->
   <!--  </form>-->
+
+
 </template>
 
+<style scoped>
+.profile-header {
+  font-size: 25px;
+  color: white;
+  margin-left: 30em;
+  margin-top: 10em;
+}
+
+.profile-information {
+  font-size: 25px;
+  color: white;
+  margin-left: 30em;
+  margin-top: 20em;
+}
+
+.profile-stats {
+  justify-content: center;
+  align-items: center; /* vertically aligns the grid items */
+  margin-top: 10em;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* adjust as needed */
+  font-size: 20px;
+  color: white;
+}
+
+.stat {
+  background-color: #333;
+  padding: 1em;
+  border-radius: 5px;
+  text-align: center;
+  width: 50%;
+  margin: auto; /* centers the div in its grid cell */
+}
+
+.profile-page {
+  /* other styles... */
+  background-image: v-bind(profilePictureUrl);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  border-radius: 50%;
+}
 
 
+.round-image {
+  position: absolute;
+  top: 10%; /* adjust as needed */
+  left: 10%; /* adjust as needed */
+  width: 20%;
+  border-radius: 50%;
+}
+
+.profile-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 35%; /* covers only top half of the page */
+  background-image: url("../assets/img.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center; /* centers the background image */
+  z-index: -1; /* ensure the background is behind the content */
+}
+
+.changeEmail {
+  margin-top: 30em;
+  margin-left: 300px;
+  width: 50%;
+}
+
+.changeEmail {
+  margin-bottom: 90px;
+  margin-left: 300px;
+  width: 50%;
+}
 
 
+</style>
 
 
 <script>
@@ -172,140 +289,4 @@ export default {
 
 }
 </script>
-<style scoped>
-.photoStore {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-right: 45%;
-  height: 40%;
-  width: 45%;
-}
-.photo-container {
-  background-color: #1a713c;
-  width: 20%  ;
-  height: 50%;
-}
-.photo {
-  justify-content: center;
-  align-items: center;
-  margin-right: 45%;
-  height: 40%;
-  width: 45%;
-}
 
-.changeEmail {
-  margin-bottom: 90px;
-  margin-left: 300px;
-  width: 50%;
-}
-
-.profile-page {
-  padding: 20px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  background-image: url("../assets/achtergrond.jpg");
-  background-repeat: repeat;
-  background-size: 0px;
-}
-
-.profile-container {
-  width: 100%;
-  max-width: 960px;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  overflow: hidden;
-}
-
-.profile-header {
-  display: flex;
-  background-color: #4CAF50;
-  color: white;
-  padding: 20px;
-  align-items: center;
-}
-
-.profile-image img {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  border: 4px solid white;
-  object-fit: cover;
-}
-
-.profile-information {
-  margin-left: 20px;
-}
-
-.username {
-  margin: 0;
-  font-size: 1.5em;
-}
-
-.user-detail {
-  margin: 5px 0;
-  font-size: 1em;
-}
-
-.profile-stats {
-  display: flex;
-  background: #f0f0f0;
-  padding: 20px;
-}
-
-.stat {
-  flex: 1;
-  text-align: center;
-}
-
-.stat h3 {
-  margin: 0;
-  color: #4CAF50;
-  font-size: 1.5em;
-}
-
-.editBtn {
-  display: block;
-  width: 100%;
-  padding: 15px;
-  text-align: center;
-  background-color: #4CAF50;
-  color: white;
-  border: none;
-  font-size: 1.1em;
-  cursor: pointer;
-  transition: background-color 0.3s;
-}
-
-.editBtn:hover {
-  background-color: #367c39;
-}
-
-@media (max-width: 768px) {
-  .profile-header {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .profile-image img {
-    margin-bottom: 15px;
-  }
-
-  .profile-information {
-    margin-left: 0;
-  }
-}
-
-@media (max-width: 480px) {
-  .profile-stats {
-    flex-direction: column;
-  }
-
-  .stat {
-    padding: 10px 0;
-  }
-}
-</style>
