@@ -13,7 +13,7 @@ export class SessionService {
     }
 
     get token() {
-        return this._token;
+        return sessionStorage.getItem("token");
     }
 
     async asyncSignIn(email, password) {
@@ -143,7 +143,7 @@ export class SessionService {
     }
 
     isAuthenticated() {
-        return !!this._user;
+        return this.token !== null;
     }
 
     async updateMailProfile(id, email) {

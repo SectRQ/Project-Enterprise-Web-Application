@@ -12,11 +12,10 @@ import Lobby from "@/components/lobbyComponents/lobby.vue";
 import FriendList from "@/components/FriendList.vue";
 import imageStoringFireBase from "@/components/imageStoringFireBase.vue";
 import profileBatuhan from "@/components/profileBatuhan.vue";
-// import { SessionService } from "@/services/session-service"; // Adjust the path as needed
-// const sessionService = new SessionService();
+
 
 const routes = [
-    {name: 'home', path: "/", redirect: "/home"},
+    {path: "/", redirect: "/home"},
     {name: 'statistics', path: '/statistics', component: StatisticsComponent},
     {name: 'play', path: "/play", component: BlackJackComponent},
     {name: 'profile', path: '/profile', component: ProfilePage},
@@ -28,7 +27,7 @@ const routes = [
     {name: 'gamelandingpage', path: '/gamelandingpage', component: GameLandingPage},
     {name: 'friendList', path: '/friendList', component: FriendList},
     {name: 'notfound', path: '/:notFound(.*)', component: UnkownRoute},
-    {name:'imageStoringFireBase', path: '/imageStoringFireBase', imageStoringFireBase},
+    {name: 'imageStoringFireBase', path: '/imageStoringFireBase', imageStoringFireBase},
     {name: 'profileBatuhan', path: '/profileBatuhan', component: profileBatuhan},
 ];
 
@@ -37,17 +36,4 @@ export const router = createRouter({
     history: createWebHashHistory(),
     routes
 })
-// router.beforeEach(async (to, from) => {
-//     let isAuthenticated = sessionService.isAuthenticated();
-//
-//     if (
-//         // make sure the user is authenticated
-//         !isAuthenticated &&
-//         // ❗️ Avoid an infinite redirect
-//         to.name !== 'login'
-//     ) {
-//         // redirect the user to the login page
-//         return { name: 'login' }
-//     }
-// })
 

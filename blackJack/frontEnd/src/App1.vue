@@ -19,7 +19,6 @@ export default {
   name: "App",
   components: {
     NavBar
-    // navBar,
   },
   computed: {
     showNavBar() {
@@ -28,6 +27,22 @@ export default {
       return routesWithNavBar.includes(this.$route.name);
     },
   },
+  created() {
+    console.log('App.created() called');
+    this.$router.beforeEach(this.routerGuard);
+
+  },
+  methods: {
+    routerGuard(to, from) {
+      if (to.name === "gamelandingpage") {
+        if (!this.theSessionService.isAuthenticated()) {
+          console.log("Intercepted route from '" + from.name + "' to '" + to.name + "'");
+          return {name: 'login'}
+
+        }
+      }
+    }
+  },
   provide() {
     this.theSessionService = shallowReactive(
         new SessionService(CONFIG.BACKEND_URL + "/authentication", CONFIG.JWT_STORAGE_ITEM));
@@ -35,7 +50,7 @@ export default {
     return {
       accountAdaptor: new accountAdaptor(CONFIG.BACKEND_URL + "/account")
       ,
-      lobbyAdaptor: new lobbyAdaptor(CONFIG.BACKEND_URL + "/lobby",accountAdaptor)
+      lobbyAdaptor: new lobbyAdaptor(CONFIG.BACKEND_URL + "/lobby", accountAdaptor)
       ,
       sessionService: this.theSessionService
       ,
