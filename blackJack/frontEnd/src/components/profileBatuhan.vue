@@ -108,7 +108,6 @@
           <h3>{{ this.totalGamesPlayed }}</h3>
         </div>
       </div>
-      <button class="saveData">Save</button>
     </div>
     <!--    <form @submit.prevent="updateEmail">-->
     <!--      <input class="changeEmail" type="email" v-model="newEmail" required>-->
