@@ -142,7 +142,7 @@ export default {
       credits: 0,
       totalGamesPlayed: 0,
       newEmail: '',
-      profilePicture: null,  // Default image
+      profilePicture: null,
       selectedFile: null,
       editingName: false,
       age: 0,
