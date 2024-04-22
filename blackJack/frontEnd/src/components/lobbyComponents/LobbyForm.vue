@@ -15,7 +15,9 @@
         <button @click="addNewLobby">Create Lobby</button>
       </form>
     </div>
-    <MadeLobby v-else-if="Lobby" :yourLobby="Lobby" @update-lobby="updateLobby"></MadeLobby>
+    <div v-if=!showNewLobbyForm>
+    <MadeLobby  :yourLobby="Lobby" @update-lobby="updateLobby" @delete-Lobby="changeToForm"></MadeLobby>
+    </div>
   </div>
 </template>
 
@@ -27,7 +29,6 @@ export default {
   components: {MadeLobby},
   data() {
     return {
-      // updatededLobby:false,
       showNewLobbyForm: true,
       Lobby: {name:"", openOrClosed: null, capacity: null, members: []},
       newLobby: null
@@ -39,8 +40,13 @@ export default {
       // Save the new lobby
       await this.lobbyAdaptor.asyncSave(this.Lobby);
       this.showNewLobbyForm = false;
-      sessionStorage.setItem("id", this.Lobby.id);
+      sessionStorage.setItem("idLobby", this.Lobby.id);
+      this.Lobby = { name: "", openOrClosed: null, capacity: null, members: [] };
 
+    },changeToForm(value){
+      //changing to LobbyForm component
+      this.showNewLobbyForm=value
+      console.log("hooiii parent")
     }, updateLobby(updatedLobby) {
       try {
 

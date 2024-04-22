@@ -8,6 +8,7 @@ import app.rest.exceptions.PreConditionFailedException;
 import app.rest.exceptions.PreConditionNotFoundException;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.annotation.Persistent;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,10 +21,11 @@ public class LobbyController {
 
     @Autowired
     private EntityRepository<Lobby> lobbyRepository;
+
     @Autowired
     private EntityRepository<Account> accountEntityRepository;
 
-    @GetMapping(path = "getOneLobby/{id}", produces = "application/json")
+    @GetMapping(path = "/{id}", produces = "application/json")
     public ResponseEntity<Lobby> getOneLobby(@PathVariable() long id) {
         Lobby lobby = this.lobbyRepository.findById(id);
 
@@ -33,11 +35,9 @@ public class LobbyController {
 
         return ResponseEntity.ok().body(lobby);
     }
-
     @Transactional
     @PostMapping("/{lobbyId}/addMember/{accountId}")
     public ResponseEntity<Lobby> addMemberToLobby(@PathVariable Long lobbyId, @PathVariable Long accountId) {
-        // Retrieve the lobby from the repository
         Lobby existingLobby = lobbyRepository.findById(lobbyId);
         Account account=accountEntityRepository.findById(accountId);
 
@@ -45,10 +45,10 @@ public class LobbyController {
 
             // Add the account to the member list of the lobby
             existingLobby.getMembers().add(account);
-
+            account.setLobby(existingLobby);
             // Update the lobby in the repository
             lobbyRepository.save(existingLobby);
-
+            accountEntityRepository.save(account);
             return ResponseEntity.ok(existingLobby);
         } else {
             // Lobby not found
@@ -57,12 +57,12 @@ public class LobbyController {
     }
 
 
-    @GetMapping(path = "/getLobbies", produces = "application/json")
+    @GetMapping(path = "", produces = "application/json")
     public List<Lobby> getLobbies() {
         return lobbyRepository.findAll();
     }
 
-    @PostMapping(path = "makeLobby", produces = "application/json")
+    @PostMapping(path = "", produces = "application/json")
     public Lobby addLobby(@RequestBody Lobby lobby) {
         if (lobby != null) {
 
@@ -75,12 +75,12 @@ public class LobbyController {
 
     }
 
-    @DeleteMapping(path = "/deleteLobby/{id}")
+    @DeleteMapping(path = "/{id}")
     public ResponseEntity<?> deleteOffer(@PathVariable long id) {
         // Check if an offer with the given ID exists in the repository
         Lobby existingLobby = lobbyRepository.findById(id);
         if (existingLobby == null) {
-            throw new PreConditionNotFoundException("sorry maar offer met id:" + id + "is niet te vinden");
+            throw new PreConditionNotFoundException("sorry but lobby with id:" + id + "is not found");
         }
         lobbyRepository.deleteByid(id);
         return ResponseEntity.noContent().build();

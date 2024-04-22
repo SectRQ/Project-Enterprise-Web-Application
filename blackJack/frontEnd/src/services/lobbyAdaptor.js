@@ -29,7 +29,7 @@ export class lobbyAdaptor {
     }
 
     async asyncFindAll() {
-        return await this.fetchJson(this.resourcesUrl + "/getLobbies");
+        return await this.fetchJson(this.resourcesUrl);
     }
 
     async asyncFindById(id) {
@@ -37,7 +37,7 @@ export class lobbyAdaptor {
         console.log('resourcesUrl:', this.resourcesUrl);
 
         try {
-            const offerData = await this.fetchJson(this.resourcesUrl + "/getOneLobby/" + id);
+            const offerData = await this.fetchJson(this.resourcesUrl+"/"+id);
 
             if (!offerData) {
                 console.error(`No offer found with ID ${id}`);
@@ -87,7 +87,7 @@ export class lobbyAdaptor {
 
     async asyncSave(lobby) {
         try {
-            const url = this.resourcesUrl + "/makeLobby";
+            const url = this.resourcesUrl + "";
 
             const response = await fetch(url, {
                 method: 'POST', // Use POST method for creating a new lobby
@@ -118,7 +118,7 @@ export class lobbyAdaptor {
             let url;
 
             // If the offer ID is not 0, it means it's an existing offer
-            url = this.resourcesUrl + "/updateOffer/" + lobby.id;
+            url = this.resourcesUrl + "/" + lobby.id;
 
             const response = await fetch(url, {
                 method: 'PUT',
@@ -148,7 +148,7 @@ export class lobbyAdaptor {
 
     async asyncDeleteById(id) {
         try {
-            const response = await fetch(this.resourcesUrl + "/deleteLobby/" + id, {
+            const response = await fetch(this.resourcesUrl+'/'+ id, {
                 method: 'DELETE'
             });
 

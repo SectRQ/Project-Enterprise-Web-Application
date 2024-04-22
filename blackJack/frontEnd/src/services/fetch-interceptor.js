@@ -54,7 +54,7 @@ export class FetchInterceptor {
     async handleErrorInResponse(response) {
         if (response.status == 401) {
             console.log("gaat fout 401")
-        } else if (response.status != 406) {
+        } else if (response.status !== 406) {
             // 406='Not Acceptable' error is used for logon failure
             let error = await response.json();
             console.log("FetchInterceptor response error data: ", error);

@@ -14,11 +14,10 @@
         </div>
       </div>
 
-      <div v-if="selectedTab === 'lobby' || showLobby">
-        <LobbyForm @lobby-created="lobbyCreated"></LobbyForm>
-        <MadeLobby v-if="showLobby" :yourLobby="Lobby" @update-lobby="updateLobby"></MadeLobby>
-      </div>
-      <div v-else>
+      <div v-if="selectedTab === 'lobby'">
+        <LobbyForm></LobbyForm>
+        </div>
+      <div v-if="selectedTab === 'joinableGames'&& lobbyCreated===false">
         <joinAbleLobbies></joinAbleLobbies>
       </div>
     </div>
@@ -26,20 +25,21 @@
 </template>
 
 <script>
-import MadeLobby from "@/components/lobbyComponents/MadeLobby.vue";
 import LobbyForm from "@/components/lobbyComponents/LobbyForm.vue";
 import JoinAbleLobbies from "@/components/lobbyComponents/JoinAbleLobbies.vue";
 import NavBar from "@/components/NavBar.vue";
 
 export default {
-  components: {NavBar, JoinAbleLobbies, LobbyForm, MadeLobby},
+  components: {NavBar, JoinAbleLobbies, LobbyForm},
   data() {
     return {
       selectedTab: 'lobby',
-      showLobby: false,
       lobbyCreated: false,
-      Lobby: null
     };
+  },created() {
+    if(sessionStorage.getItem("idLobby")!==null){
+      this.lobbyCreated=true
+    }
   },
   computed: {
     // Determine if the "Joinable Games" tab should be disabled
@@ -50,12 +50,8 @@ export default {
   methods: {
     lobbyCreated(lobby) {
       this.Lobby = lobby;
-      this.showLobby = true;
-      this.lobbyCreated = true; // Set lobbyCreated to true when a lobby is created
+      this.selectedTab= null;
     },
-    updateLobby(updatedLobby) {
-      this.Lobby = updatedLobby;
-    }
   }
 };
 </script>

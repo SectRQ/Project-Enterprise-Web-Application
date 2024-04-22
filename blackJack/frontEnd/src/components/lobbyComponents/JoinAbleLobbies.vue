@@ -35,17 +35,16 @@ export default {
   data() {
     return {
       joinableGames: [],
-
       showModal: false,
     };
-  }, async created() {
-    this.joinableGames = await this.lobbyAdaptor.asyncFindAll();
-    // for (let i = 0; i < this.joinableGames.length; i++) {
-    //   this.joinableGames[i].members = this.joinableGames[i].members.length;
-    // }
-    // this.joinableGames.forEach(game => {
-    //   this.$set(game, 'members', game.members.length);
-    // });
+  },
+  async created() {
+    try {
+      this.joinableGames = await this.lobbyAdaptor.asyncFindAll();
+
+    } catch (error) {
+      console.error('Error fetching joinable games:', error);
+    }
   },
   methods: {
     showPopup() {
@@ -63,6 +62,7 @@ export default {
     },
   },
 };
+
 </script>
 
 <style scoped>
