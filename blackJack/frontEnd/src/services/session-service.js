@@ -13,14 +13,14 @@ export class SessionService {
     }
 
     get token() {
-        return this._token;
+        return sessionStorage.getItem("token");
     }
 
     async asyncSignIn(email, password) {
-        const body = JSON.stringify({ email: email, password: password });
+        const body = JSON.stringify({email: email, password: password});
         let response = await fetch(this.RESOURCES_URL + "/login", {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {'Content-Type': 'application/json'},
             body: body,
             credentials: 'include',
         });
@@ -43,11 +43,17 @@ export class SessionService {
             return response;
         }
     }
-    async signUp(displayName, email, password, confirmPassword){
-        const body = JSON.stringify({ displayName: displayName, email: email, password: password, confirmPassword: confirmPassword });
+
+    async signUp(displayName, email, password, confirmPassword) {
+        const body = JSON.stringify({
+            displayName: displayName,
+            email: email,
+            password: password,
+            confirmPassword: confirmPassword
+        });
         let response = await fetch(this.RESOURCES_URL + "/signup", {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {'Content-Type': 'application/json'},
             body: body,
             credentials: 'include',
         });
@@ -75,18 +81,18 @@ export class SessionService {
             // removes the token from localStorage if localStorage and sessionStorage are equal
             if (window.localStorage === window.sessionStorage) {
                 window.sessionStorage.removeItem(this.BROWSER_STORAGE_ITEM_NAME);
-                window.sessionStorage.removeItem(this.BROWSER_STORAGE_ITEM_NAME+"_ACC");
+                window.sessionStorage.removeItem(this.BROWSER_STORAGE_ITEM_NAME + "_ACC");
 
                 window.localStorage.removeItem(this.BROWSER_STORAGE_ITEM_NAME);
-                window.localStorage.removeItem(this.BROWSER_STORAGE_ITEM_NAME+"_ACC");
+                window.localStorage.removeItem(this.BROWSER_STORAGE_ITEM_NAME + "_ACC");
 
             }
         } else {
             // save the new token in localStorage and sessionStorage
             window.sessionStorage.setItem(this.BROWSER_STORAGE_ITEM_NAME, token);
             window.localStorage.setItem(this.BROWSER_STORAGE_ITEM_NAME, token);
-            window.sessionStorage.setItem(this.BROWSER_STORAGE_ITEM_NAME+"_ACC", JSON.stringify(user));
-            window.localStorage.setItem(this.BROWSER_STORAGE_ITEM_NAME+"_ACC", JSON.stringify(user));
+            window.sessionStorage.setItem(this.BROWSER_STORAGE_ITEM_NAME + "_ACC", JSON.stringify(user));
+            window.localStorage.setItem(this.BROWSER_STORAGE_ITEM_NAME + "_ACC", JSON.stringify(user));
 
         }
     }
@@ -114,14 +120,195 @@ export class SessionService {
         return this._token;
     }
 
+    async fetchUserProfile(id) {
+        const response = await fetch(this.RESOURCES_URL + "/profileBatuhan/" + id, {
+            method: 'GET',
+            headers: {
+                'Authorization': this.token,
+            }
+        });
+
+        if (response.ok) {
+            return await response.json();
+        } else {
+            throw new Error('Failed to fetch user profile');
+        }
+    }
+
+
     signOut() {
         console.log("Signing out...");
         this.saveTokenIntoBrowserStorage(null, null);
-        this._user = null;
-        console.log("Signed out. User:", this._user);
+        console.log("Signed out. token:", this._token);
     }
 
     isAuthenticated() {
-        return !!this._user;
+        return this.token !== null;
     }
+
+    async updateMailProfile(id, email) {
+        const body = JSON.stringify({email: email});
+        let response = await fetch(this.RESOURCES_URL + "/updateEmail/" + id, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': this.token,
+            },
+            body: body,
+        });
+
+        if (!response.ok) {
+            console.error('Update failed session service:', response);
+            return null;
+        }
+
+        if (response.ok) {
+            return await response.json();
+        } else {
+            console.log(response);
+            return response;
+        }
+    }
+
+    async updateProfilePicture(id, profilePicture) {
+        let formData = new FormData();
+        formData.append('file', profilePicture);
+
+        let response = await fetch(this.RESOURCES_URL + "/uploadProfileImage/" + id, {
+            method: 'POST',
+            headers: {
+                'Authorization': this.token,
+            },
+            body: formData,
+        });
+
+        if (!response.ok) {
+            console.error('Update failed session service:', response);
+            return null;
+        }
+
+        if (response.ok) {
+            return await response.json();
+        } else {
+            console.log(response);
+            return response;
+        }
+    }
+
+    async updateName(id, displayName) {
+        const body = JSON.stringify({displayName: displayName});
+        let response = await fetch(this.RESOURCES_URL + "/updateDisplayName/" + id, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': this.token,
+            },
+            body: body,
+        });
+
+        if (!response.ok) {
+            console.error('Update failed session service:', response);
+            return null;
+        }
+
+        if (response.ok) {
+            return await this.fetchUserProfile(id);
+        } else {
+            console.log(response);
+            return response;
+        }
+    }
+    async updateAge(id, age) {
+        const body = JSON.stringify({age: age});
+        let response = await fetch(this.RESOURCES_URL + "/updateAge/" + id, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': this.token,
+            },
+            body: body,
+        });
+
+        if (!response.ok) {
+            console.error('Update failed session service:', response);
+            return null;
+        }
+
+        if (response.ok) {
+            return await this.fetchUserProfile(id);
+        } else {
+            console.log(response);
+            return response;
+        }
+
+    }
+    async updateCountry(id, country) {
+        const body = JSON.stringify({country: country});
+        let response = await fetch(this.RESOURCES_URL + "/updateCountry/" + id, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': this.token,
+            },
+            body: body,
+        });
+
+        if (!response.ok) {
+            console.error('Update failed session service:', response);
+            return null;
+        }
+
+        if (response.ok) {
+            return await this.fetchUserProfile(id);
+        } else {
+            console.log(response);
+            return response;
+        }
+    }
+
+    // async updateProfilePicture(id, profilePicture) {
+    //     let response = await fetch(this.RESOURCES_URL + "/updateProfilePicture/" + id, {
+    //         method: 'PUT',
+    //         headers: {
+    //             'Content-Type': 'application/json',
+    //             'Authorization': this.token,
+    //         },
+    //         body: JSON.stringify(profilePicture),
+    //     });
+    //
+    //     if (!response.ok) {
+    //         console.error('Update failed session service:', response);
+    //         return null;
+    //     }
+    //
+    //     if (response.ok) {
+    //         return await response.json();
+    //     } else {
+    //         console.log(response);
+    //         return response;
+    //     }
+    // }
+    // async updateProfilePicture(id, profilePicture) {
+    //     const body = JSON.stringify({profilePicture: profilePicture});
+    //     let response = await fetch(this.RESOURCES_URL + "/updateProfilePicture/" + id, {
+    //         method: 'PUT',
+    //         headers: {
+    //             'Content-Type': 'application/json',
+    //             'Authorization': this.token,
+    //         },
+    //         body: body,
+    //     });
+    //
+    //     if (!response.ok) {
+    //         console.error('Update failed session service:', response);
+    //         return null;
+    //     }
+    //
+    //     if (response.ok) {
+    //         return await response.json();
+    //     } else {
+    //         console.log(response);
+    //         return response;
+    //     }
+    // }
 }

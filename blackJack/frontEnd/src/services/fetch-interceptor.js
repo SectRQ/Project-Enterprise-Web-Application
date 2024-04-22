@@ -50,7 +50,6 @@ export class FetchInterceptor {
         console.log("FetchInterceptor responseError: ", error);
         return Promise.reject(error);
     }
-
     async handleErrorInResponse(response) {
         if (response.status == 401) {
             console.log("gaat fout 401")

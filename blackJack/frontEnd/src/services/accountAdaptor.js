@@ -121,7 +121,7 @@ export class accountAdaptor {
         }
     }
 
-     async asyncFindById(id) {
+   static async asyncFindById(id) {
         console.log('found (' + id + ')...');
         console.log('resourcesUrl:', this.resourcesUrl);
 
@@ -140,6 +140,54 @@ export class accountAdaptor {
             return null; // Handle the error by returning null or another default value
         }
     }
+    async getProfile(){
+return await this.fetchJson(this.resourcesUrl + "/getProfile")
+
+    }
+
+    static async getProfileData() {
+        // Define the URL for fetching the profile data
+        const url = this.resourcesUrl + "/getProfile";
+
+        try {
+            // Fetch the data from the backend
+            const response = await fetch(url);
+
+            // If the response is not ok (status code is not in the range 200-299), throw an error
+            if (!response.ok) {
+                throw new Error(`Failed to fetch profile data. Status: ${response.status}`);
+            }
+
+            // Parse the response body as JSON and return it
+            return await response.json();
+        } catch (error) {
+            // If an error occurred (network error, or response was not ok), log it and return null
+            console.error(`Error fetching profile data:`, error);
+            return null;
+        }
+    }
+
+
+    // static async updateEmail(id, newEmail) {
+    //     try {
+    //         const response = await fetch(this.resourcesUrl + "/updateEmail/" + id, {
+    //             method: 'PUT',
+    //             headers: {
+    //                 'Content-Type': 'application/json'
+    //             },
+    //             body: JSON.stringify({ email: newEmail })
+    //         });
+    //
+    //         if (!response.ok) {
+    //             throw new Error(`Failed to update email. Status: ${response.status}`);
+    //         }
+    //
+    //         return await response.json();
+    //     } catch (error) {
+    //         console.error(`Error updating email:`, error);
+    //         return null;
+    //     }
+    // }
 }
 
 

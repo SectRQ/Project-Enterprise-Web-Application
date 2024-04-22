@@ -27,7 +27,7 @@
           <h3>200</h3>
         </div>
       </div>
-      <router-link class="editBtn" tag="button" to="editProfile">Edit Profile</router-link>
+<!--      <router-link class="editBtn" tag="button" to="editProfile">Edit Profile</router-link>-->
 
     </div>
   </div>
@@ -39,19 +39,31 @@ export default {
   name: "ProfilePage",
   data() {
     return {
-      persoon: {
-        name: "Ali",
-        age: "45",
-        country: "Tukaye",
-        email: "ali77@gmail.com"
+      persoon: {} // Initialiseer het persoon object
+    };
+  },
+  methods: {
+    // Methode om het profiel op te halen vanuit de backend
+    async fetchProfile() {
+      try {
+        const userId = 1; // Standaard gebruikers-ID om op te halen
+        const response = await fetch(`http://localhost:8085/profile/1`);
+        if (!response.ok) {
+          throw new Error(`Error fetching profile: ${response.statusText}`);
+        }
+        // Converteer de ontvangen data naar JSON-formaat
+        const data = await response.json();
+        // Wijs de ontvangen gegevens toe aan het persoon object
+        this.persoon = data;
+      } catch (error) {
+        console.error(error);
       }
     }
   },
-  Methods(){
-
+  created() {
+    this.fetchProfile(); // Haal het profiel van gebruiker met ID 1 op bij het maken van de component
   }
-}
-
+};
 </script>
 <style scoped>
 .profile-page {

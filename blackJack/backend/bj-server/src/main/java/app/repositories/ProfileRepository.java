@@ -11,4 +11,5 @@ public interface ProfileRepository extends JpaRepository<Profile, Long> {
     Profile deleteById(long id);
     Profile findByEmail(String email);
 
+   Profile save(Profile profile);
 }
