@@ -44,7 +44,7 @@ public class AccountController {
 
     }
 
-    @GetMapping(path = "/getAccounts", produces = "application/json")
+    @GetMapping(path = "/", produces = "application/json")
     public List<Account> getAccounts() {
         return accountEntityRepository.findAll();
     }
@@ -71,7 +71,7 @@ public class AccountController {
         }
     }
 
-    @GetMapping(path = "getOneAccount/{id}", produces = "application/json")
+    @GetMapping(path = "{id}", produces = "application/json")
     public ResponseEntity<Account> getOneLobby(@PathVariable() long id) {
         Account account = this.accountEntityRepository.findById(id);
 

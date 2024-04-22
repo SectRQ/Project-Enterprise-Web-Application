@@ -1,61 +1,10 @@
-<!--<template>-->
-<!--  <navBar></navBar>-->
-<!--  <div class="profile-page">-->
-<!--    <div class="profile-container">-->
-<!--      <div class="profile-header">-->
-<!--        <div class="profile-image">-->
-<!--          <img :src="profilePictureUrl" alt="Profile image">-->
-
-<!--          <form @submit.prevent="updateProfile">-->
-<!--            &lt;!&ndash; ... &ndash;&gt;-->
-<!--            <input type="file" @change="onFileChange">-->
-<!--            <button type="submit">Updata image</button>-->
-
-<!--            &lt;!&ndash; ... &ndash;&gt;-->
-<!--          </form>-->
-<!--        </div>-->
-<!--        <div class="profile-information">-->
-<!--          <h2 class="username">{{ this.displayName }}</h2>-->
-<!--          <p class="user-detail">{{ this.email }}</p>-->
-<!--        </div>-->
-<!--      </div>-->
-<!--      <div class="profile-stats">-->
-<!--        <div class="stat">-->
-<!--          <p>Matches won</p>-->
-<!--          <h3>{{ this.matchesWon }}</h3>-->
-<!--        </div>-->
-<!--        <div class="stat">-->
-<!--          <p>Credits</p>-->
-<!--          <h3>${{ this.credits }}</h3>-->
-<!--        </div>-->
-<!--        <div class="stat">-->
-<!--          <p>Total Games Played</p>-->
-<!--          <h3>{{ this.totalGamesPlayed }}</h3>-->
-<!--        </div>-->
-<!--      </div>-->
-<!--      <button class="saveData">Save</button>-->
-<!--    </div>-->
-<!--  </div>-->
-<!--  <form @submit.prevent="updateEmail">-->
-<!--    <input class="changeEmail" type="email" v-model="newEmail" required>-->
-<!--    <button type="submit">Update Email</button>-->
-<!--  </form>-->
-<!--  &lt;!&ndash;  <form @submit.prevent="updateEmail">&ndash;&gt;-->
-<!--  &lt;!&ndash;    <input class="changeEmail" type="email" v-model="newEmail" required>&ndash;&gt;-->
-<!--  &lt;!&ndash;    <button type="submit">Update Email</button>&ndash;&gt;-->
-<!--  &lt;!&ndash;  </form>&ndash;&gt;-->
-<!--</template>-->
 <template>
   <navBar></navBar>
   <article class="total">
     <div class="profile-page">
-      <!--      <img :src="profilePictureUrl" alt="Profile image" class="round-image">-->
 
       <img :src="profilePictureUrl" alt="Profile image" class="round-image" @click="triggerFileInput">
       <input type="file" @change="onFileChange" ref="fileInput" style="display: none">
-      <!--      <form @submit.prevent="updateProfile">-->
-      <!--        <input type="file" @change="onFileChange" ref="fileInput">-->
-      <!--      </form>-->
 
     </div>
     <div class="profile-container">
@@ -85,14 +34,7 @@
             </option>
           </select>
         </div>
-<!--        <h3 class="country">Country</h3>-->
-<!--        <div class="optionBar">-->
-<!--        <select class="selected" v-model="selectedCountry" @change="updateCountry">-->
-<!--          <option v-for="country in countries" :value="country.code" :key="country.code">-->
-<!--           {{ country.code }}-->
-<!--          </option>-->
-<!--        </select>-->
-<!--        </div>-->
+
       </div>
       <div class="profile-stats">
         <div class="stat">
@@ -109,16 +51,10 @@
         </div>
       </div>
     </div>
-    <!--    <form @submit.prevent="updateEmail">-->
-    <!--      <input class="changeEmail" type="email" v-model="newEmail" required>-->
-    <!--      <button type="submit">Update Email</button>-->
-    <!--    </form>-->
+
 
   </article>
-  <!--  <form @submit.prevent="updateEmail">-->
-  <!--    <input class="changeEmail" type="email" v-model="newEmail" required>-->
-  <!--    <button type="submit">Update Email</button>-->
-  <!--  </form>-->
+
 
 
 </template>

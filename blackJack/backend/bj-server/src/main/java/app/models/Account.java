@@ -1,5 +1,6 @@
 package app.models;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonView;
 import jakarta.persistence.*;
 
@@ -97,7 +98,9 @@ public class Account {
         this.totalGamesPlayed = totalGamesPlayed;
     }
     @ManyToOne
+    @JsonBackReference
     private Lobby lobby;
+
     @ManyToMany
     @JoinTable(
             name = "account_friends",
