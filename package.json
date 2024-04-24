@@ -6,6 +6,7 @@
     "bootstrap-vue": "^2.23.1",
     "fetch-intercept": "^2.4.0",
     "firebase": "^10.11.0",
+    "http-server": "^14.1.1",
     "jwt-decode": "^4.0.0",
     "vue-jwt-decode": "^0.1.0",
     "vue-search-input": "^1.1.14",

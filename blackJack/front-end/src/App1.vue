@@ -45,16 +45,16 @@ export default {
   },
   provide() {
     this.theSessionService = shallowReactive(
-        new SessionService(CONFIG.BACKEND_URL + "/authentication", CONFIG.JWT_STORAGE_ITEM));
+        new SessionService(process.env.VUE_APP_API_URL + "/authentication", CONFIG.JWT_STORAGE_ITEM));
     this.theFetchInterceptor = new FetchInterceptor(this.theSessionService, this.$router)
     return {
-      accountAdaptor: new accountAdaptor(CONFIG.BACKEND_URL + "/account")
+      accountAdaptor: new accountAdaptor(process.env.VUE_APP_API_URL + "/account")
       ,
-      lobbyAdaptor: new lobbyAdaptor(CONFIG.BACKEND_URL + "/lobby", accountAdaptor)
+      lobbyAdaptor: new lobbyAdaptor(process.env.VUE_APP_API_URL + "/lobby", accountAdaptor)
       ,
       sessionService: this.theSessionService
       ,
-      statisticsService: new StatisticsAdaptor(CONFIG.BACKEND_URL + "/statistics")
+      statisticsService: new StatisticsAdaptor(process.env.VUE_APP_API_URL + "/statistics")
     }
   },
   unmounted() {

@@ -121,13 +121,13 @@ export class accountAdaptor {
         }
     }
 
-   static async asyncFindById(id) {
+    async asyncFindById(id) {
         console.log('found (' + id + ')...');
         console.log('resourcesUrl:', this.resourcesUrl);
 
 
         try {
-            const accountData = await this.fetchJson(this.resourcesUrl + "/getOneAccount/" + id);
+            const accountData = await this.fetchJson(this.resourcesUrl +"/"+ id);
 
             if (!accountData) {
                 console.error(`No account found with ID ${id}`);

@@ -34,6 +34,9 @@ export default {
       newLobby: null
     };
   },
+  created() {
+    sessionStorage.getItem()
+  },
 
   methods: {
     async addNewLobby() {

@@ -18,8 +18,7 @@ const routes = [
     {path: "/", redirect: "/home"},
     {name: 'statistics', path: '/statistics', component: StatisticsComponent},
     {name: 'play', path: "/play", component: BlackJackComponent},
-    {name: 'profile', path: '/profile', component: ProfilePage},
-    {name: 'editProfile', path: '/editProfile', component: editProfile},
+    {name: 'profile', path: '/', component: ProfilePage},
     {name: 'home', path: '/home', component: WelcomeComponent},
     {name: 'login', path: '/login', component: LoginComponent},
     {name: 'sign-up', path: '/sign-up', component: SignupComponent},
@@ -28,7 +27,7 @@ const routes = [
     {name: 'friendList', path: '/friendList', component: FriendList},
     {name: 'notfound', path: '/:notFound(.*)', component: UnkownRoute},
     {name: 'imageStoringFireBase', path: '/imageStoringFireBase', imageStoringFireBase},
-    {name: 'profileBatuhan', path: '/profileBatuhan', component: profileBatuhan},
+    {name: 'profileBatuhan', path: '/editProfile', component: profileBatuhan},
 ];
 
 
