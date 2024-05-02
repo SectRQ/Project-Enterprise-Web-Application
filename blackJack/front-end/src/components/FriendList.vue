@@ -2,6 +2,7 @@
   <NavBar></NavBar>
   <h2 class="title">Your Friends</h2>
   <div class="inputContainer">
+
     <div class="input-group mb-3">
       <input type="text" class="form-control" placeholder="Search for a player" aria-label="Search for a player"
              aria-describedby="button-addon2" v-model="search">
