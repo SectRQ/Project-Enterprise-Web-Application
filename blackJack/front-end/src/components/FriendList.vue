@@ -50,22 +50,21 @@ export default {
   data() {
     return {
       search: '',
-      friends:
-          [],
-      currentAccountId:
-          1,
-      currentAccount:
-          null,
-      currentPage:
-          1,
-      perPage:
-          10,
+      friends: [],
+      currentAccount: null,
+      currentPage: 1,
+      perPage: 10,
     }
         ;
   },
   async created() {
-    this.currentAccount = await this.accountAdaptor.asyncFindById(this.currentAccountId);
+    const accountInfoString = sessionStorage.getItem('token_ACC');
+    // Parse the JSON string into a JavaScript object to use the info
+    const accountInfo = JSON.parse(accountInfoString);
+
+    this.currentAccount = await this.accountAdaptor.asyncFindById(accountInfo.id);
     this.friends = this.currentAccount.friends;
+
   }, computed: {
     filteredFriends() {
       const lowerCaseSearch = this.search.toLowerCase();

@@ -7,7 +7,7 @@
         <h1 v-else class="lobby-title">Joinable Lobbies</h1>
 
         <div class="tab-container">
-          <button class="tab" :class="{ 'active-tab': selectedTab === 'lobby' }" @click="selectedTab = 'lobby'">Your Lobby</button>
+          <button class="tab" :class="{ 'active-tab': selectedTab === 'lobby' }" @click="selectedTab  = 'lobby'" >Your Lobby</button>
           <button class="tab" :class="{ 'active-tab': selectedTab === 'joinableGames', 'disabled-tab': tabDisabled }"
                   @click="selectedTab = 'joinableGames'" :disabled="tabDisabled">Joinable Games
           </button>
@@ -35,10 +35,14 @@ export default {
     return {
       selectedTab: 'lobby',
       lobbyCreated: false,
+      lobbyJoined:false
     };
   },created() {
     if(sessionStorage.getItem("idLobby")!==null){
       this.lobbyCreated=true
+    }
+    if(sessionStorage.getItem("joinedLobbyId")!==null){
+      this.lobbyJoined=true
     }
   },
   computed: {

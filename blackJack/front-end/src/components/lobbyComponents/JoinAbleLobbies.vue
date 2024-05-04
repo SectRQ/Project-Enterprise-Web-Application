@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-if="!joinedLobby">
     <table class="joinable-games-table">
       <thead>
       <tr>
@@ -27,13 +27,19 @@
       </div>
     </div>
   </div>
+
+  <joinedLobby v-else></joinedLobby>
 </template>
 
 <script>
+import JoinedLobby from "@/components/lobbyComponents/joinedLobby.vue";
+
 export default {
+  components: {JoinedLobby},
   inject: ['lobbyAdaptor'],
   data() {
     return {
+      joinedLobby:false,
       joinableGames: [],
       showModal: false,
     };
@@ -57,8 +63,18 @@ export default {
     },
     joinGame(gameIndex) {
       const game = this.joinableGames[gameIndex];
+      this.joinedLobby=true
+
+      const accountInfoString = sessionStorage.getItem('token_ACC');
+
+      // Parse the JSON string into a JavaScript object to use the info
+      const accountInfo = JSON.parse(accountInfoString);
+
+      this.lobbyAdaptor.asyncAddMemberToLobby(game.id,accountInfo.id)
+
       // Perform the action to join the game here
-      console.log("Joining game:", game.name);
+      console.log("Joining game:", game.id);
+      sessionStorage.setItem("joinedLobbyId",game.id)
     },
   },
 };

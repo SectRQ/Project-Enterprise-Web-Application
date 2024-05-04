@@ -43,14 +43,20 @@ export default {
       selectedSlot: null,
       friends: [],
       members: [],
-      currentAccountId: 1
     };
   },
   async created() {
-    this.currentAccount = await this.accountAdaptor.asyncFindById(this.currentAccountId);
-    this.friends = this.currentAccount.friends;
+
     console.log(this.yourLobby);
-  },
+    const accountInfoString = sessionStorage.getItem('token_ACC');
+
+    // Parse the JSON string into a JavaScript object to use the info
+    const accountInfo = JSON.parse(accountInfoString);
+
+    // Access the id property of the account information object
+    this.currentAccount = await this.accountAdaptor.asyncFindById(accountInfo.id);
+    this.friends = this.currentAccount.friends;
+    },
   methods: {
     openFriendsPopup(slot) {
       this.selectedSlot = slot;
