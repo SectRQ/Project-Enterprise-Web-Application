@@ -12,6 +12,7 @@ import Lobby from "@/components/lobbyComponents/lobby.vue";
 import FriendList from "@/components/FriendList.vue";
 import imageStoringFireBase from "@/components/imageStoringFireBase.vue";
 import profileBatuhan from "@/components/profileBatuhan.vue";
+import rules from "@/components/rules.vue";
 
 
 const routes = [
@@ -28,6 +29,7 @@ const routes = [
     {name: 'notfound', path: '/:notFound(.*)', component: UnkownRoute},
     {name: 'imageStoringFireBase', path: '/imageStoringFireBase', imageStoringFireBase},
     {name: 'profileBatuhan', path: '/editProfile', component: profileBatuhan},
+    {name: 'rules', path: '/rules', component: rules},
 ];
 
 
