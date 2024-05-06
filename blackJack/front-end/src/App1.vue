@@ -22,7 +22,6 @@ export default {
   },
   computed: {
     showNavBar() {
-      // Define an array of route names where the navigation bar should be shown
       const routesWithNavBar = ["statistics", "profile", "editProfile", "lobby", "gamelandingpage", "friendList", "play"];
       return routesWithNavBar.includes(this.$route.name);
     },
@@ -34,7 +33,8 @@ export default {
   },
   methods: {
     routerGuard(to, from) {
-      if (to.name === "gamelandingpage") {
+      const routesWithNavBar = ["statistics", "profile", "editProfile", "lobby", "gamelandingpage", "friendList", "play"];
+      if (routesWithNavBar.includes(to.name)) {
         if (!this.theSessionService.isAuthenticated()) {
           console.log("Intercepted route from '" + from.name + "' to '" + to.name + "'");
           return {name: 'login'}
