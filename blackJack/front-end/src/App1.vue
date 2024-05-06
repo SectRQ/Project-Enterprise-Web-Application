@@ -14,6 +14,7 @@ import {lobbyAdaptor} from "@/services/lobbyAdaptor";
 import {accountAdaptor} from "@/services/accountAdaptor";
 import {StatisticsAdaptor} from "@/services/StatisticsAdaptor";
 import NavBar from "@/components/NavBar";
+import {ProfileBatuhanAdaptor} from "@/services/ProfileBatuhanAdaptor";
 
 export default {
   name: "App",
@@ -50,6 +51,7 @@ export default {
     return {
       accountAdaptor: new accountAdaptor(process.env.VUE_APP_API_URL + "/account")
       ,
+      profileBatuhan: new ProfileBatuhanAdaptor(process.env.VUE_APP_API_URL + "/profileBatuhan"),
       lobbyAdaptor: new lobbyAdaptor(process.env.VUE_APP_API_URL + "/lobby", accountAdaptor)
       ,
       sessionService: this.theSessionService
