@@ -28,7 +28,7 @@ const routes = [
     {name: 'friendList', path: '/friendList', component: FriendList},
     {name: 'notfound', path: '/:notFound(.*)', component: UnkownRoute},
     {name: 'imageStoringFireBase', path: '/imageStoringFireBase', imageStoringFireBase},
-    {name: 'profileBatuhan', path: '/editProfile', component: profileBatuhan},
+    {name: 'profileBatuhan', path: '/profile', component: profileBatuhan},
     {name: 'rules', path: '/rules', component: rules},
 ];
 
