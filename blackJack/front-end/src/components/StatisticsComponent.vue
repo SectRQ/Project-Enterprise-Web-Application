@@ -1,5 +1,6 @@
 <template>
   <navBar></navBar>
+  <div v-if="showingAccount === false">
   <div class="filter">
     <div class="filterInhoud">
       <select v-model="selectedOption" class="select">
@@ -15,10 +16,10 @@
              aria-describedby="button-addon2" v-model="search">
     </div>
   </div>
-  <div class="card-container">
+  <div  class="card-container">
     <!--    <div class="card mb-3" v-for="statistic in statistics" :key="statistic.id">-->
     <div class="card mb-3" v-for="statistic in paginatedData" :key="statistic.id">
-      <div class="row g-0 cardInfo">
+      <div @click="showAccount(statistic.id)"  class="row g-0 cardInfo" >
         <div class="col">
           <div class="testAndImage">
             <div class="test">{{ statistic.rank }}</div>
@@ -54,19 +55,22 @@
 
     <input type="file" @change="onFilSelected">
   <button @click="onUpload">Upload</button>
-
+  </div>
+  <StatsProfile v-else ></StatsProfile>
 </template>
 
 <script>
 import {Statistic} from "@/models/statistics";
 import axios from 'axios';
 import navBar from "@/components/NavBar.vue";
+import profileBatuhan from "@/components/profileBatuhan";
 import {StatisticsAdaptor} from "@/services/StatisticsAdaptor";
+import StatsProfile from "@/components/StatsProfile";
 
 export default {
   name: 'StatisticsOverview',
   inject: ['statisticsService'],
-  components: {navBar},
+  components: {navBar,StatsProfile},
   data() {
     return {
       statistics: [],
@@ -76,7 +80,7 @@ export default {
       currentPage: 1,
       perPage: 4,
       search: '',
-
+      showingAccount: false,
       selectedFile: null
 
 
@@ -124,6 +128,18 @@ export default {
   },
 
   methods: {
+    async showAccount(id){
+      // sessionStorage.setItem("profileId",id)
+      // this.showingAccount=true
+
+      this.$router.push(`/statsProfile/${id}`);
+
+
+    //  Een functie aanroepen die een call maakt naar de back-end
+    //    const profile = await ProfileBatuhanAdaptor.asyncFindById(id);
+    //
+    //   return profile;
+    },
     nextPage() {
       if ((this.currentPage * this.perPage) < this.statistics.length) {
         this.currentPage++;

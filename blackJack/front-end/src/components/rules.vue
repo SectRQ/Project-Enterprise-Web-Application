@@ -39,6 +39,8 @@
 import navBar from "@/components/NavBar.vue";
 export default {
   components: { navBar },
+  // eslint-disable-next-line vue/multi-word-component-names
+  name: "rules",
   data() {
     return {
       rules:[
