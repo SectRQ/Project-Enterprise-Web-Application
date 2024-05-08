@@ -24,7 +24,7 @@ public class Lobby {
     private String name;
 
     private boolean openOrClosed;
-    @OneToMany(mappedBy = "lobby" ,cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "lobby" , fetch = FetchType.LAZY)
     @JsonView({ViewClasses.Summary.class})
     private Set<Account> members;
     private int capacity;

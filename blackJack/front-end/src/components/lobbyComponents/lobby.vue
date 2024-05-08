@@ -7,17 +7,19 @@
         <h1 v-else class="lobby-title">Joinable Lobbies</h1>
 
         <div class="tab-container">
-          <button class="tab" :class="{ 'active-tab': selectedTab === 'lobby' }" @click="selectedTab  = 'lobby'" >Your Lobby</button>
+          <button class="tab" :class="{ 'active-tab': selectedTab === 'lobby' ,'disabled-tab': tabDisabled}"
+                  @click="selectedTab  = 'lobby'">Your Lobby
+          </button>
           <button class="tab" :class="{ 'active-tab': selectedTab === 'joinableGames', 'disabled-tab': tabDisabled }"
-                  @click="selectedTab = 'joinableGames'" :disabled="tabDisabled">Joinable Games
+                  @click="selectedTab = 'joinableGames'">Joinable Games
           </button>
         </div>
       </div>
 
       <div v-if="selectedTab === 'lobby'">
         <LobbyForm></LobbyForm>
-        </div>
-      <div v-if="selectedTab === 'joinableGames'&& lobbyCreated===false">
+      </div>
+      <div v-if="selectedTab === 'joinableGames'">
         <joinAbleLobbies></joinAbleLobbies>
       </div>
     </div>
@@ -35,29 +37,32 @@ export default {
     return {
       selectedTab: 'lobby',
       lobbyCreated: false,
-      lobbyJoined:false
+      lobbyJoined: false
     };
-  },created() {
-    if(sessionStorage.getItem("idLobby")!==null){
-      this.lobbyCreated=true
-    }
-    if(sessionStorage.getItem("joinedLobbyId")!==null){
-      this.lobbyJoined=true
-    }
-  },
-  computed: {
-    // Determine if the "Joinable Games" tab should be disabled
-    tabDisabled() {
-      return this.lobbyCreated;
-    }
+  }, created() {
+    this.tabDisabled(); // Call the tabDisabled method when the component is created
   },
   methods: {
-    lobbyCreated(lobby) {
-      this.Lobby = lobby;
-      this.selectedTab= null;
-    },
+    tabDisabled() {
+      if (sessionStorage.getItem("idLobby")) {
+        this.lobbyCreated = true; // Set this.lobbyCreated based on some condition
+        return false; // Return false to enable the tab for 'Your Lobby'
+      } else if (sessionStorage.getItem("joinedLobbyId")) {
+        this.lobbyJoined = true; // Set this.lobbyJoined based on some condition
+        return false; // Return false to enable the tab for 'Joinable Games'
+      }
+      // Return true to disable the tabs if neither condition is met
+      return true;
+    }
+  ,
+
+  lobbyCreated(lobby) {
+        this.Lobby = lobby;
+        this.selectedTab = null;
+      }
+
   }
-};
+}
 </script>
 
 <style scoped>
@@ -97,10 +102,12 @@ export default {
   transition: background-color 0.3s ease;
   border-radius: 20px;
 }
+
 .disabled-tab {
   pointer-events: none;
   opacity: 0.5;
 }
+
 .tab:hover, .active-tab {
   background-color: #f00;
 }

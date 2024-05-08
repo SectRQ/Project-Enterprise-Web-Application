@@ -30,13 +30,7 @@ export default {
   },
   async created() {
     this.yourLobby=await this.lobbyAdaptor.asyncFindById(sessionStorage.getItem("joinedLobbyId"))
-    const accountInfoString = sessionStorage.getItem('token_ACC');
 
-    // Parse the JSON string into a JavaScript object to use the info
-    const accountInfo = JSON.parse(accountInfoString);
-
-    // Access the id property of the account information object
-    this.currentAccountId = accountInfo.id;
   },
   methods: {
     readyUp(){

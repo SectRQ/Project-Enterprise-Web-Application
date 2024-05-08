@@ -12,7 +12,10 @@ import org.springframework.data.annotation.Persistent;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.lang.reflect.Array;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 
 @RestController
@@ -77,10 +80,18 @@ public class LobbyController {
 
     @DeleteMapping(path = "/{id}")
     public ResponseEntity<?> deleteOffer(@PathVariable long id) {
+
         // Check if an offer with the given ID exists in the repository
         Lobby existingLobby = lobbyRepository.findById(id);
+
         if (existingLobby == null) {
             throw new PreConditionNotFoundException("sorry but lobby with id:" + id + "is not found");
+        }
+        List<Account> lobbyMembers = new ArrayList<Account>();
+        lobbyMembers.addAll(existingLobby.getMembers());
+        for (int i = 0; i < lobbyMembers.size(); i++) {
+            Account member = lobbyMembers.get(i);
+            member.setLobby(null);
         }
         lobbyRepository.deleteByid(id);
         return ResponseEntity.noContent().build();

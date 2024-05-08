@@ -48,7 +48,6 @@ export default {
     },changeToForm(value){
       //changing to LobbyForm component
       this.showNewLobbyForm=value
-      console.log("hooiii parent")
     }, updateLobby(updatedLobby) {
       try {
 
