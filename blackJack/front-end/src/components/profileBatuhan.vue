@@ -1,5 +1,4 @@
 <template>
-  <navBar></navBar>
   <article class="total">
     <div class="profile-page">
 
@@ -65,7 +64,6 @@ import {accountAdaptor} from "@/services/accountAdaptor";
 import axios from "axios";
 // import axios from "axios";
 export default {
-  components: {navBar},
   inject: ['sessionService'],
   name: "ProfilePage",
   data() {
