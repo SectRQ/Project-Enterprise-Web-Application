@@ -128,9 +128,9 @@ public class AccountController {
     }
 
     @PostMapping(path = "/updateCredits/{id}")
-    public ResponseEntity<Account> updateCredits(@PathVariable Long id, @RequestBody ObjectNode RequestBody) {
+    public ResponseEntity<Account> updateCredits(@PathVariable Long id, @RequestBody Map<String, Double> requestBody) {
 
-        double credits = RequestBody.get("playerCredits").asDouble();
+        Double credits = requestBody.get("playerCredits");
         Account account = accountEntityRepository.findById(id);
 
 
@@ -143,7 +143,8 @@ public class AccountController {
         }
 
     }
-    }
+}
+
 
 
 

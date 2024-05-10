@@ -32,6 +32,7 @@ export class accountAdaptor {
 
     async updateCredits(id, credits) {
         const body = JSON.stringify({playerCredits: credits});
+
         let response = await fetch(this.resourcesUrl + "/updateCredits/" + id, {
             method: 'POST',
             headers: {
@@ -45,7 +46,7 @@ export class accountAdaptor {
             return null;
         }
 
-       return await response.json();
+        return await response.json();
     }
 
 
