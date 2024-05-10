@@ -123,8 +123,12 @@ export default {
 
   mounted() {
     this.fetchUserProfile();
-    this.accountAdaptor.updateCredits(this.userId, this.playerCredits)
+
   },
+  // created() {
+  //   this.accountAdaptor.updateCredits(this.userId, this.playerCredits)
+  //
+  // },
 
   methods: {
     placeBet(amount) {
@@ -135,6 +139,10 @@ export default {
       } else {
         alert("You don't have enough credits to place this bet!");
       }
+    },
+
+    updateCredits (){
+      this.accountAdaptor.updateCredits(this.userId, this.playerCredits)
     },
 
     async fetchUserProfile(){
@@ -242,20 +250,29 @@ export default {
 
       if (playerValue > 21) {
         this.result = 'Player Busts! Dealer wins.';
+        this.updateCredits()
+
       } else if (dealerValue > 21) {
         this.result = 'Dealer Busts! Player wins.';
         this.playerCredits += this.currentBet * 2;
+        this.updateCredits()
+
       } else if (playerValue === 21 && this.playerHand.length === 2) { // Check for blackjack
         this.result = 'Blackjack! Player wins!';
         this.playerCredits += this.currentBet * 2.5; // Blackjack pays 3:2
+        this.updateCredits()
       } else if (playerValue === dealerValue) {
         this.result = 'It\'s a tie!';
         this.playerCredits += this.currentBet;
+        this.updateCredits()
       } else if (playerValue > dealerValue) {
         this.result = 'Player wins!';
         this.playerCredits += this.currentBet * 2;
+        this.updateCredits()
       } else {
         this.result = 'Dealer wins!';
+        this.updateCredits()
+
       }
 
       this.gameOver = true;
@@ -275,10 +292,10 @@ export default {
 
 <style scoped>
 
- .container {
-   position: relative;
-   height: 100vh;
- }
+.container {
+  position: relative;
+  height: 100vh;
+}
 
 .betBox {
   position: absolute;
@@ -316,48 +333,48 @@ h1, h2, h3, p {
   justify-content: center;
 }
 
- .btn {
-   color: white;
-   padding: 10px 20px;
-   font-size: 18px;
-   margin: 10px;
-   background-color: #1a713c;
-   border: 1px solid black;
-   width: 35%;
-   border-radius: 5px;
-   cursor: pointer;
-   transition: background-color 0.3s ease;
- }
+.btn {
+  color: white;
+  padding: 10px 20px;
+  font-size: 18px;
+  margin: 10px;
+  background-color: #1a713c;
+  border: 1px solid black;
+  width: 35%;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
 
- .btn:hover {
-   background-color: #238741;
-   border: 1px solid black;
- }
+.btn:hover {
+  background-color: #238741;
+  border: 1px solid black;
+}
 
 
 .btn:last-child {
   margin-bottom: 20px;
 }
 
- .btn-deal-cards {
-   background-color: #1a713c;
- }
+.btn-deal-cards {
+  background-color: #1a713c;
+}
 
- .btn-deal-cards:hover {
-   background-color: #238741;
-   color: white;
- }
+.btn-deal-cards:hover {
+  background-color: #238741;
+  color: white;
+}
 
- .rules-icon {
-   position: absolute;
-   top: 10px;
-   right: 10px;
-   width: 30px; /* Adjust size as needed */
-   height: 30px; /* Adjust size as needed */
-   border: none;
-   background: transparent;
-   cursor: pointer;
- }
+.rules-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px; /* Adjust size as needed */
+  height: 30px; /* Adjust size as needed */
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
 </style>
 
 
