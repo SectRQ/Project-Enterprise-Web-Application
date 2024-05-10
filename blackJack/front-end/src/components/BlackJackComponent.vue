@@ -99,12 +99,13 @@
 import Card from './PlayingCard.vue';
 import navBar from "@/components/NavBar.vue";
 
+
 export default {
   components: {
     navBar,
     Card
   },
-  inject: ['sessionService'],
+  inject: ['sessionService', "accountAdaptor"],
   data() {
     return {
       playerHand: [],
@@ -122,6 +123,7 @@ export default {
 
   mounted() {
     this.fetchUserProfile();
+    this.accountAdaptor.updateCredits(this.userId, this.playerCredits)
   },
 
   methods: {
@@ -148,6 +150,8 @@ export default {
       this.playerCredits = account.credits
 
     },
+
+
 
 
     initializeDeck() {

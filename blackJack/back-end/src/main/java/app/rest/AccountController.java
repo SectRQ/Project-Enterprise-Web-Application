@@ -5,6 +5,7 @@ import app.models.ProfileBatuhan;
 import app.repositories.EntityRepository;
 import app.rest.exceptions.PreConditionFailedException;
 import app.rest.exceptions.PreConditionNotFoundException;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -126,10 +127,28 @@ public class AccountController {
         }
     }
 
+    @PostMapping(path = "/updateCredits/{id}")
+    public ResponseEntity<Account> updateCredits(@PathVariable Long id, @RequestBody ObjectNode RequestBody) {
+
+        double credits = RequestBody.get("playerCredits").asDouble();
+        Account account = accountEntityRepository.findById(id);
+
+
+        if (account != null) {
+            account.setCredits(credits);
+            accountEntityRepository.save(account);
+            return ResponseEntity.ok(account);
+        } else {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
+        }
+
+    }
+    }
+
 
 
 //    private String sanitizeFilename(String filename) {
 //        return filename.replaceAll("[^a-zA-Z0-9\\.\\-]", "_");
 //    }
 
-}
+

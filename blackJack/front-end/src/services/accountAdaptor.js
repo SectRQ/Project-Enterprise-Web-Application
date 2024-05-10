@@ -30,6 +30,24 @@ export class accountAdaptor {
         return await this.fetchJson(this.resourcesUrl + "/getAccounts")
     }
 
+    async updateCredits(id, credits) {
+        const body = JSON.stringify({playerCredits: credits});
+        let response = await fetch(this.resourcesUrl + "/updateCredits/" + id, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: body,
+        });
+
+        if (!response.ok) {
+            console.error('Update failed session service:', response);
+            return null;
+        }
+
+       return await response.json();
+    }
+
 
 
     async asyncSave(lobby) {
