@@ -42,7 +42,7 @@ public class Account {
     private int matchesWon;
 
     @Column
-    private double credits;
+    private double credits = 100000; // Credits user starts with
 
     @Column
     private int totalGamesPlayed;

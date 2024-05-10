@@ -104,6 +104,7 @@ export default {
     navBar,
     Card
   },
+  inject: ['sessionService'],
   data() {
     return {
       playerHand: [],
@@ -113,10 +114,16 @@ export default {
       result: '',
       betPlaced: false,
       currentBet: 0,
-      playerCredits: 10000,
-      deck: []
+      playerCredits: 0,
+      deck: [],
+      userId: null
     }
   },
+
+  mounted() {
+    this.fetchUserProfile();
+  },
+
   methods: {
     placeBet(amount) {
       if (this.playerCredits >= amount) {
@@ -127,6 +134,21 @@ export default {
         alert("You don't have enough credits to place this bet!");
       }
     },
+
+    async fetchUserProfile(){
+      const accountInfoString = sessionStorage.getItem('token_ACC');
+
+      // Parse the JSON string into a JavaScript object to use the info
+      const accountInfo = JSON.parse(accountInfoString);
+
+      // zet session id naar userId
+      this.userId = accountInfo.id;
+
+      const account = await this.sessionService.fetchUserProfile(this.userId);
+      this.playerCredits = account.credits
+
+    },
+
 
     initializeDeck() {
       const suits = ['Hearts', 'Diamonds', 'Clubs', 'Spades'];
