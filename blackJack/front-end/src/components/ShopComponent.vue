@@ -1,7 +1,8 @@
 <template>
   <div class="container">
+    <img class="text-border" src="../assets/text-border.png" alt="border">
+    <div class="total-text">Total credits: </div>
     <img class="outline" src="../assets/outline_shop.png" alt="shop">
-    <span></span>
     <div class="chips">
       <img class="fifty" src="../assets/50.png" alt="shop">
       <img class="five_hundred" src="../assets/500.png" alt="shop">
@@ -19,22 +20,29 @@ export default {
 <style scoped>
 .container{
   position: relative;
+  text-align: left;
+  color: white;
 }
- img{
+.total-text{
+  position: absolute;
+  top: 36.5%;
+  left: 6%;
+  font-size: 1.7em;
+}
+img{
   width: 100%;
   height: auto;
 }
 .outline {
-  width: 100%;
   margin-left: 3%;
-  margin-top: 10%;
+  margin-top: 5%;
 }
 
 .chips {
   display: flex;
   flex-direction: row;
   position: absolute;
-  top: 62%;
+  top: 60%;
   left: 13%;
 }
 .fifty:hover, .five_hundred:hover, .thousand:hover {
@@ -53,6 +61,11 @@ export default {
 
 .thousand {
   padding: 10px 30px;
+}
+.text-border{
+  width: 25%;
+  margin-bottom: -50%;
+  margin-left: 3%;
 }
 
 </style>
