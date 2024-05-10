@@ -14,6 +14,7 @@ import imageStoringFireBase from "@/components/imageStoringFireBase.vue";
 import profileBatuhan from "@/components/profileBatuhan.vue";
 import rules from "@/components/rules.vue";
 import StatsProfile from "@/components/StatsProfile";
+import shopComponent from "@/components/ShopComponent";
 
 
 const routes = [
@@ -32,7 +33,7 @@ const routes = [
     {name: 'profileBatuhan', path: '/profile', component: profileBatuhan},
     {name: 'rules', path: '/rules', component: rules},
     {name: 'StatsProfile', path: '/statsProfile/:id', component: StatsProfile},
-
+    {name: 'shop', path: '/shop', component: shopComponent},
 
 ];
 

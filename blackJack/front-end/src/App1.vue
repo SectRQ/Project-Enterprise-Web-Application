@@ -23,7 +23,7 @@ export default {
   },
   computed: {
     showNavBar() {
-      const routesWithNavBar = ["statistics", "profile", "editProfile", "lobby", "gamelandingpage", "friendList", "play"];
+      const routesWithNavBar = ["statistics", "profile", "editProfile", "lobby", "gamelandingpage", "friendList", "play", "shop"];
       return routesWithNavBar.includes(this.$route.name);
     },
   },

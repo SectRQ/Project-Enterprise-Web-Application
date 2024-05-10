@@ -28,8 +28,8 @@
             </router-link>
           </li>
           <li>
-            <router-link to="/settings">
-              <i :class="{ 'bi bi-gear-fill': true, active: $route.path === '/settings' }"></i>
+            <router-link to="/shop">
+              <i :class="{ 'bi bi-shop': true, active: $route.path === '/shop' }"></i>
             </router-link>
           </li>
           <li>
