@@ -2,7 +2,8 @@
   <article class="total">
     <div class="profile-page">
 
-      <img :src="profilePictureUrl" alt="Profile image" class="round-image" @click="triggerFileInput">
+      <img :src="profilePicture ? `data:image/png;base64,${profilePicture}` : require('@/assets/defaultProfile.png')"
+           alt="Profile image" class="round-image" @click="triggerFileInput">
       <input type="file" @change="onFileChange" ref="fileInput" style="display: none">
 
     </div>
@@ -145,32 +146,15 @@ export default {
         console.error('Error fetching user profile:', error);
       }
     },
-    async updateEmail() {
-      try {
-        const response = await this.sessionService.updateMailProfile(this.userId, this.newEmail);
-
-        // Update the email in the frontend
-        this.email = this.newEmail;
-
-        // Clear the newEmail field
-        this.newEmail = '';
-      } catch (error) {
-        console.error('Error updating email:', error);
-      }
-    },
     async updateName() {
       try {
         const updatedUser = await this.sessionService.updateName(this.userId, this.displayName);
         // Update the displayName with the updated user profile
-        this.displayName = updatedUser.displayName;
+        this.displayName = updatedUser.displayName
       } catch (error) {
         console.error('Error updating name:', error);
       }
     },
-    // onFileChange(e) {
-    //   this.selectedFile = e.target.files[0];
-    //   this.profilePicture = URL.createObjectURL(this.selectedFile);
-    // },
     onFileChange(e) {
       this.selectedFile = e.target.files[0];
       this.profilePicture = URL.createObjectURL(this.selectedFile);
@@ -191,7 +175,7 @@ export default {
       try {
         const response = await this.sessionService.updateAge(this.userId, this.age);
         // Update the age in the frontend
-        this.age = response.age;
+        this.age = response;
       } catch (error) {
         console.error('Error updating age:', error);
       }
