@@ -73,7 +73,7 @@ public class AccountController {
     }
 
     @GetMapping(path = "{id}", produces = "application/json")
-    public ResponseEntity<Account> getOneLobby(@PathVariable() long id) {
+    public ResponseEntity<Account> getSessionAccount(@PathVariable() long id) {
         Account account = this.accountEntityRepository.findById(id);
 
         if (account == null) {

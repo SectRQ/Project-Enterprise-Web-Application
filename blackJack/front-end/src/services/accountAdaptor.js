@@ -49,6 +49,17 @@ export class accountAdaptor {
         return await response.json();
     }
 
+    async asyncFindById(id) {
+        const response = await fetch(this.resourcesUrl + "/" + id, {
+            method: 'GET',
+        });
+
+        if (response.ok) {
+            return await response.json();
+        } else {
+            throw new Error('Failed to fetch user profile');
+        }
+    }
 
 
     async asyncSave(lobby) {
@@ -137,52 +148,6 @@ export class accountAdaptor {
         } catch (error) {
             console.error("Error deleting offer:", error);
             throw error;
-        }
-    }
-
-    async asyncFindById(id) {
-        console.log('found (' + id + ')...');
-        console.log('resourcesUrl:', this.resourcesUrl);
-
-
-        try {
-            const accountData = await this.fetchJson(this.resourcesUrl +"/"+ id);
-
-            if (!accountData) {
-                console.error(`No account found with ID ${id}`);
-                return null;
-            }
-
-            return accountData
-        } catch (error) {
-            console.error(`Error fetching Account with ID ${id}:`, error);
-            return null; // Handle the error by returning null or another default value
-        }
-    }
-    async getProfile(){
-return await this.fetchJson(this.resourcesUrl + "/getProfile")
-
-    }
-
-    static async getProfileData() {
-        // Define the URL for fetching the profile data
-        const url = this.resourcesUrl + "/getProfile";
-
-        try {
-            // Fetch the data from the backend
-            const response = await fetch(url);
-
-            // If the response is not ok (status code is not in the range 200-299), throw an error
-            if (!response.ok) {
-                throw new Error(`Failed to fetch profile data. Status: ${response.status}`);
-            }
-
-            // Parse the response body as JSON and return it
-            return await response.json();
-        } catch (error) {
-            // If an error occurred (network error, or response was not ok), log it and return null
-            console.error(`Error fetching profile data:`, error);
-            return null;
         }
     }
 
