@@ -25,22 +25,31 @@
 import MadeLobby from "@/components/lobbyComponents/MadeLobby.vue";
 
 export default {
-  inject: ['lobbyAdaptor'],
+  inject: ['lobbyAdaptor','accountAdaptor'],
   components: {MadeLobby},
   data() {
     return {
       showNewLobbyForm: true,
       Lobby: {name:"", openOrClosed: null, capacity: null, members: []},
-      newLobby: null
+      newLobby: null,
+      currentAccount:null
     };
   },
-  created() {
+  async created() {
+    const accountInfoString = sessionStorage.getItem('token_ACC');
+
+    // Parse the JSON string into a JavaScript object to use the info
+    const accountInfo = JSON.parse(accountInfoString);
+
+    // Access the id property of the account information object
+    this.currentAccount = await this.accountAdaptor.asyncFindById(accountInfo.id);
   },
 
   methods: {
     async addNewLobby() {
       // Save the new lobby
       await this.lobbyAdaptor.asyncSave(this.Lobby);
+      await this.lobbyAdaptor.asyncAddMemberToLobby(this.Lobby.id,this.currentAccount.id)
       this.showNewLobbyForm = false;
       sessionStorage.setItem("idLobby", this.Lobby.id);
       this.Lobby = { name: "", openOrClosed: null, capacity: null, members: [] };

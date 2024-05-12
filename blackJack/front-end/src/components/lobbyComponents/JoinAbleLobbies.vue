@@ -11,7 +11,7 @@
       <tbody>
       <tr v-for="(game, index) in joinableGames" :key="index">
         <td>{{ game.name }} Lobby</td>
-        <td>{{ game.members.length}}/{{ game.capacity }}</td>
+        <td>{{ game.members.length }}/{{ game.capacity }}</td>
         <td>
           <button v-if="game.openOrClosed" @click="joinGame(index)" class="join-button">Join</button>
           <button v-else @click="showPopup" class="join-button">🔒</button>
@@ -28,7 +28,9 @@
     </div>
   </div>
 
-  <joinedLobby v-else></joinedLobby>
+  <div v-if="joinedLobby">
+  <joinedLobby @leave-lobby="leaveLobby" ></joinedLobby>
+  </div>
 </template>
 
 <script>
@@ -39,11 +41,12 @@ export default {
   inject: ['lobbyAdaptor'],
   data() {
     return {
-      joinedLobby:false,
+      joinedLobby: false,
       joinableGames: [],
       showModal: false,
     };
   },
+
   async created() {
     try {
       this.joinableGames = await this.lobbyAdaptor.asyncFindAll();
@@ -53,6 +56,13 @@ export default {
     }
   },
   methods: {
+    async getAllLobbies() {
+      this.joinableGames = await this.lobbyAdaptor.asyncFindAll();
+
+    },leaveLobby(value){
+      this.joinedLobby=value
+      console.log(value)
+   },
     showPopup() {
       // Show the pop-up when the button is clicked
       this.showModal = true;
@@ -63,18 +73,18 @@ export default {
     },
     joinGame(gameIndex) {
       const game = this.joinableGames[gameIndex];
-      this.joinedLobby=true
+      this.joinedLobby = true
 
       const accountInfoString = sessionStorage.getItem('token_ACC');
 
       // Parse the JSON string into a JavaScript object to use the info
       const accountInfo = JSON.parse(accountInfoString);
 
-      this.lobbyAdaptor.asyncAddMemberToLobby(game.id,accountInfo.id)
+      this.lobbyAdaptor.asyncAddMemberToLobby(game.id, accountInfo.id)
 
       // Perform the action to join the game here
       console.log("Joining game:", game.id);
-      sessionStorage.setItem("joinedLobbyId",game.id)
+      sessionStorage.setItem("joinedLobbyId", game.id)
     },
   },
 };

@@ -7,10 +7,10 @@
         <h1 v-else class="lobby-title">Joinable Lobbies</h1>
 
         <div class="tab-container">
-          <button class="tab" :class="{ 'active-tab': selectedTab === 'lobby' ,'disabled-tab': tabDisabled}"
+          <button class="tab" id="createdLobby" :class="{ 'active-tab': selectedTab === 'lobby'}"
                   @click="selectedTab  = 'lobby'">Your Lobby
           </button>
-          <button class="tab" :class="{ 'active-tab': selectedTab === 'joinableGames', 'disabled-tab': tabDisabled }"
+          <button class="tab" id="joinAbleLobbies" :class="{ 'active-tab': selectedTab === 'joinableGames',  }"
                   @click="selectedTab = 'joinableGames'">Joinable Games
           </button>
         </div>
@@ -30,6 +30,7 @@
 import LobbyForm from "@/components/lobbyComponents/LobbyForm.vue";
 import JoinAbleLobbies from "@/components/lobbyComponents/JoinAbleLobbies.vue";
 import NavBar from "@/components/NavBar.vue";
+import {getElement} from "bootstrap/js/src/util";
 
 export default {
   components: {NavBar, JoinAbleLobbies, LobbyForm},
@@ -40,26 +41,27 @@ export default {
       lobbyJoined: false
     };
   }, created() {
-    this.tabDisabled(); // Call the tabDisabled method when the component is created
+    if (sessionStorage.getItem("idLobby")) {
+      this.lobbyCreated = true; // Set this.lobbyCreated based on some condition
+    }
+    if (sessionStorage.getItem("joinedLobbyId")) {
+      this.lobbyJoined = true;
+
+    }
   },
   methods: {
     tabDisabled() {
-      if (sessionStorage.getItem("idLobby")) {
-        this.lobbyCreated = true; // Set this.lobbyCreated based on some condition
-        return false; // Return false to enable the tab for 'Your Lobby'
-      } else if (sessionStorage.getItem("joinedLobbyId")) {
-        this.lobbyJoined = true; // Set this.lobbyJoined based on some condition
-        return false; // Return false to enable the tab for 'Joinable Games'
+      if (this.lobbyCreated && !this.lobbyJoined){
+        document.getElementById('createdLobby').setAttribute("class",'tab-disabled')
       }
-      // Return true to disable the tabs if neither condition is met
-      return true;
+      if (this.lobbyJoined && !this.lobbyCreated){
+        document.getElementById('joinAbleLobbies').setAttribute("class",'tab-disabled')
+      }
+    },
+    lobbyCreated(lobby) {
+      this.Lobby = lobby;
+      this.selectedTab = null;
     }
-  ,
-
-  lobbyCreated(lobby) {
-        this.Lobby = lobby;
-        this.selectedTab = null;
-      }
 
   }
 }
