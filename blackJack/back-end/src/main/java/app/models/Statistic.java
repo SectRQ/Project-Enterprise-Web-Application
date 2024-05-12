@@ -1,9 +1,7 @@
 package app.models;
 
 import app.repositories.Identifiable;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Lob;
+import jakarta.persistence.*;
 
 @Entity
 public class Statistic implements Identifiable {
@@ -11,6 +9,10 @@ public class Statistic implements Identifiable {
 
     @Id
     private long id;
+
+    @OneToOne
+    @JoinColumn(name = "account_id")
+    private Account account;
 
     private String name;
     private int wins;

@@ -98,21 +98,21 @@ export default {
     },
     async fetchUserProfile() {
       try {
-        const accountInfoString = sessionStorage.getItem('token_ACC');
+        // const accountInfoString = sessionStorage.getItem('token_ACC');
 
         // Parse the JSON string into a JavaScript object to use the info
-        const accountInfo = JSON.parse(accountInfoString);
+        // const accountInfo = JSON.parse(accountInfoString);
 
         // const account = await this.ProfileBatuhanAdaptor.asyncFindById(this.userId);
 
+        const account = await this.sessionService.fetchUserProfile(this.userId);
 
         // Access the id property of the account information object
-        this.email = accountInfo.email;
-        this.displayName = accountInfo.displayName;
-        this.age = accountInfo.age;
-        this.selectedCountry = accountInfo.country;
+        this.email = account.email;
+        this.displayName = account.displayName;
+        this.age = account.age;
+        this.selectedCountry = account.country;
 
-        const account = await this.ProfileBatuhanAdaptor.asyncFindById(this.userId);
 
         //Get the account information from the backend
         // access the gamesWon, credits and totalGamesPlayed properties of the account information object
