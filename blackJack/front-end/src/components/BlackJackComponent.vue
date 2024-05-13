@@ -202,6 +202,7 @@ export default {
       this.shuffleDeck();
       this.playerHand = [];
       this.dealerHand = [];
+      this.updateCredits();
       // Deal 2 cards to the player
       for (let i = 0; i < 2; i++) {
         this.playerHand.push(this.drawCard());
