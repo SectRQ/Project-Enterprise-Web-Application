@@ -61,6 +61,25 @@ export class accountAdaptor {
         }
     }
 
+    async updateWins(id, matchesWon) {
+        const body = JSON.stringify({matchesWon: matchesWon});
+
+        let response = await fetch(this.resourcesUrl + "/updateWins/" + id, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: body,
+        });
+
+        if (!response.ok) {
+            console.error('Update failed session service:', response);
+            return null;
+        }
+
+        return await response.json();
+    }
+
 
     async asyncSave(lobby) {
         try {

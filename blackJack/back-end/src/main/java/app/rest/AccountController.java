@@ -143,7 +143,30 @@ public class AccountController {
         }
 
     }
+
+    @PostMapping(path = "/updateWins/{id}")
+    public ResponseEntity<Account> updateWins(@PathVariable Long id, @RequestBody Map<String, Integer> requestBody) {
+
+
+
+        Integer matchesWon = requestBody.get("totalWins");
+        Account account = accountEntityRepository.findById(id);
+
+
+        if (account != null) {
+            account.setMatchesWon(matchesWon);
+            accountEntityRepository.save(account);
+            return ResponseEntity.ok(account);
+        } else {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
+        }
+
+    }
+
+
 }
+
+
 
 
 
