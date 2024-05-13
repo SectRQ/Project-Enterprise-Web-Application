@@ -149,12 +149,6 @@ export default {
     updateWins() {
       this.matchesWon++;
       this.accountAdaptor.updateWins(this.userId, this.matchesWon)
-          .then(response => {
-            console.log("Update wins response:", response);
-          })
-          .catch(error => {
-            console.error("Update wins error:", error);
-          });
     },
 
 

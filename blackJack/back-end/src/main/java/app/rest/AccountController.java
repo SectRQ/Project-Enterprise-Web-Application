@@ -149,7 +149,7 @@ public class AccountController {
 
 
 
-        Integer matchesWon = requestBody.get("totalWins");
+        Integer matchesWon = requestBody.get("matchesWon");
         Account account = accountEntityRepository.findById(id);
 
 
