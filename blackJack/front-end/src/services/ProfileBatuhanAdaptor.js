@@ -24,47 +24,10 @@ export class ProfileBatuhanAdaptor {
         console.log('ProfileBatuhanAdaptor.asyncFindById()...');
         return await this.fetchJson(`${this.resourcesUrl}/${id}`);
     }
-    async asyncCreate(profileData) {
-        const response = await fetch(`${this.resourcesUrl}/create`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(profileData)
-        });
-        if (response.ok) {
-            return await response.json();
-        } else {
-            console.log(response, !response.bodyUsed ? await response.text() : "");
-            return null;
-        }
-    }
-    async asyncUpdate(id, updatedData) {
-        const response = await fetch(`${this.resourcesUrl}/update/${id}`, {
-            method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(updatedData)
-        });
-        if (response.ok) {
-            return await response.json();
-        } else {
-            console.log(response, !response.bodyUsed ? await response.text() : "");
-            return null;
-        }
-    }
 
-    async asyncDeleteById(id) {
-        const response = await fetch(`${this.resourcesUrl}/delete/${id}`, {
-            method: 'DELETE'
-        });
-        if (response.ok) {
-            return await response.json();
-        } else {
-            console.log(response, !response.bodyUsed ? await response.text() : "");
-            return null;
-        }
-    }
+
+
+
+
 
 }
