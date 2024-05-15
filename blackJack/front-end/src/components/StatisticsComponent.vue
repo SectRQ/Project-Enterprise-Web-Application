@@ -33,8 +33,8 @@
               <p class="card-text name">Name: {{ statistic.displayName}}</p>
               <hr class="line">
               <div class="stats">
-                <p class="card-text wins">Wins: {{ statistic.wins }}</p>
-                <p class="card-text credits">Total credits : {{ statistic.totalCredits }}$</p>
+                <p class="card-text wins">Wins: {{ statistic.wins ? statistic.wins : 0 }}</p>
+                <p class="card-text credits">Total credits : ${{ statistic.totalCredits ? statistic.totalCredits :0}}</p>
               </div>
             </div>
             <div class="flag">
@@ -52,9 +52,6 @@
   </div>
 
 <!--make a place to insert images  -->
-
-    <input type="file" @change="onFilSelected">
-  <button @click="onUpload">Upload</button>
   </div>
   <StatsProfile v-else ></StatsProfile>
 </template>
@@ -100,7 +97,7 @@ export default {
 
       if (this.search) {
         filteredStatistics = this.statistics.filter((statistic) => {
-          return statistic.name.toLowerCase().includes(lowerCaseSearch);
+          return statistic.displayName.toLowerCase().includes(lowerCaseSearch);
         });
       } else {
         filteredStatistics = this.statistics;
@@ -129,17 +126,17 @@ export default {
   },
 
   methods: {
-    async showAccount(id){
+    async showAccount(id) {
       // sessionStorage.setItem("profileId",id)
       // this.showingAccount=true
 
       this.$router.push(`/statsProfile/${id}`);
 
 
-    //  Een functie aanroepen die een call maakt naar de back-end
-    //    const profile = await ProfileBatuhanAdaptor.asyncFindById(id);
-    //
-    //   return profile;
+      //  Een functie aanroepen die een call maakt naar de back-end
+      //    const profile = await ProfileBatuhanAdaptor.asyncFindById(id);
+      //
+      //   return profile;
     },
     nextPage() {
       if ((this.currentPage * this.perPage) < this.statistics.length) {
@@ -150,35 +147,6 @@ export default {
     prevPage() {
       if (this.currentPage > 1) {
         this.currentPage--;
-      }
-    },
-    onFilSelected(event) {
-     this.selectedFile = event.target.files[0];
-    },
-    async onUpload() {
-      if (!this.selectedFile) {
-        alert('Please select a file');
-        return;
-      }
-
-      let formData = new FormData();
-      formData.append('file', this.selectedFile);
-
-      try {
-        let response = await axios.post('/statistics/upload', formData, {
-          headers: {
-            'Content-Type': 'multipart/form-data'
-          }
-        });
-
-        if (response.status === 200) {
-          alert('File uploaded successfully');
-        } else {
-          alert('File upload failed');
-        }
-      } catch (error) {
-        console.error(error);
-        alert('File upload failed');
       }
     }
   }

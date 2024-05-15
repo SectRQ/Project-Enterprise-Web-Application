@@ -5,9 +5,9 @@
     <img class="outline" src="../assets/outline_shop.png" alt="shop">
     <div class="btn-chip-container">
       <div class="chips">
-        <img @click="addFifty()" class="fifty" src="../assets/50.png" alt="shop">
-        <img @click="addFiveHundred()" class="five_hundred" src="../assets/500.png" alt="shop">
-        <img @click="addThousand()" class="thousand" src="../assets/1000.png" alt="shop">
+        <img @click="addTwoHundred()" class="fifty" src="../assets/200.png" alt="shop">
+        <img @click="addThousand()" class="five_hundred" src="../assets/1000_new.png" alt="shop">
+        <img @click="addTwoThousand()" class="thousand" src="../assets/2000.png" alt="shop">
       </div>
       <div class="buttons">
         <button v-if="chipClicked" @click="saveCredits()" class="btn btn-primary rounded-circle">save</button>
@@ -45,17 +45,17 @@ export default {
       this.totalCredits = fetchedAccount.credits
       this.totalCreditsBefore = fetchedAccount.credits
     },
-    addFifty() {
-      this.totalCredits = this.totalCredits + 50
+    addTwoHundred() {
+      this.totalCredits = this.totalCredits + 200
       this.chipClicked = true
-    },
-    addFiveHundred() {
-      this.totalCredits = this.totalCredits + 500
-      this.chipClicked = true
-
     },
     addThousand() {
       this.totalCredits = this.totalCredits + 1000
+      this.chipClicked = true
+
+    },
+    addTwoThousand() {
+      this.totalCredits = this.totalCredits + 2000
       this.chipClicked = true
     },
     saveCredits() {

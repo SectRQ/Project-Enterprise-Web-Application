@@ -150,7 +150,6 @@ export class SessionService {
         }
     }
 
-
     signOut() {
         console.log("Signing out...");
         this.saveTokenIntoBrowserStorage(null, null);
@@ -161,125 +160,30 @@ export class SessionService {
         return this.token !== null;
     }
 
-    async updateMailProfile(id, email) {
-        const body = JSON.stringify({email: email});
-        let response = await fetch(this.RESOURCES_URL + "/updateEmail/" + id, {
-            method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': this.token,
-            },
-            body: body,
-        });
+    // async updateProfilePicture(id, profilePicture) {
+    //     let formData = new FormData();
+    //     formData.append('file', profilePicture);
+    //
+    //     let response = await fetch(this.RESOURCES_URL + "/uploadProfileImage/" + id, {
+    //         method: 'POST',
+    //         headers: {
+    //             'Authorization': this.token,
+    //         },
+    //         body: formData,
+    //     });
+    //
+    //     if (!response.ok) {
+    //         console.error('Update failed session service:', response);
+    //         return null;
+    //     }
+    //     if (response.ok) {
+    //         return await response.json();
+    //     } else {
+    //         console.log(response);
+    //         return response;
+    //     }
+    // }
 
-        if (!response.ok) {
-            console.error('Update failed session service:', response);
-            return null;
-        }
-
-        if (response.ok) {
-            return await response.json();
-        } else {
-            console.log(response);
-            return response;
-        }
-    }
-
-    async updateProfilePicture(id, profilePicture) {
-        let formData = new FormData();
-        formData.append('file', profilePicture);
-
-        let response = await fetch(this.RESOURCES_URL + "/uploadProfileImage/" + id, {
-            method: 'POST',
-            headers: {
-                'Authorization': this.token,
-            },
-            body: formData,
-        });
-
-        if (!response.ok) {
-            console.error('Update failed session service:', response);
-            return null;
-        }
-
-        if (response.ok) {
-            return await response.json();
-        } else {
-            console.log(response);
-            return response;
-        }
-    }
-
-    async updateName(id, displayName) {
-        const body = JSON.stringify({displayName: displayName});
-        let response = await fetch(this.RESOURCES_URL + "/updateDisplayName/" + id, {
-            method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': this.token,
-            },
-            body: body,
-        });
-
-        if (!response.ok) {
-            console.error('Update failed session service:', response);
-            return null;
-        }
-
-        if (response.ok) {
-            return await this.fetchUserProfile(id);
-        } else {
-            console.log(response);
-            return response;
-        }
-    }
-    async updateAge(id, age) {
-        const body = JSON.stringify({age: age});
-        let response = await fetch(this.RESOURCES_URL + "/updateAge/" + id, {
-            method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': this.token,
-            },
-            body: body,
-        });
-
-        if (!response.ok) {
-            console.error('Update failed session service:', response);
-            return null;
-        }
-
-        if (response.ok) {
-            return await this.fetchUserProfile(id);
-        } else {
-            console.log(response);
-            return response;
-        }
-
-    }
-    async updateCountry(id, country) {
-        const body = JSON.stringify({country: country});
-        let response = await fetch(this.RESOURCES_URL + "/updateCountry/" + id, {
-            method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': this.token,
-            },
-            body: body,
-        });
-
-        if (!response.ok) {
-            console.error('Update failed session service:', response);
-            return null;
-        }
-
-        if (response.ok) {
-            return await this.fetchUserProfile(id);
-        } else {
-            console.log(response);
-            return response;
-        }
-    }
 
     // async updateProfilePicture(id, profilePicture) {
     //     let response = await fetch(this.RESOURCES_URL + "/updateProfilePicture/" + id, {
