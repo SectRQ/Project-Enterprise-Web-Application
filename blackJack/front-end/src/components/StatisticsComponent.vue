@@ -30,7 +30,7 @@
         <div class="col-md-8">
           <div class="bodyAndFlag">
             <div class="card-body">
-              <p class="card-text name">Name: {{ statistic.name }}</p>
+              <p class="card-text name">Name: {{ statistic.displayName}}</p>
               <hr class="line">
               <div class="stats">
                 <p class="card-text wins">Wins: {{ statistic.wins }}</p>
@@ -69,7 +69,7 @@ import StatsProfile from "@/components/StatsProfile";
 
 export default {
   name: 'StatisticsOverview',
-  inject: ['statisticsService'],
+  inject: ['sessionService'],
   components: {navBar,StatsProfile},
   data() {
     return {
@@ -87,7 +87,8 @@ export default {
     }
   },
   async created() {
-    this.statistics = await this.statisticsService.asyncFindAll();
+    this.statistics = await this.sessionService.fetchAllUsers();
+    console.log(this.statistics)
   },
   computed: {
     selectedText() {

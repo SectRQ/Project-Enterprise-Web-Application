@@ -4,39 +4,54 @@
       <h1>Lobby name: {{ yourLobby.name }}</h1>
       <h5>Members:</h5>
       <ul class="member-list">
-        <li>
-          <div v-for="member in yourLobby.members" :key="member" class="member">
-
-            {{ member.displayName }}
-          </div>
+        <li v-for="member in yourLobby.members" :key="member.id" class="member">
+          {{ member.displayName }}
         </li>
       </ul>
     </div>
     <button @click="readyUp" class="button">ready-up</button>
-
+    <button @click="leaveLobby" class="button">leave</button>
   </div>
-
 </template>
 
 <script>
+import JoinAbleLobbies from "@/components/lobbyComponents/JoinAbleLobbies.vue";
+
 export default {
+  components: {JoinAbleLobbies},
+  emits: ["leave-lobby"],
   inject: ['accountAdaptor', 'lobbyAdaptor'],
   data() {
     return {
-      yourLobby:null,
+      yourLobby: null,
       selectedSlot: null,
-      currentAccountId: 1
+      currentAccountId: null,
+      leavedLobby: false
     };
   },
   async created() {
-    this.yourLobby=await this.lobbyAdaptor.asyncFindById(sessionStorage.getItem("joinedLobbyId"))
-
+    const accountInfoString = sessionStorage.getItem('token_ACC');
+    if (accountInfoString) {
+      const accountInfo = JSON.parse(accountInfoString);
+      this.currentAccountId = accountInfo.id;
+    }
+    await this.getData();
   },
   methods: {
-    readyUp(){
-    Alert("je bent ready")}
+    leaveLobby() {
+      this.lobbyAdaptor.asyncRemoveMember(sessionStorage.getItem("joinedLobbyId"), this.currentAccountId);
+      this.$emit("leave-lobby", false);
+    },
+    async getData() {
+      if (sessionStorage.getItem("joinedLobbyId")) {
+        this.yourLobby = await this.lobbyAdaptor.asyncFindById(sessionStorage.getItem("joinedLobbyId"));
+      }
+    },
+    readyUp() {
+      alert("je bent ready");
+    }
   }
-};
+}
 </script>
 <style scoped>
 .member-list {

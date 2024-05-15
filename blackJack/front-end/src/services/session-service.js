@@ -120,6 +120,21 @@ export class SessionService {
         return this._token;
     }
 
+    async fetchAllUsers() {
+        const response = await fetch(this.RESOURCES_URL + "/account/all", {
+            method: 'GET',
+            headers: {
+                'Authorization': this.token,
+            }
+        });
+
+        if (response.ok) {
+            return await response.json();
+        } else {
+            throw new Error('Failed to fetch user profile');
+        }
+    }
+
     async fetchUserProfile(id) {
         const response = await fetch(this.RESOURCES_URL + "/profileBatuhan/" + id, {
             method: 'GET',

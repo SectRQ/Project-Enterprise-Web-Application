@@ -79,7 +79,7 @@ public class LobbyController {
     }
 
     @DeleteMapping(path = "/{id}")
-    public ResponseEntity<?> deleteOffer(@PathVariable long id) {
+    public ResponseEntity<?> deleteLobby(@PathVariable long id) {
 
         // Check if an offer with the given ID exists in the repository
         Lobby existingLobby = lobbyRepository.findById(id);
@@ -95,5 +95,26 @@ public class LobbyController {
         }
         lobbyRepository.deleteByid(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @Transactional
+    @PostMapping("/{lobbyId}/removeMember/{accountId}")
+    public ResponseEntity<Lobby> removeMember(@PathVariable Long lobbyId, @PathVariable Long accountId) {
+        Lobby existingLobby = lobbyRepository.findById(lobbyId);
+        Account account=accountEntityRepository.findById(accountId);
+
+        if (existingLobby != null) {
+
+            // Add the account to the member list of the lobby
+            existingLobby.getMembers().remove(account);
+            account.setLobby(null);
+            // Update the lobby in the repository
+            lobbyRepository.save(existingLobby);
+            accountEntityRepository.save(account);
+            return ResponseEntity.ok(existingLobby);
+        } else {
+            // Lobby not found
+            return ResponseEntity.notFound().build();
+        }
     }
 }

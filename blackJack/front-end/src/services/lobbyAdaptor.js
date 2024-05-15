@@ -170,4 +170,36 @@ export class lobbyAdaptor {
             throw error;
         }
     }
+    async asyncRemoveMember(lobbyId,accountId){
+        try {
+            // Fetch the lobby by its ID
+            const lobby = await this.asyncFindById(lobbyId);
+
+            if (!lobby) {
+                console.error(`No lobby found with ID ${lobbyId}`);
+                return null;
+            }
+            const url=this.resourcesUrl+"/"+lobbyId+"/removeMember/"+accountId
+            // Make a POST request to the endpoint to add the member to the lobby
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error(`Failed to remove member to lobby. Status: ${response.status}`);
+            }
+
+            // Update the lobby in the local state if needed
+            const updatedLobby = await response.json();
+            // Handle the response as needed
+
+            return updatedLobby;
+        } catch (error) {
+            console.error(`Error adding member to lobby with ID ${lobbyId}:`, error);
+            throw error;
+        }
+    }
 }

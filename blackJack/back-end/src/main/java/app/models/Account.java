@@ -40,7 +40,7 @@ public class Account {
     private String profilePicture;
 
     @Column
-    private int matchesWon;
+    private int matchesWon = 0;
 
     @Column
     private double credits = 100000; // Credits user starts with

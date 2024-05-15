@@ -117,7 +117,8 @@ export default {
       currentBet: 0,
       playerCredits: 0,
       deck: [],
-      userId: null
+      userId: null,
+      matchesWon: 0
     }
   },
 
@@ -145,6 +146,13 @@ export default {
       this.accountAdaptor.updateCredits(this.userId, this.playerCredits)
     },
 
+    updateWins() {
+      this.matchesWon++;
+      this.accountAdaptor.updateWins(this.userId, this.matchesWon)
+    },
+
+
+
     async fetchUserProfile(){
       const accountInfoString = sessionStorage.getItem('token_ACC');
 
@@ -156,6 +164,7 @@ export default {
 
       const account = await this.sessionService.fetchUserProfile(this.userId);
       this.playerCredits = account.credits
+      this.matchesWon = account.matchesWon
 
     },
 
@@ -193,6 +202,7 @@ export default {
       this.shuffleDeck();
       this.playerHand = [];
       this.dealerHand = [];
+      this.updateCredits();
       // Deal 2 cards to the player
       for (let i = 0; i < 2; i++) {
         this.playerHand.push(this.drawCard());
@@ -257,10 +267,14 @@ export default {
         this.playerCredits += this.currentBet * 2;
         this.updateCredits()
 
+        this.updateWins()
+
       } else if (playerValue === 21 && this.playerHand.length === 2) { // Check for blackjack
         this.result = 'Blackjack! Player wins!';
         this.playerCredits += this.currentBet * 2.5; // Blackjack pays 3:2
         this.updateCredits()
+
+        this.updateWins()
       } else if (playerValue === dealerValue) {
         this.result = 'It\'s a tie!';
         this.playerCredits += this.currentBet;
@@ -269,6 +283,8 @@ export default {
         this.result = 'Player wins!';
         this.playerCredits += this.currentBet * 2;
         this.updateCredits()
+
+        this.updateWins()
       } else {
         this.result = 'Dealer wins!';
         this.updateCredits()
