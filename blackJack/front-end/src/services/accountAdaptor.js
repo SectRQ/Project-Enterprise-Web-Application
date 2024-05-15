@@ -25,6 +25,29 @@ export class accountAdaptor {
         }
     }
 
+  async getAccountData() {
+        // Define the URL for fetching the account data
+        const url = this.resourcesUrl + "/getAccounts";
+
+        try {
+            // Fetch the data from the backend
+            const response = await fetch(url);
+
+            // If the response is not ok (status code is not in the range 200-299), throw an error
+            if (!response.ok) {
+                throw new Error(`Failed to fetch account data. Status: ${response.status}`);
+            }
+
+            // Parse the response body as JSON and return it
+            return await response.json();
+        } catch (error) {
+            // If an error occurred (network error, or response was not ok), log it and return null
+            console.error(`Error fetching account data:`, error);
+            return null;
+        }
+  }
+
+
 
     async asyncFindAll() {
         return await this.fetchJson(this.resourcesUrl + "/getAccounts")
@@ -185,7 +208,79 @@ return await this.fetchJson(this.resourcesUrl + "/getProfile")
             return null;
         }
     }
+    async updateName(id, displayName, token) {
+        const body = JSON.stringify({displayName: displayName});
+        let response = await fetch(`${this.resourcesUrl}/updateDisplayName/${id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': token,
+            },
+            body: body,
+        });
 
+        if (!response.ok) {
+            console.error('Update failed:', response);
+            return null;
+        }
+
+        if (response.ok) {
+            return await this.fetchJson(`${this.resourcesUrl}/${id}`);
+        } else {
+            console.log(response);
+            return response;
+        }
+    }
+
+
+
+    async updateCountry(id, country, token) {
+        const body = JSON.stringify({country: country});
+        let response = await fetch(`${this.resourcesUrl}/updateCountry/${id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': token,
+            },
+            body: body,
+        });
+
+        if (!response.ok) {
+            console.error('Update failed:', response);
+            return null;
+        }
+
+        if (response.ok) {
+            return await this.fetchJson(`${this.resourcesUrl}/${id}`);
+        } else {
+            console.log(response);
+            return response;
+        }
+    }
+    async updateProfilePicture(id, profilePicture, token) {
+        let formData = new FormData();
+        formData.append('file', profilePicture);
+
+        let response = await fetch(`${this.resourcesUrl}/uploadProfileImage/${id}`, {
+            method: 'POST',
+            headers: {
+                'Authorization': token,
+            },
+            body: formData,
+        });
+
+        if (!response.ok) {
+            console.error('Update failed:', response);
+            return null;
+        }
+
+        if (response.ok) {
+            return await this.fetchJson(`${this.resourcesUrl}/${id}`);
+        } else {
+            console.log(response);
+            return response;
+        }
+    }
 
     // static async updateEmail(id, newEmail) {
     //     try {

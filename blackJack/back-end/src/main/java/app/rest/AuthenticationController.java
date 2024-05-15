@@ -124,125 +124,30 @@ public class AuthenticationController {
         }
     }
 
-    //In authentication controller, add a new endpoint that updates the email of an account with a given id.
-    @PutMapping(path = "/updateEmail/{id}", produces = "application/json")
-    public ResponseEntity<Account> updateEmail(@PathVariable Long id, @RequestBody ObjectNode requestBody) {
-        // Retrieve the new email from the request body
-        String newEmail = requestBody.get("email").asText();
 
-        // Find the account with the given id
-        Account account = accountEntityRepository.findById(id);
-
-        if (account != null) {
-            // Update the email of the account
-            account.setEmail(newEmail);
-
-            // Save the updated account to the database
-            accountEntityRepository.save(account);
-
-            // Return the updated account
-            return ResponseEntity.ok(account);
-        } else {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
-        }
-    }
-
-    //insert profile image
-    @PostMapping(path = "/uploadProfileImage/{id}", produces = "application/json")
-    public ResponseEntity<Account> insertProfileImage(@PathVariable Long id, @RequestParam("file") MultipartFile file) {
-        if (file.isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "File is empty");
-        }
-
-        Account account = accountEntityRepository.findById(id);
-
-        if (account != null) {
-            try {
-                byte[] bytes = file.getBytes();
-                String base64Image = Base64.getEncoder().encodeToString(bytes);
-                account.setProfilePicture(base64Image);
-                accountEntityRepository.save(account);
-                return ResponseEntity.ok(account);
-            } catch (IOException e) {
-                throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Error while uploading the file");
-            } catch (DataAccessException e) {
-                throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Error while saving the account");
-            }
-        } else {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
-        }
-    }
-
-    @PutMapping(path = "/updateDisplayName/{id}", produces = "application/json")
-    public ResponseEntity<Account> updateDisplayName(@PathVariable Long id, @RequestBody ObjectNode requestBody) {
-        // Retrieve the new display name from the request body
-        String newDisplayName = requestBody.get("displayName").asText();
-
-        // Find the account with the given id
-        Account account = accountEntityRepository.findById(id);
-
-        if (account != null) {
-            // Update the display name of the account
-            account.setDisplayName(newDisplayName);
-
-            // Save the updated account to the database
-            accountEntityRepository.save(account);
-
-            // Return the updated account
-            return ResponseEntity.ok(account);
-        } else {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
-        }
-    }
-
-    //update age
-    @PutMapping(path = "/updateAge/{id}", produces = "application/json")
-    public ResponseEntity<Account> updateAge(@PathVariable Long id, @RequestBody ObjectNode requestBody) {
-        // Retrieve the new age from the request body
-        int newAge = requestBody.get("age").asInt();
-
-        // Find the account with the given id
-        Account account = accountEntityRepository.findById(id);
-
-        if (account != null) {
-            // Update the age of the account
-            account.setAge(newAge);
-
-            // Save the updated account to the database
-            accountEntityRepository.save(account);
-
-            // Return the updated account
-            return ResponseEntity.ok(account);
-        } else {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
-        }
-    }
-
-    //update country
-    @PutMapping(path = "/updateCountry/{id}", produces = "application/json")
-    public ResponseEntity<Account> updateCountry(@PathVariable Long id, @RequestBody ObjectNode requestBody) {
-        // Retrieve the new country from the request body
-        JsonNode countryNode = requestBody.get("country");
-        if (countryNode == null) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Country is not provided or something" +
-                    " is wrong with the request body.");
-        }
-        String newCountry = countryNode.asText();
-
-        // Find the account with the given id
-        Account account = accountEntityRepository.findById(id);
-
-        if (account != null) {
-            // Update the country of the account
-            account.setCountry(newCountry);
-
-            // Save the updated account to the database
-            accountEntityRepository.save(account);
-
-            // Return the updated account
-            return ResponseEntity.ok(account);
-        } else {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
-        }
-    }
+//    //insert profile image
+//    @PostMapping(path = "/uploadProfileImage/{id}", produces = "application/json")
+//    public ResponseEntity<Account> insertProfileImage(@PathVariable Long id, @RequestParam("file") MultipartFile file) {
+//        if (file.isEmpty()) {
+//            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "File is empty");
+//        }
+//
+//        Account account = accountEntityRepository.findById(id);
+//
+//        if (account != null) {
+//            try {
+//                byte[] bytes = file.getBytes();
+//                String base64Image = Base64.getEncoder().encodeToString(bytes);
+//                account.setProfilePicture(base64Image);
+//                accountEntityRepository.save(account);
+//                return ResponseEntity.ok(account);
+//            } catch (IOException e) {
+//                throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Error while uploading the file");
+//            } catch (DataAccessException e) {
+//                throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Error while saving the account");
+//            }
+//        } else {
+//            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
+//        }
+//    }
 }

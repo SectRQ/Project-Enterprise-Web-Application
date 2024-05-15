@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonView;
 import jakarta.persistence.*;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Random;
 import java.util.Set;
@@ -30,7 +31,7 @@ public class Account {
     private static Random randomizer = new Random();
 
     @Column
-    private int age;
+    private LocalDate accountCreationDate;
 
     @Column
     private String country;
@@ -47,15 +48,17 @@ public class Account {
     @Column
     private int totalGamesPlayed;
 
-
-
-
-    public int getAge() {
-        return age;
+    @PrePersist
+    protected void onCreate() {
+        this.accountCreationDate = LocalDate.now();
     }
 
-    public void setAge(int age) {
-        this.age = age;
+    public LocalDate getAccountCreationDate() {
+        return accountCreationDate;
+    }
+
+    public void setAccountCreationDate(LocalDate accountCreationDate) {
+        this.accountCreationDate = accountCreationDate;
     }
 
     public String getCountry() {

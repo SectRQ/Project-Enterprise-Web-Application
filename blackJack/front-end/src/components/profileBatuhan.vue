@@ -2,7 +2,7 @@
   <article class="total">
     <div class="profile-page">
 
-      <img :src="profilePicture ? `data:image/png;base64,${profilePicture}` : require('@/assets/defaultProfile.png')"
+      <img :src="profilePicture ? `data:image/png;base64,${profilePicture}` : require('@/assets/defaultNPC.png')"
            alt="Profile image" class="round-image" @click="triggerFileInput">
       <input type="file" @change="onFileChange" ref="fileInput" style="display: none">
 
@@ -20,19 +20,15 @@
         <h2 class="user-detail">Mail: {{ this.email }}</h2>
 
 
-        <h2 class="age">
-          <img class="editIcon" src="@/assets/edit.png" alt="Coin icon" @click="editingAge = !editingAge"/>
-          <span v-if="!editingAge" @click="editingAge = true">Age: {{ this.age }}</span>
-          <input v-else type="number" v-model="age" @blur="editingAge = false; updateAge()" required>
-        </h2>
+        <h2 class="account-created">Created at: {{ this.accountCreationDate }}</h2>
 
         <div class="optionBar" style="display: flex; align-items: center;">
           <h3 class="country">Country</h3>
-          <select class="selected" v-model="selectedCountry" @change="updateCountry">
-            <option v-for="country in countries" :value="country.code" :key="country.code">
-              {{ country.code }}
-            </option>
-          </select>
+
+           <select v-model="selectedCountry" @change="updateCountry" class="selected">
+              <option v-for="country in countries" >{{ country.code }}</option>
+            </select>
+
         </div>
 
       </div>
@@ -60,12 +56,9 @@
 </template>
 
 <script>
-import navBar from "@/components/NavBar.vue";
-import {accountAdaptor} from "@/services/accountAdaptor";
-import axios from "axios";
 // import axios from "axios";
 export default {
-  inject: ['sessionService'],
+  inject: ['sessionService', 'accountAdaptor'],
   name: "ProfilePage",
   data() {
     return {
@@ -81,6 +74,7 @@ export default {
       editingName: false,
       age: 0,
       editingAge: false,
+      accountCreationDate:null,
       selectedCountry: null,
       countries: [
         {code: 'TR'},
@@ -135,6 +129,7 @@ export default {
         this.credits = account.credits;
         this.totalGamesPlayed = account.totalGamesPlayed;
         this.profilePicture = account.profilePicture; // Set the base64 string
+        this.accountCreationDate = account.accountCreationDate;
 
         this.authenticatedUser = account;
 
@@ -148,9 +143,18 @@ export default {
     },
     async updateName() {
       try {
-        const updatedUser = await this.sessionService.updateName(this.userId, this.displayName);
-        // Update the displayName with the updated user profile
-        this.displayName = updatedUser.displayName
+        await this.accountAdaptor.updateName(this.userId, this.displayName);
+        // Update the displayName with the displayName property of the updated user profile
+
+        // Get the account info from the session storage
+        const accountInfoString = sessionStorage.getItem('token_ACC');
+        const accountInfo = JSON.parse(accountInfoString);
+
+        // Update the displayName in the account info
+        accountInfo.displayName = this.displayName;
+
+        // Store the updated account info back in the session storage
+        sessionStorage.setItem('token_ACC', JSON.stringify(accountInfo));
       } catch (error) {
         console.error('Error updating name:', error);
       }
@@ -162,7 +166,12 @@ export default {
     },
     async updateProfile() {
       try {
-        await this.sessionService.updateProfilePicture(this.userId, this.selectedFile);
+        // Get the token from the session storage
+        const accountInfoString = sessionStorage.getItem('token_ACC');
+        const accountInfo = JSON.parse(accountInfoString);
+        const token = accountInfo.token;
+
+        await this.accountAdaptor.updateProfilePicture(this.userId, this.selectedFile, token);
         // Clear the selectedFile field
         this.selectedFile = null;
         // Fetch the user's profile data again to update the authenticatedUser object
@@ -171,19 +180,19 @@ export default {
         console.error('Error updating profile picture:', error);
       }
     },
-    async updateAge() {
-      try {
-        const response = await this.sessionService.updateAge(this.userId, this.age);
-        // Update the age in the frontend
-        this.age = response;
-      } catch (error) {
-        console.error('Error updating age:', error);
-      }
-    },
     async updateCountry() {
       try {
-        // Send the selected country to the server
-        await this.sessionService.updateCountry(this.userId, this.selectedCountry);
+        await this.accountAdaptor.updateCountry(this.userId, this.selectedCountry);
+
+        // Get the account info from the session storage
+        const accountInfoString = sessionStorage.getItem('token_ACC');
+        const accountInfo = JSON.parse(accountInfoString);
+
+        // Update the country in the account info
+        accountInfo.country = this.selectedCountry;
+
+        // Store the updated account info back in the session storage
+        sessionStorage.setItem('token_ACC', JSON.stringify(accountInfo));
       } catch (error) {
         console.error('Error updating country:', error);
       }

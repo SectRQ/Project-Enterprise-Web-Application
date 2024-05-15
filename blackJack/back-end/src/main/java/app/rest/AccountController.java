@@ -83,30 +83,13 @@ public class AccountController {
         return ResponseEntity.ok().body(account);
     }
 
-    @Transactional
-    @PutMapping(path = "/updateEmail/{id}", produces = "application/json")
-    public ResponseEntity<Account> updateEmail(@PathVariable Long id, @RequestBody Map<String, String> requestBody) {
-        // Retrieve the new email from the request body
-        String newEmail = requestBody.get("email");
 
-        // Find the account with the given id
-        Account account = accountEntityRepository.findById(id);
 
-        if (account != null) {
-            // Update the email of the account
-            account.setEmail(newEmail);
 
-            // Save the updated account to the database
-            accountEntityRepository.save(account);
+    // Insert profile image
+    @PostMapping(path = "/uploadProfileImage/{id}", produces = "application/json")
+    public ResponseEntity<Account> insertProfileImage(@PathVariable Long id, @RequestParam("file") MultipartFile file) {
 
-            // Return the updated account
-            return ResponseEntity.ok(account);
-        } else {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
-        }
-    }
-    @PostMapping(path = "/uploadProfileImage/{id}", consumes = "multipart/form-data")
-    public ResponseEntity<Account> uploadProfileImage(@PathVariable Long id, @RequestParam("file") MultipartFile file) {
         if (file.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "File is empty");
         }
@@ -115,13 +98,47 @@ public class AccountController {
 
         if (account != null) {
             try {
-                String base64Image = Base64.getEncoder().encodeToString(file.getBytes());
+                byte[] bytes = file.getBytes();
+                String base64Image = Base64.getEncoder().encodeToString(bytes);
                 account.setProfilePicture(base64Image);
                 accountEntityRepository.save(account);
                 return ResponseEntity.ok(account);
             } catch (IOException e) {
                 throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Error while uploading the file");
+            } catch (Exception e) {
+                throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Error while saving the account");
             }
+        } else {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
+        }
+    }
+    @PutMapping(path = "/updateDisplayName/{id}", produces = "application/json")
+    public ResponseEntity<Account> updateDisplayName(@PathVariable Long id, @RequestBody ObjectNode requestBody) {
+
+    String newDisplayName = requestBody.get("displayName").asText();
+
+        Account account = accountEntityRepository.findById(id);
+
+        if (account != null) {
+            account.setDisplayName(newDisplayName);
+            accountEntityRepository.save(account);
+            return ResponseEntity.ok(account);
+        } else {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
+        }
+    }
+    //make for country
+    @PutMapping(path = "/updateCountry/{id}", produces = "application/json")
+    public ResponseEntity<Account> updateCountry(@PathVariable Long id, @RequestBody ObjectNode requestBody) {
+
+        String newCountry = requestBody.get("country").asText();
+
+        Account account = accountEntityRepository.findById(id);
+
+        if (account != null) {
+            account.setCountry(newCountry);
+            accountEntityRepository.save(account);
+            return ResponseEntity.ok(account);
         } else {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
         }
