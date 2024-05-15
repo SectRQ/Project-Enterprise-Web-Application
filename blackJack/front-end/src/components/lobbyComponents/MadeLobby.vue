@@ -8,7 +8,7 @@
           <div v-for="member in yourLobby.members" :key="member" class="member">
 
             {{ member.displayName }}
-            <button @click="removeMember(member)" class="delete-button">❌</button>
+            <button @click="removeMember(member.id)" class="delete-button">❌</button>
           </div>
         </li>
       </ul>
@@ -83,6 +83,7 @@ export default {
 
     },
     removeMember(index) {
+      this.lobbyAdaptor.asyncRemoveMember(sessionStorage.getItem("idLobby"), index);
       this.yourLobby.members.splice(index, 1);
     }
   }

@@ -27,6 +27,7 @@ import MadeLobby from "@/components/lobbyComponents/MadeLobby.vue";
 export default {
   inject: ['lobbyAdaptor','accountAdaptor'],
   components: {MadeLobby},
+  emits:['disableTab'],
   data() {
     return {
       showNewLobbyForm: true,
@@ -53,6 +54,8 @@ export default {
       this.showNewLobbyForm = false;
       sessionStorage.setItem("idLobby", this.Lobby.id);
       this.Lobby = { name: "", openOrClosed: null, capacity: null, members: [] };
+      sessionStorage.setItem('joinedLobbyId',null)
+      this.$emit("disableTab",true)
 
     },changeToForm(value){
       //changing to LobbyForm component

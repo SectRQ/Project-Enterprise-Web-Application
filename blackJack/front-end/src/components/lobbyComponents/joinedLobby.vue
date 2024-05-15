@@ -29,6 +29,9 @@ export default {
       leavedLobby: false
     };
   },
+  beforeUnmount() {
+     this.getData();
+  },
   async created() {
     const accountInfoString = sessionStorage.getItem('token_ACC');
     if (accountInfoString) {

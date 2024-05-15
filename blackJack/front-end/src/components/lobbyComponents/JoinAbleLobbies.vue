@@ -39,6 +39,7 @@ import JoinedLobby from "@/components/lobbyComponents/joinedLobby.vue";
 export default {
   components: {JoinedLobby},
   inject: ['lobbyAdaptor'],
+  emits:['disableTab'],
   data() {
     return {
       joinedLobby: false,
@@ -81,6 +82,8 @@ export default {
       const accountInfo = JSON.parse(accountInfoString);
 
       this.lobbyAdaptor.asyncAddMemberToLobby(game.id, accountInfo.id)
+      sessionStorage.setItem('idLobby',null)
+      this.$emit('disableTab',true)
 
       // Perform the action to join the game here
       console.log("Joining game:", game.id);
