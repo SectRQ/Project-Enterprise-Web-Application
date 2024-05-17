@@ -17,7 +17,7 @@
       </div>
     </div>
     <div class="card-container">
-      <div class="card mb-3" v-for="user in users" :key="user.id">
+      <div class="card mb-3" v-for="user in paginatedData" :key="user.id">
         <div @click="showAccount(user.id)" class="row g-0 cardInfo">
           <div class="col">
             <div class="testAndImage">
@@ -50,7 +50,6 @@
       <button class="next" @click="nextPage">Next</button>
     </div>
   </div>
-  <StatsProfile v-else></StatsProfile>
 </template>
 <script>
 import {Statistic} from "@/models/statistics";
@@ -63,7 +62,7 @@ import StatsProfile from "@/components/StatsProfile";
 export default {
   name: 'StatisticsOverview',
   inject: ['sessionService'],
-  components: {navBar, StatsProfile},
+  components: {navBar},
   data() {
     return {
       statistics: [],
@@ -71,7 +70,7 @@ export default {
       selectedOption: 'Wins',
       selectedStatistic: null,
       currentPage: 1,
-      perPage: 4,
+      perPage: 3,
       search: '',
       showingAccount: false,
       selectedFile: null,
@@ -83,8 +82,10 @@ export default {
   async created() {
     const users = await this.sessionService.fetchAllUsers();
     this.users = users;
-    console.log(users)
-
+    // let displayname = this.users.map(user => user.displayName);
+    // console.log("dit is de displayname")
+    // console.log(displayname)
+    // console.log(users)
 
   },
   computed: {
@@ -96,23 +97,41 @@ export default {
       const end = start + this.perPage;
       return this.rankedStatistics.slice(start, end);
     },
+    // filteredCards() {
+    //   const lowerCaseSearch = this.search.toLowerCase();
+    //   let filteredStatistics;
+    //
+    //   if (this.search) {
+    //     filteredStatistics = this.statistics.filter((statistic) => {
+    //       return statistic.displayName.toLowerCase().includes(lowerCaseSearch);
+    //     });
+    //   } else {
+    //     filteredStatistics = this.statistics;
+    //   }
+    //   if (this.selectedOption === 'Wins') {
+    //     return filteredStatistics.sort((a, b) => b.wins - a.wins);
+    //   } else {
+    //     return filteredStatistics.sort((a, b) => b.totalCredits - a.totalCredits);
+    //   }
+    //
+    // },
     filteredCards() {
       const lowerCaseSearch = this.search.toLowerCase();
       let filteredStatistics;
 
       if (this.search) {
-        filteredStatistics = this.statistics.filter((statistic) => {
-          return statistic.displayName.toLowerCase().includes(lowerCaseSearch);
+        filteredStatistics = this.users.filter((user) => {
+          return user.displayName.toLowerCase().includes(lowerCaseSearch);
         });
+        console.log(filteredStatistics)
       } else {
-        filteredStatistics = this.statistics;
+        filteredStatistics = this.users;
       }
       if (this.selectedOption === 'Wins') {
-        return filteredStatistics.sort((a, b) => b.wins - a.wins);
+        return filteredStatistics.sort((a, b) => b.matchesWon - a.matchesWon);
       } else {
-        return filteredStatistics.sort((a, b) => b.totalCredits - a.totalCredits);
+        return filteredStatistics.sort((a, b) => b.credits - a.credits);
       }
-
     },
 
     rankedStatistics() {
@@ -131,7 +150,7 @@ export default {
       this.$router.push(`/statsProfile/${id}`);
     },
     nextPage() {
-      if ((this.currentPage * this.perPage) < this.statistics.length) {
+      if ((this.currentPage * this.perPage) < this.filteredCards.length) {
         this.currentPage++;
       }
     }
