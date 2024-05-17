@@ -104,6 +104,8 @@ public class Account {
     @JsonBackReference
     private Lobby lobby;
 
+
+
     @ManyToMany
     @JoinTable(
             name = "account_friends",
@@ -218,4 +220,5 @@ public class Account {
     public void setRole(String role) {
         this.role = role;
     }
+
 }
