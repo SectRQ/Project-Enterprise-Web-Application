@@ -1,61 +1,56 @@
 <template>
   <navBar></navBar>
   <div v-if="showingAccount === false">
-  <div class="filter">
-    <div class="filterInhoud">
-      <select v-model="selectedOption" class="select">
-        <option value="Wins">Wins</option>
-        <option value="Credits">Credits</option>
-      </select>
+    <div class="filter">
+      <div class="filterInhoud">
+        <select v-model="selectedOption" class="select">
+          <option value="Wins">Wins</option>
+          <option value="Credits">Credits</option>
+        </select>
+      </div>
     </div>
-  </div>
 
-  <div class="inputContainer">
-    <div class="input-group mb-3">
-      <input type="text" class="form-control" placeholder="Search for a player" aria-label="Search for a player"
-             aria-describedby="button-addon2" v-model="search">
+    <div class="inputContainer">
+      <div class="input-group mb-3">
+        <input type="text" class="form-control" placeholder="Search for a player" aria-label="Search for a player"
+               aria-describedby="button-addon2" v-model="search">
+      </div>
     </div>
-  </div>
-  <div  class="card-container">
-    <!--    <div class="card mb-3" v-for="statistic in statistics" :key="statistic.id">-->
-    <div class="card mb-3" v-for="statistic in paginatedData" :key="statistic.id">
-      <div @click="showAccount(statistic.id)"  class="row g-0 cardInfo" >
-        <div class="col">
-          <div class="testAndImage">
-            <div class="test">{{ statistic.rank }}</div>
-<!--            <img :src="statistic.profilePicture" class="img-fluid profileImg" alt="...">-->
-            <img :src="statistic.profilePicturePath" class="img-fluid profileImg" alt="Profile Picture">
-          </div>
-        </div>
-        <div class="col-md-8">
-          <div class="bodyAndFlag">
-            <div class="card-body">
-              <p class="card-text name">Name: {{ statistic.displayName}}</p>
-              <hr class="line">
-              <div class="stats">
-                <p class="card-text wins">Wins: {{ statistic.wins ? statistic.wins : 0 }}</p>
-                <p class="card-text credits">Total credits : ${{ statistic.totalCredits ? statistic.totalCredits :0}}</p>
-              </div>
+    <div class="card-container">
+      <div class="card mb-3" v-for="user in paginatedData" :key="user.id">
+        <div @click="showAccount(user.id)" class="row g-0 cardInfo">
+          <div class="col">
+            <div class="testAndImage">
+              <div class="test">{{ user.rank }}</div>
+              <!--              <img :src="user.profilePicturePath" class="img-fluid profileImg" alt="Profile Picture">-->
+              <img :src="user.profilePicture ? `data:image/png;base64,${user.profilePicture}` : require('@/assets/defaultNPC.png')" class="img-fluid profileImg" alt="Profile Picture">
             </div>
-            <div class="flag">
-              <p class="nameCountry">Country:</p>
-              <img :src="statistic.flag_Image_Path" class="flag" alt="">
+          </div>
+          <div class="col-md-8">
+            <div class="bodyAndFlag">
+              <div class="card-body">
+                <p class="card-text name">Name: {{ user.displayName }}</p>
+                <hr class="line">
+                <div class="stats">
+                  <p class="card-text wins">Wins: {{ user.matchesWon ? user.matchesWon : 0 }}</p>
+                  <p class="card-text credits">Total credits : ${{ user.credits ? user.credits : 0 }}</p>
+                </div>
+              </div>
+              <div class="flag">
+                <p class="nameCountry">Country:</p>
+                <p  class="nameCountry">{{ user.country }}</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
+    <div class="buttonGroep">
+      <button class="previous" @click="prevPage">Previous</button>
+      <button class="next" @click="nextPage">Next</button>
+    </div>
   </div>
-  <div class="buttonGroep">
-    <button class="previous" @click="prevPage">Previous</button>
-    <button class="next" @click="nextPage">Next</button>
-  </div>
-
-<!--make a place to insert images  -->
-  </div>
-  <StatsProfile v-else ></StatsProfile>
 </template>
-
 <script>
 import {Statistic} from "@/models/statistics";
 import axios from 'axios';
@@ -67,7 +62,7 @@ import StatsProfile from "@/components/StatsProfile";
 export default {
   name: 'StatisticsOverview',
   inject: ['sessionService'],
-  components: {navBar,StatsProfile},
+  components: {navBar},
   data() {
     return {
       statistics: [],
@@ -75,45 +70,70 @@ export default {
       selectedOption: 'Wins',
       selectedStatistic: null,
       currentPage: 1,
-      perPage: 4,
+      perPage: 3,
       search: '',
       showingAccount: false,
-      selectedFile: null
-
+      selectedFile: null,
+      users: [],
+      profilePicture: null
 
     }
   },
   async created() {
-    this.statistics = await this.sessionService.fetchAllUsers();
-    console.log(this.statistics)
+    const users = await this.sessionService.fetchAllUsers();
+    this.users = users;
+    // let displayname = this.users.map(user => user.displayName);
+    // console.log("dit is de displayname")
+    // console.log(displayname)
+    // console.log(users)
+
   },
   computed: {
     selectedText() {
       return this.selectedOption === 'Wins' ? ' Wins' : 'Credits';
-    },
-    filteredCards() {
-      const lowerCaseSearch = this.search.toLowerCase();
-      let filteredStatistics;
-
-      if (this.search) {
-        filteredStatistics = this.statistics.filter((statistic) => {
-          return statistic.displayName.toLowerCase().includes(lowerCaseSearch);
-        });
-      } else {
-        filteredStatistics = this.statistics;
-      }
-      if (this.selectedOption === 'Wins') {
-        return filteredStatistics.sort((a, b) => b.wins - a.wins);
-      } else {
-        return filteredStatistics.sort((a, b) => b.totalCredits - a.totalCredits);
-      }
-
     },
     paginatedData() {
       const start = (this.currentPage - 1) * this.perPage;
       const end = start + this.perPage;
       return this.rankedStatistics.slice(start, end);
     },
+    // filteredCards() {
+    //   const lowerCaseSearch = this.search.toLowerCase();
+    //   let filteredStatistics;
+    //
+    //   if (this.search) {
+    //     filteredStatistics = this.statistics.filter((statistic) => {
+    //       return statistic.displayName.toLowerCase().includes(lowerCaseSearch);
+    //     });
+    //   } else {
+    //     filteredStatistics = this.statistics;
+    //   }
+    //   if (this.selectedOption === 'Wins') {
+    //     return filteredStatistics.sort((a, b) => b.wins - a.wins);
+    //   } else {
+    //     return filteredStatistics.sort((a, b) => b.totalCredits - a.totalCredits);
+    //   }
+    //
+    // },
+    filteredCards() {
+      const lowerCaseSearch = this.search.toLowerCase();
+      let filteredStatistics;
+
+      if (this.search) {
+        filteredStatistics = this.users.filter((user) => {
+          return user.displayName.toLowerCase().includes(lowerCaseSearch);
+        });
+        console.log(filteredStatistics)
+      } else {
+        filteredStatistics = this.users;
+      }
+      if (this.selectedOption === 'Wins') {
+        return filteredStatistics.sort((a, b) => b.matchesWon - a.matchesWon);
+      } else {
+        return filteredStatistics.sort((a, b) => b.credits - a.credits);
+      }
+    },
+
     rankedStatistics() {
       let ranking = [];
       for (let i = 0; i < this.filteredCards.length; i++) {
@@ -127,19 +147,10 @@ export default {
 
   methods: {
     async showAccount(id) {
-      // sessionStorage.setItem("profileId",id)
-      // this.showingAccount=true
-
       this.$router.push(`/statsProfile/${id}`);
-
-
-      //  Een functie aanroepen die een call maakt naar de back-end
-      //    const profile = await ProfileBatuhanAdaptor.asyncFindById(id);
-      //
-      //   return profile;
     },
     nextPage() {
-      if ((this.currentPage * this.perPage) < this.statistics.length) {
+      if ((this.currentPage * this.perPage) < this.filteredCards.length) {
         this.currentPage++;
       }
     }
@@ -158,6 +169,7 @@ export default {
   margin-left: 45%;
   margin-top: 5%;
 }
+
 .buttonGroep {
   display: flex;
   justify-content: center;
@@ -279,7 +291,10 @@ export default {
   font-weight: bold;
   text-shadow: 2px 2px 4px #000000;
 }
-
+.flag {
+  display: flex;
+  flex-direction: column;
+}
 .test {
   display: flex;
   justify-content: center;

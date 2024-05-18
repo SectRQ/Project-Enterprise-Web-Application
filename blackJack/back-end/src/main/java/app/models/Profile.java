@@ -42,11 +42,6 @@ public class Profile {
 
     }
 
-    public static Profile findByEmail(ProfileRepository profileRepository, String email) {
-        return profileRepository.findByEmail(email);
-    }
-
-    // Getters and setters for all fields
 
 
     @jakarta.persistence.Id

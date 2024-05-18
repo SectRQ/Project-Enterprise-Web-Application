@@ -3,7 +3,7 @@
   <article class="total">
     <div class="profile-page">
 
-      <img :src="profilePictureUrl" alt="Profile image" class="round-image" @click="triggerFileInput">
+      <img :src="profilePictureUrl" alt="Profile image" class="round-image">
 <!--      <input type="file" @change="onFileChange" ref="fileInput" style="display: none">-->
 
     </div>
@@ -88,6 +88,7 @@ export default {
       countries: null
     };
   },
+
   mounted() {
     this.fetchUserProfile();
   },
@@ -131,65 +132,6 @@ export default {
         console.error('Error fetching user profile:', error);
       }
     },
-    async updateEmail() {
-      try {
-        const response = await this.sessionService.updateMailProfile(this.userId, this.newEmail);
-
-        // Update the email in the frontend
-        this.email = this.newEmail;
-
-        // Clear the newEmail field
-        this.newEmail = '';
-      } catch (error) {
-        console.error('Error updating email:', error);
-      }
-    },
-    async updateName() {
-      try {
-        const updatedUser = await this.sessionService.updateName(this.userId, this.displayName);
-        // Update the displayName with the updated user profile
-        this.displayName = updatedUser.displayName;
-      } catch (error) {
-        console.error('Error updating name:', error);
-      }
-    },
-    // onFileChange(e) {
-    //   this.selectedFile = e.target.files[0];
-    //   this.profilePicture = URL.createObjectURL(this.selectedFile);
-    // },
-    onFileChange(e) {
-      this.selectedFile = e.target.files[0];
-      this.profilePicture = URL.createObjectURL(this.selectedFile);
-      this.updateProfile(); // Call the updateProfile method immediately after file selection
-    },
-    async updateProfile() {
-      try {
-        await this.sessionService.updateProfilePicture(this.userId, this.selectedFile);
-        // Clear the selectedFile field
-        this.selectedFile = null;
-        // Fetch the user's profile data again to update the authenticatedUser object
-        await this.fetchUserProfile();
-      } catch (error) {
-        console.error('Error updating profile picture:', error);
-      }
-    },
-    async updateAge() {
-      try {
-        const response = await this.sessionService.updateAge(this.userId, this.age);
-        // Update the age in the frontend
-        this.age = response.age;
-      } catch (error) {
-        console.error('Error updating age:', error);
-      }
-    },
-    async updateCountry() {
-      try {
-        // Send the selected country to the server
-        await this.sessionService.updateCountry(this.userId, this.selectedCountry);
-      } catch (error) {
-        console.error('Error updating country:', error);
-      }
-    }
   },
   computed: {
     profilePictureUrl() {
