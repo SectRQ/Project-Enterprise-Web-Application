@@ -17,7 +17,7 @@
           <span v-if="!editingName">Name: {{ this.displayName }}</span>
           <input v-else type="text" v-model="displayName" @blur="editingName = false; updateName()"/>
         </h2>
-        <h2 class="user-detail">Mail: {{ this.email }}</h2>
+        <h2 class="email user-detail">Mail: {{ this.email }}</h2>
 
 
         <h2 class="account-created">Created at: {{ this.accountCreationDate }}</h2>
@@ -266,7 +266,7 @@ width: 60%;
   font-size: 25px;
   color: white;
   margin-left: 25em;
-  margin-top: 14em;
+  margin-top: 20em;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
 }
@@ -333,6 +333,79 @@ width: 60%;
   margin-left: 300px;
   width: 50%;
 }
+@media screen and (max-width: 1600px) {
+  .profile-information {
+    margin-left: 17em;
+    margin-top: 30em;
+    grid-gap: 20px;
+    grid-template-columns: repeat(2, 1fr);
+
+  }
+}
+@media screen and (max-width: 1400px) {
+  .profile-information {
+    margin-left: 7em;
+    margin-top: 15em;
+    grid-gap: 20px;
+    grid-template-columns: repeat(2, 1fr);
+
+  }
+}
+@media screen and (max-width: 1200px) {
+  .profile-information {
+    margin-left: 15em;
+    margin-top: 15em;
+    grid-gap: 20px;
+    grid-template-columns: repeat(1, 1fr);
+
+  }
+}
+@media screen and (max-width: 768px) {
+  .profile-information {
+    grid-template-columns: 1fr;
+    margin-left: 2em;
+    margin-top: 13em;
+  }
+}
+
+/* For mobile phones: */
+@media screen and (max-width: 480px) {
+  .profile-information {
+    grid-template-columns: 1fr;
+    margin-left: 1em;
+    margin-top: 23em;
+    font-size: 18px;
+  }
+}
+@media screen and (max-width: 700px) {
+  .profile-stats {
+    grid-template-columns: repeat(1, 1fr);
+    margin-top: 5em;
+    grid-gap: 10px;
+  }
+}
+@media screen and (max-width: 1030px) {
+  .profile-page::before {
+    width: 130%;
+  }
+}
+@media screen and (max-width: 530px) {
+  .profile-page::before {
+    width: 150%;
+  }
+  .profile-information{
+    font-size: 9px;
+  }
+  .email{
+    font-size: 20px;
+  }
+  .selected{
+    width: 20em;
+    height: 30px;
+    font-size: 20px;
+    margin-left: 10px;
+  }
 
 
+}
 </style>
