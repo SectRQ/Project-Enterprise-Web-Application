@@ -32,6 +32,42 @@
         </div>
 
       </div>
+
+      <div class="delete-container">
+        <button @click="deleteProfile(true)" class="delete-profile-btn">Profile verwijderen</button>
+
+<!--         Popup for Deleting profile -->
+        <div class="popup-overlay" v-if="showDeleteModal !== false">
+          <div class="popup">
+            <h3 class="verwijder-warning" >Weet je zeker dat je je profiel wilt verwijderen?</h3>
+            <div class="verwijder-buttons">
+                      <button @click="confirmDelete" class="confirm-delete-btn">Ja, verwijder</button>
+                      <button @click="showDeleteModal = false" class="cancel-btn">Annuleren</button>
+            </div>
+          </div>
+        </div>
+
+
+        <article  class="verwijderd-popup">
+          <!-- andere template code -->
+          <div v-if="profileDeleted" class="success-message">
+            Je profiel is succesvol verwijderd
+          </div>
+          <!-- andere template code -->
+        </article>
+
+      </div>
+<!--      <div class="delete-container">-->
+<!--        <button @click="showDeleteModal = true" class="delete-profile-btn">Je profiel verwijderen</button>-->
+<!--      </div>-->
+<!--      <div v-if="showDeleteModal" class="modal-overlay">-->
+<!--        <div class="modal">-->
+<!--          <h3>Weet je zeker dat je je profiel wilt verwijderen?</h3>-->
+<!--          <button @click="confirmDelete" class="confirm-delete-btn">Ja, verwijder</button>-->
+<!--          <button @click="showDeleteModal = false" class="cancel-btn">Annuleren</button>-->
+<!--        </div>-->
+<!--      </div>-->
+
       <div class="profile-stats">
         <div class="stat">
           <p>Matches won</p>
@@ -49,6 +85,9 @@
     </div>
 
 
+
+
+
   </article>
 
 
@@ -57,6 +96,8 @@
 
 <script>
 // import axios from "axios";
+import {router} from "@/router";
+
 export default {
   inject: ['sessionService', 'accountAdaptor'],
   name: "ProfilePage",
@@ -76,6 +117,12 @@ export default {
       editingAge: false,
       accountCreationDate:null,
       selectedCountry: null,
+      userId: null,
+      profileDeleted: false,
+
+
+
+      showDeleteModal: false,
       countries: [
         {code: 'TR'},
         {code: 'US'},
@@ -98,7 +145,9 @@ export default {
         {code: 'SA'},
         {code: 'SE'},
         {code: 'CH'},
-      ]
+      ],
+
+
     };
   },
   mounted() {
@@ -196,38 +245,58 @@ export default {
       } catch (error) {
         console.error('Error updating country:', error);
       }
+    },
+
+
+    /**
+     * Delete profile pop-up method
+     */
+    deleteProfile(slot) {
+      this.showDeleteModal = slot;
+    },
+    async confirmDelete() {
+      this.showDeleteModal = false;
+      try {
+        await this.accountAdaptor.asyncDeleteById(this.userId);
+        console.log("Profiel verwijderd.");
+        this.profileDeleted = true;  // Zet profileDeleted op true
+        setTimeout(() => {
+          router.push("/home");
+        }, 2000);  // Wacht 2 seconden voordat je naar de home pagina gaat
+      } catch (error) {
+        console.error('Error bij het verwijderen van profiel:', error);
+      }
+    },
+    computed: {
+      profilePictureUrl() {
+        return `data:image/png;base64,${this.profilePicture}`;
+      }
     }
+
+
+
+    // onFileChange(e) {
+    //   const file = e.target.files[0];
+    //   this.profilePicture = URL.createObjectURL(file);
+    // },
+
+
+    // async updateEmail() {
+    //   try {
+    //     const response = await axios.put(`http://localhost:8085/authentication/updateEmail/${this.userId}`, {
+    //       email: this.newEmail
+    //     });
+    //
+    //     // Update the email in the frontend
+    //     this.email = this.newEmail;
+    //
+    //     // Clear the newEmail field
+    //     this.newEmail = '';
+    //   } catch (error) {
+    //     console.error('Error updating email:', error);
+    //   }
+    // }
   },
-  computed: {
-    profilePictureUrl() {
-      return `data:image/png;base64,${this.profilePicture}`;
-    }
-  }
-
-
-
-  // onFileChange(e) {
-  //   const file = e.target.files[0];
-  //   this.profilePicture = URL.createObjectURL(file);
-  // },
-
-
-  // async updateEmail() {
-  //   try {
-  //     const response = await axios.put(`http://localhost:8085/authentication/updateEmail/${this.userId}`, {
-  //       email: this.newEmail
-  //     });
-  //
-  //     // Update the email in the frontend
-  //     this.email = this.newEmail;
-  //
-  //     // Clear the newEmail field
-  //     this.newEmail = '';
-  //   } catch (error) {
-  //     console.error('Error updating email:', error);
-  //   }
-  // }
-
 }
 </script>
 
@@ -405,6 +474,105 @@ width: 60%;
     font-size: 20px;
     margin-left: 10px;
   }
+
+.delete-container {
+  display: flex;
+  flex-direction: row;
+  height: 200px;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  padding: 0px 100px;
+}
+
+.delete-profile-btn {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px 35px;
+  cursor: pointer;
+  border-radius: 3px;
+  margin: 0px 13px;
+  font-size: 1.5em;
+}
+
+.delete-profile-btn:hover {
+  background-color: #c82333;
+}
+
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black overlay */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup {
+  background-color: #000; /* Black background */
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+
+.verwijder-buttons{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+}
+
+.verwijder-warning{
+  color: white;
+}
+
+.confirm-delete-btn{
+  background-color: #f00; /* Red color */
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+.cancel-btn{
+  background-color: green;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+
+.success-message {
+  position: fixed;
+  top: 30%;
+  left: 10%;
+  width: 80%;
+  height: 20%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+  padding: 50px;
+  margin: 50px;
+  text-align: center;
+  border-radius: 5px;
+  font-size: 50px;
+}
+
 
 
 }

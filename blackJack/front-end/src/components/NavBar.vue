@@ -37,6 +37,7 @@
               <i :class="{ 'bi bi-chat-fill': true, active: $route.path === '/chat' }"></i>
             </router-link>
           </li>
+
           <li class="login-holder">
             <router-link to="/login" @click="signingOut">
               <i class="bi bi-box-arrow-right"></i>
