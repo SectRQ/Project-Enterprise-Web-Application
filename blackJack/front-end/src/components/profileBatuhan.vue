@@ -11,38 +11,16 @@
       <div class="profile-header">
 
       </div>
-      <div class="profile-information">
-        <h2 class="username">
-          <img class="editIcon" src="@/assets/edit.png" alt="Edit icon" @click="editingName = !editingName"/>
-          <span v-if="!editingName">Name: {{ this.displayName }}</span>
-          <input v-else type="text" v-model="displayName" @blur="editingName = false; updateName()"/>
-        </h2>
-        <h2 class="email user-detail">Mail: {{ this.email }}</h2>
-
-
-        <h2 class="account-created">Created at: {{ this.accountCreationDate }}</h2>
-
-        <div class="optionBar" style="display: flex; align-items: center;">
-          <h3 class="country">Country</h3>
-
-           <select v-model="selectedCountry" @change="updateCountry" class="selected">
-              <option v-for="country in countries" >{{ country.code }}</option>
-            </select>
-
-        </div>
-
-      </div>
-
       <div class="delete-container">
         <button @click="deleteProfile(true)" class="delete-profile-btn">Delete profile</button>
 
-<!--         Popup for Deleting profile -->
+        <!--         Popup for Deleting profile -->
         <div class="popup-overlay" v-if="showDeleteModal !== false">
           <div class="popup">
             <h3 class="verwijder-warning" >Are you sure you want to delete your profile?</h3>
             <div class="verwijder-buttons">
-                      <button @click="confirmDelete" class="confirm-delete-btn">Yes, delete</button>
-                      <button @click="showDeleteModal = false" class="cancel-btn">Cancel</button>
+              <button @click="confirmDelete" class="confirm-delete-btn">Yes, delete</button>
+              <button @click="showDeleteModal = false" class="cancel-btn">Cancel</button>
             </div>
           </div>
         </div>
@@ -57,6 +35,26 @@
         </article>
 
       </div>
+      <div class="profile-information">
+        <h2 class="username">
+          <img class="editIcon" src="@/assets/edit.png" alt="Edit icon" @click="editingName = !editingName"/>
+          <span v-if="!editingName">Name: {{ this.displayName }}</span>
+          <input v-else type="text" v-model="displayName" @blur="editingName = false; updateName()"/>
+        </h2>
+        <h2 class="email user-detail">Mail: {{ this.email }}</h2>
+
+        <div class="optionBar" style="display: flex; align-items: center;">
+          <h3 class="country">Country</h3>
+
+           <select v-model="selectedCountry" @change="updateCountry" class="selected">
+              <option v-for="country in countries" >{{ country.code }}</option>
+            </select>
+
+        </div>
+
+      </div>
+
+
 <!--      <div class="delete-container">-->
 <!--        <button @click="showDeleteModal = true" class="delete-profile-btn">Je profiel verwijderen</button>-->
 <!--      </div>-->
@@ -80,6 +78,10 @@
         <div class="stat">
           <p>Total Games Played</p>
           <h3>{{ this.totalGamesPlayed }}</h3>
+        </div>
+        <div class="stat">
+          <p>Created at:</p>
+          <h2 class="account-created">{{ this.accountCreationDate }}</h2>
         </div>
       </div>
     </div>
@@ -335,28 +337,29 @@ width: 60%;
   font-size: 25px;
   color: white;
   margin-left: 25em;
-  margin-top: 20em;
+  margin-top: 10px;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
 }
-
 .profile-stats {
   justify-content: center;
   align-items: center;
   margin-top: 10em;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 10px;
   font-size: 20px;
   color: white;
 }
 
 .stat {
   background-color: darkolivegreen;
-  padding: 1em;
+  padding: 1.3em;
   border-radius: 5px;
   text-align: center;
-  width: 50%;
-  margin: auto;
+  margin: auto auto auto 8em;
+  width: 55%;
+  height: 85%;
 }
 
 .profile-page {
@@ -421,7 +424,7 @@ width: 60%;
   padding: 10px 35px;
   cursor: pointer;
   border-radius: 3px;
-  margin: 0px 13px;
+  margin: 10px 13px;
   font-size: 1.5em;
 }
 
@@ -511,19 +514,35 @@ width: 60%;
 
   }
 }
+@media screen and (min-width: 1400px) {
+  .profile-information {
+    margin-left: 7em;
+    margin-top: 4em;
+    grid-gap: 20px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .profile-stats {
+    margin-top: 6em;
+    margin-bottom: 4em;
+    grid-gap: 2px;
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
 @media screen and (max-width: 1400px) {
   .profile-information {
     margin-left: 7em;
-    margin-top: 15em;
+    margin-top: 5em;
     grid-gap: 20px;
     grid-template-columns: repeat(2, 1fr);
-
+  }
+  .profile-page::before {
+    width: 140%;
   }
 }
 @media screen and (max-width: 1200px) {
   .profile-information {
     margin-left: 15em;
-    margin-top: 15em;
+    margin-top: 3em;
     grid-gap: 20px;
     grid-template-columns: repeat(1, 1fr);
 
@@ -532,8 +551,17 @@ width: 60%;
 @media screen and (max-width: 768px) {
   .profile-information {
     grid-template-columns: 1fr;
-    margin-left: 2em;
-    margin-top: 13em;
+    margin-left: 12em;
+    margin-top: 4em;
+  }
+  .profile-stats {
+    margin-left: 8em;
+    grid-template-columns: repeat(1, 1fr);
+    margin-top: 5em;
+    grid-gap: 10px;
+  }
+  .profile-page::before {
+    width: 250%;
   }
 }
 
@@ -541,9 +569,21 @@ width: 60%;
 @media screen and (max-width: 480px) {
   .profile-information {
     grid-template-columns: 1fr;
-    margin-left: 1em;
-    margin-top: 23em;
+    margin-left: 12em;
+    margin-top: 10em;
     font-size: 18px;
+  }
+  .username {
+    font-size: 23px;
+  }
+  .email.user-detail {
+    font-size: 23px;
+  }
+  .country {
+    font-size: 23px;
+  }
+  .stat {
+margin-right: 10em;
   }
 }
 @media screen and (max-width: 700px) {
@@ -552,12 +592,20 @@ width: 60%;
     margin-top: 5em;
     grid-gap: 10px;
   }
+
 }
 @media screen and (max-width: 1030px) {
   .profile-page::before {
     width: 130%;
   }
 }
+@media screen and (max-width: 630px) {
+  .profile-page::before {
+    width: 250%;
+  }
+}
+
+
 @media screen and (max-width: 530px) {
   .profile-page::before {
     width: 150%;
@@ -672,6 +720,31 @@ width: 60%;
   border-radius: 5px;
   font-size: 50px;
 }
+  @media screen and (max-width: 400px) {
+    .profile-page::before {
+      width: 250%;
+    }
+    .profile-information{
+      margin-top: 10em;
+      margin-bottom: 4em;
+      margin-left: 30em;
+     grid-gap: 5em;
+    }
+    .round-image {
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      width: 40%;
+      border-radius: 50%;
+    }
+    .profile-stats{
+      margin-top: 5em;
+      margin-bottom: 4em;
+      margin-left: 21em;
+      grid-gap: 2px;
+      grid-template-columns: repeat(1, 1fr);
+    }
+  }
 
 
 
