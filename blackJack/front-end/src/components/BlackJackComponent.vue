@@ -1,6 +1,8 @@
 <template>
   <navBar></navBar>
-  <img src="@/assets/rules.png" alt="Rules" class="rules-icon">
+  <router-link to="/rules">
+    <img src="@/assets/rules.png" alt="Rules" class="rules-icon">
+  </router-link>
   <div class="container d-flex flex-column justify-content-between align-items-center vh-100">
     <!-- Dealer's Hand -->
     <div class="row justify-content-center" v-if="gameStarted">

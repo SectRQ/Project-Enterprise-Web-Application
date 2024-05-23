@@ -34,15 +34,15 @@
       </div>
 
       <div class="delete-container">
-        <button @click="deleteProfile(true)" class="delete-profile-btn">Profile verwijderen</button>
+        <button @click="deleteProfile(true)" class="delete-profile-btn">Delete profile</button>
 
 <!--         Popup for Deleting profile -->
         <div class="popup-overlay" v-if="showDeleteModal !== false">
           <div class="popup">
-            <h3 class="verwijder-warning" >Weet je zeker dat je je profiel wilt verwijderen?</h3>
+            <h3 class="verwijder-warning" >Are you sure you want to delete your profile?</h3>
             <div class="verwijder-buttons">
-                      <button @click="confirmDelete" class="confirm-delete-btn">Ja, verwijder</button>
-                      <button @click="showDeleteModal = false" class="cancel-btn">Annuleren</button>
+                      <button @click="confirmDelete" class="confirm-delete-btn">Yes, delete</button>
+                      <button @click="showDeleteModal = false" class="cancel-btn">Cancel</button>
             </div>
           </div>
         </div>
@@ -51,7 +51,7 @@
         <article  class="verwijderd-popup">
           <!-- andere template code -->
           <div v-if="profileDeleted" class="success-message">
-            Je profiel is succesvol verwijderd
+            Your profile has been successfully deleted
           </div>
           <!-- andere template code -->
         </article>
@@ -402,6 +402,106 @@ width: 60%;
   margin-left: 300px;
   width: 50%;
 }
+
+
+.delete-container {
+  display: flex;
+  flex-direction: row;
+  height: 200px;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  padding: 0px 100px;
+}
+
+.delete-profile-btn {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px 35px;
+  cursor: pointer;
+  border-radius: 3px;
+  margin: 0px 13px;
+  font-size: 1.5em;
+}
+
+.delete-profile-btn:hover {
+  background-color: #c82333;
+}
+
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black overlay */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup {
+  background-color: #000; /* Black background */
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+
+.verwijder-buttons{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+}
+
+.verwijder-warning{
+  color: white;
+}
+
+.confirm-delete-btn{
+  background-color: #f00; /* Red color */
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+.cancel-btn{
+  background-color: green;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+
+.success-message {
+  position: fixed;
+  top: 30%;
+  left: 10%;
+  width: 80%;
+  height: 20%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+  padding: 50px;
+  margin: 50px;
+  text-align: center;
+  border-radius: 5px;
+  font-size: 50px;
+}
+
 @media screen and (max-width: 1600px) {
   .profile-information {
     margin-left: 17em;
