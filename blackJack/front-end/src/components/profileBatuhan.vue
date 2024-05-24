@@ -17,7 +17,7 @@
         <!--         Popup for Deleting profile -->
         <div class="popup-overlay" v-if="showDeleteModal !== false">
           <div class="popup">
-            <h3 class="verwijder-warning" >Are you sure you want to delete your profile?</h3>
+            <h3 class="verwijder-warning">Are you sure you want to delete your profile?</h3>
             <div class="verwijder-buttons">
               <button @click="confirmDelete" class="confirm-delete-btn">Yes, delete</button>
               <button @click="showDeleteModal = false" class="cancel-btn">Cancel</button>
@@ -26,7 +26,7 @@
         </div>
 
 
-        <article  class="verwijderd-popup">
+        <article class="verwijderd-popup">
           <!-- andere template code -->
           <div v-if="profileDeleted" class="success-message">
             Your profile has been successfully deleted
@@ -46,25 +46,25 @@
         <div class="optionBar" style="display: flex; align-items: center;">
           <h3 class="country">Country</h3>
 
-           <select v-model="selectedCountry" @change="updateCountry" class="selected">
-              <option v-for="country in countries" >{{ country.code }}</option>
-            </select>
+          <select v-model="selectedCountry" @change="updateCountry" class="selected">
+            <option v-for="country in countries">{{ country.code }}</option>
+          </select>
 
         </div>
 
       </div>
 
 
-<!--      <div class="delete-container">-->
-<!--        <button @click="showDeleteModal = true" class="delete-profile-btn">Je profiel verwijderen</button>-->
-<!--      </div>-->
-<!--      <div v-if="showDeleteModal" class="modal-overlay">-->
-<!--        <div class="modal">-->
-<!--          <h3>Weet je zeker dat je je profiel wilt verwijderen?</h3>-->
-<!--          <button @click="confirmDelete" class="confirm-delete-btn">Ja, verwijder</button>-->
-<!--          <button @click="showDeleteModal = false" class="cancel-btn">Annuleren</button>-->
-<!--        </div>-->
-<!--      </div>-->
+      <!--      <div class="delete-container">-->
+      <!--        <button @click="showDeleteModal = true" class="delete-profile-btn">Je profiel verwijderen</button>-->
+      <!--      </div>-->
+      <!--      <div v-if="showDeleteModal" class="modal-overlay">-->
+      <!--        <div class="modal">-->
+      <!--          <h3>Weet je zeker dat je je profiel wilt verwijderen?</h3>-->
+      <!--          <button @click="confirmDelete" class="confirm-delete-btn">Ja, verwijder</button>-->
+      <!--          <button @click="showDeleteModal = false" class="cancel-btn">Annuleren</button>-->
+      <!--        </div>-->
+      <!--      </div>-->
 
       <div class="profile-stats">
         <div class="stat">
@@ -87,11 +87,7 @@
     </div>
 
 
-
-
-
   </article>
-
 
 
 </template>
@@ -117,11 +113,10 @@ export default {
       editingName: false,
       age: 0,
       editingAge: false,
-      accountCreationDate:null,
+      accountCreationDate: null,
       selectedCountry: null,
       userId: null,
       profileDeleted: false,
-
 
 
       showDeleteModal: false,
@@ -305,7 +300,7 @@ export default {
 
 <style scoped>
 
-.selected{
+.selected {
   width: 27em;
   height: 30px;
   border-radius: 5px;
@@ -314,11 +309,13 @@ export default {
   font-size: 20px;
   margin-left: 10px;
 }
+
 .optionBar {
   margin-top: 3%;
-width: 60%;
+  width: 60%;
   height: 20%;
 }
+
 .editIcon {
   margin-bottom: 7px;
   width: 28px;
@@ -341,6 +338,7 @@ width: 60%;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
 }
+
 .profile-stats {
   justify-content: center;
   align-items: center;
@@ -440,17 +438,17 @@ width: 60%;
   justify-content: space-around;
 }
 
-.verwijder-buttons{
+.verwijder-buttons {
   display: flex;
   flex-direction: row;
   justify-content: space-around;
 }
 
-.verwijder-warning{
+.verwijder-warning {
   color: white;
 }
 
-.confirm-delete-btn{
+.confirm-delete-btn {
   background-color: #f00; /* Red color */
   color: #fff;
   border: none;
@@ -460,7 +458,7 @@ width: 60%;
   cursor: pointer;
 }
 
-.cancel-btn{
+.cancel-btn {
   background-color: green;
   color: white;
   border: none;
@@ -501,6 +499,7 @@ width: 60%;
 
   }
 }
+
 @media screen and (min-width: 1400px) {
   .profile-information {
     margin-left: 7em;
@@ -508,6 +507,7 @@ width: 60%;
     grid-gap: 20px;
     grid-template-columns: repeat(2, 1fr);
   }
+
   .profile-stats {
     margin-top: 6em;
     margin-bottom: 4em;
@@ -515,6 +515,7 @@ width: 60%;
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
 @media screen and (max-width: 1400px) {
   .profile-information {
     margin-left: 7em;
@@ -522,10 +523,12 @@ width: 60%;
     grid-gap: 20px;
     grid-template-columns: repeat(2, 1fr);
   }
+
   .profile-page::before {
     width: 140%;
   }
 }
+
 @media screen and (max-width: 1200px) {
   .profile-information {
     margin-left: 15em;
@@ -535,18 +538,21 @@ width: 60%;
 
   }
 }
+
 @media screen and (max-width: 768px) {
   .profile-information {
     grid-template-columns: 1fr;
     margin-left: 12em;
     margin-top: 4em;
   }
+
   .profile-stats {
     margin-left: 8em;
     grid-template-columns: repeat(1, 1fr);
     margin-top: 5em;
     grid-gap: 10px;
   }
+
   .profile-page::before {
     width: 250%;
   }
@@ -560,19 +566,26 @@ width: 60%;
     margin-top: 10em;
     font-size: 18px;
   }
+
   .username {
-    font-size: 23px;
+    font-size: 53px;
   }
+
   .email.user-detail {
-    font-size: 23px;
+    font-size: 53px;
   }
+
   .country {
-    font-size: 23px;
+    font-size: 53px;
   }
+
   .stat {
-margin-right: 10em;
+    margin-right: 140px;
+    width: 17em;
+    font-size: 35px;
   }
 }
+
 @media screen and (max-width: 700px) {
   .profile-stats {
     grid-template-columns: repeat(1, 1fr);
@@ -581,11 +594,13 @@ margin-right: 10em;
   }
 
 }
+
 @media screen and (max-width: 1030px) {
   .profile-page::before {
     width: 130%;
   }
 }
+
 @media screen and (max-width: 630px) {
   .profile-page::before {
     width: 250%;
@@ -597,126 +612,132 @@ margin-right: 10em;
   .profile-page::before {
     width: 150%;
   }
-  .profile-information{
+
+  .profile-information {
     font-size: 9px;
   }
-  .email{
+
+  .email {
     font-size: 20px;
   }
-  .selected{
+
+  .selected {
     width: 20em;
     height: 30px;
     font-size: 20px;
     margin-left: 10px;
   }
 
-.delete-container {
-  display: flex;
-  flex-direction: row;
-  height: 200px;
-  justify-content: flex-end;
-  flex-wrap: nowrap;
-  align-items: flex-end;
-  padding: 0px 100px;
-}
+  .delete-container {
+    display: flex;
+    flex-direction: row;
+    height: 200px;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    padding: 0px 100px;
+  }
 
-.delete-profile-btn {
-  background-color: #dc3545;
-  color: white;
-  border: none;
-  padding: 10px 35px;
-  cursor: pointer;
-  border-radius: 3px;
-  margin: 0px 13px;
-  font-size: 1.5em;
-}
+  .delete-profile-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 35px;
+    cursor: pointer;
+    border-radius: 3px;
+    margin: 0px 13px;
+    font-size: 1.5em;
+  }
 
-.delete-profile-btn:hover {
-  background-color: #c82333;
-}
+  .delete-profile-btn:hover {
+    background-color: #c82333;
+  }
 
-.popup-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black overlay */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
+  .popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black overlay */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
 
-.popup {
-  background-color: #000; /* Black background */
-  padding: 20px;
-  border-radius: 10px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-}
+  .popup {
+    background-color: #000; /* Black background */
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+  }
 
-.verwijder-buttons{
-  display: flex;
-  flex-direction: row;
-  justify-content: space-around;
-}
+  .verwijder-buttons {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+  }
 
-.verwijder-warning{
-  color: white;
-}
+  .verwijder-warning {
+    color: white;
+  }
 
-.confirm-delete-btn{
-  background-color: #f00; /* Red color */
-  color: #fff;
-  border: none;
-  border-radius: 5px;
-  padding: 10px 20px;
-  margin-top: 20px;
-  cursor: pointer;
-}
+  .confirm-delete-btn {
+    background-color: #f00; /* Red color */
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    margin-top: 20px;
+    cursor: pointer;
+  }
 
-.cancel-btn{
-  background-color: green;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  padding: 10px 20px;
-  margin-top: 20px;
-  cursor: pointer;
-}
-
-
-.success-message {
-  position: fixed;
-  top: 30%;
-  left: 10%;
-  width: 80%;
-  height: 20%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  .cancel-btn {
+    background-color: green;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    margin-top: 20px;
+    cursor: pointer;
+  }
 
 
-  background-color: #d4edda;
-  color: #155724;
-  border: 1px solid #c3e6cb;
-  padding: 50px;
-  margin: 50px;
-  text-align: center;
-  border-radius: 5px;
-  font-size: 50px;
-}
+  .success-message {
+    position: fixed;
+    top: 30%;
+    left: 10%;
+    width: 80%;
+    height: 20%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    padding: 50px;
+    margin: 50px;
+    text-align: center;
+    border-radius: 5px;
+    font-size: 50px;
+  }
+
   @media screen and (max-width: 400px) {
     .profile-page::before {
       width: 250%;
     }
-    .profile-information{
+
+    .profile-information {
       margin-top: 10em;
       margin-bottom: 4em;
       margin-left: 30em;
-     grid-gap: 5em;
+      grid-gap: 5em;
     }
+
     .round-image {
       position: absolute;
       top: 10%;
@@ -724,7 +745,8 @@ margin-right: 10em;
       width: 40%;
       border-radius: 50%;
     }
-    .profile-stats{
+
+    .profile-stats {
       margin-top: 5em;
       margin-bottom: 4em;
       margin-left: 21em;
