@@ -1,11 +1,11 @@
 import { shallowMount } from '@vue/test-utils'
-import ProfilePage from '@/components/ProfilePage.vue'
+import ProfileBatuhan from '@/components/profileBatuhan.vue'
 
 describe('profileBatuhan.vue', () => {
     let wrapper;
 
     beforeEach(() => {
-        wrapper = shallowMount(ProfilePage, {
+        wrapper = shallowMount(ProfileBatuhan, {
             data() {
                 return {
                     displayName: 'Batuhan2003',

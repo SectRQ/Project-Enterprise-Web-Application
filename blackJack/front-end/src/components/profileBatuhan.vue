@@ -394,19 +394,6 @@ width: 60%;
   z-index: -1;
 }
 
-.changeEmail {
-  margin-top: 30em;
-  margin-left: 300px;
-  width: 50%;
-}
-
-.changeEmail {
-  margin-bottom: 90px;
-  margin-left: 300px;
-  width: 50%;
-}
-
-
 .delete-container {
   display: flex;
   flex-direction: row;
@@ -745,8 +732,5 @@ margin-right: 10em;
       grid-template-columns: repeat(1, 1fr);
     }
   }
-
-
-
 }
 </style>
