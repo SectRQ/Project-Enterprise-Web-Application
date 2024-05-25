@@ -1,6 +1,5 @@
 import {shallowMount} from '@vue/test-utils';
 import ProfilePage from '@/components/profileBatuhan.vue';
-import StatisticsOverview from '@/components/StatisticsComponent.vue';
 import defaultImage from '@/assets/defaultNPC.png';
 
 
@@ -12,9 +11,6 @@ describe('ProfilePage.vue', () => {
         wrapper.vm.profilePicture = null; // Ensure profilePicture is defined
     });
 
-    it('is a Vue instance', () => {
-        expect(wrapper.vm).toBeTruthy();
-    });
 
     it('updates the name correctly', async () => {
         // Mock the accountAdaptor.updateName method

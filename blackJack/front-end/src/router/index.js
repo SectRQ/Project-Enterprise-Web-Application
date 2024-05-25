@@ -14,11 +14,12 @@ import profileBatuhan from "@/components/profileBatuhan.vue";
 import rules from "@/components/rules.vue";
 import StatsProfile from "@/components/StatsProfile";
 import shopComponent from "@/components/ShopComponent";
+import statisticsComponent from "@/components/StatisticsComponent.vue";
 
 
 const routes = [
     {path: "/", redirect: "/home"},
-    {name: 'statistics', path: '/statistics', component: StatisticsComponent},
+    {name: 'statistics', path: '/statistics',component: StatisticsComponent},
     {name: 'play', path: "/play", component: BlackJackComponent},
     {name: 'profile', path: '/', component: ProfilePage},
     {name: 'home', path: '/home', component: WelcomeComponent},
