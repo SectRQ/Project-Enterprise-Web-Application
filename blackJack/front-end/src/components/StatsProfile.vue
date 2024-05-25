@@ -9,9 +9,7 @@
 
     </div>
     <div class="profile-container">
-      <div class="profile-header">
-
-      </div>
+      <div class="profile-header"></div>
       <div class="profile-information">
         <h2 class="username">
           <span v-if="!editingName">Name: {{ this.displayName }}</span>
@@ -29,7 +27,6 @@
           <!--          </select>-->
           <span class="selected"> {{ this.selectedCountry }} </span>
         </div>
-
       </div>
       <div class="profile-stats">
         <div class="stat">
@@ -50,8 +47,6 @@
         </div>
       </div>
     </div>
-
-
   </article>
 
 
@@ -59,13 +54,9 @@
 
 <script>
 import navBar from "@/components/NavBar.vue";
-import {accountAdaptor} from "@/services/accountAdaptor";
-import {ProfileBatuhanAdaptor} from "@/services/ProfileBatuhanAdaptor";
-import axios from "axios";
-// import axios from "axios";
 
 export default {
-  components: {navBar},
+  components: { navBar },
   inject: ['sessionService'],
   name: "StatsProfile",
   data() {
@@ -88,35 +79,17 @@ export default {
       accountCreationDate: null,
     };
   },
-
   mounted() {
     this.fetchUserProfile();
   },
-
   methods: {
-    triggerFileInput() {
-      this.$refs.fileInput.click();
-    },
     async fetchUserProfile() {
       try {
-        // const accountInfoString = sessionStorage.getItem('token_ACC');
-
-        // Parse the JSON string into a JavaScript object to use the info
-        // const accountInfo = JSON.parse(accountInfoString);
-
-        // const account = await this.ProfileBatuhanAdaptor.asyncFindById(this.userId);
-
         const account = await this.sessionService.fetchUserProfile(this.userId);
-
-        // Access the id property of the account information object
         this.email = account.email;
         this.displayName = account.displayName;
         this.age = account.age;
         this.selectedCountry = account.country;
-
-
-        //Get the account information from the backend
-        // access the gamesWon, credits and totalGamesPlayed properties of the account information object
         this.matchesWon = account.matchesWon;
         this.credits = account.credits;
         this.totalGamesPlayed = account.totalGamesPlayed;
@@ -124,11 +97,6 @@ export default {
         this.accountCreationDate = account.accountCreationDate;
 
         this.authenticatedUser = account;
-
-        console.log("user: ", this.authenticatedUser)
-
-        // this.authenticatedUser = await this.sessionService.fetchUserProfile(this.userId);
-        console.log("user: ", this.authenticatedUser)
       } catch (error) {
         console.error('Error fetching user profile:', error);
       }
@@ -139,34 +107,8 @@ export default {
       return `data:image/png;base64,${this.profilePicture}`;
     }
   }
-
-
-
-  // onFileChange(e) {
-  //   const file = e.target.files[0];
-  //   this.profilePicture = URL.createObjectURL(file);
-  // },
-
-
-  // async updateEmail() {
-  //   try {
-  //     const response = await axios.put(`http://localhost:8085/authentication/updateEmail/${this.userId}`, {
-  //       email: this.newEmail
-  //     });
-  //
-  //     // Update the email in the frontend
-  //     this.email = this.newEmail;
-  //
-  //     // Clear the newEmail field
-  //     this.newEmail = '';
-  //   } catch (error) {
-  //     console.error('Error updating email:', error);
-  //   }
-  // }
-
-}
+};
 </script>
-
 
 <style scoped>
 
@@ -193,24 +135,44 @@ export default {
   margin-right: 10px;
 }
 
-.profile-header {
-  font-size: 25px;
-  color: white;
-  margin-left: 30em;
-  margin-top: 10em;
+.profile-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.round-image {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+}
+
+.profile-container {
+  width: 100%;
+  max-width: 1200px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-header,
+.profile-information,
+.profile-stats {
+  margin-bottom: 20px;
+  width: 100%;
 }
 
 .profile-information {
-  font-size: 25px;
-  color: white;
-  margin-left: 25em;
-  margin-top: 14em;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
 }
 
-.profile-stats {
-  justify-content: center;
+.optionBar {
+  display: flex;
   align-items: center;
   margin-top: 10em;
   display: grid;
@@ -254,12 +216,8 @@ export default {
   top: 0;
   left: 0;
   width: 100%;
-  height: 35%;
-  background-image: url("../assets/img.png");
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
-  z-index: -1;
+  max-width: 300px;
+  margin-bottom: 10px;
 }
 
 @media screen and (max-width: 1600px) {
@@ -545,5 +503,27 @@ export default {
   }
 }
 
+@media (max-width: 480px) {
+  .profile-information {
+    font-size: 16px;
+    align-items: center;
+  }
 
+  .stat {
+    padding: 0.5em;
+    max-width: 150px;
+  }
+
+  .round-image {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+@media (max-width: 768px) and (min-width: 480px) {
+  .profile-page {
+    order: -1;
+    margin-bottom: 0;
+  }
+}
 </style>
