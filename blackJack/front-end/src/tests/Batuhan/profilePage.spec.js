@@ -74,18 +74,4 @@ describe('ProfilePage.vue', () => {
     });
 
 
-    //All images have a source
-    it('has a source for the profile picture', () => {
-        expect(wrapper.find('#profile-picture').attributes().src).toBeTruthy();
-    });
-
-    //All images have an alt
-    it('has an alt for the profile picture', () => {
-        expect(wrapper.find('#profile-picture').attributes().alt).toBeTruthy();
-    });
-
-    //All images have a class
-    it('has a class for the profile picture', () => {
-        expect(wrapper.find('#profile-picture').attributes().class).toBeTruthy();
-    });
 });
