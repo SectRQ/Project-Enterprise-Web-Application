@@ -343,7 +343,7 @@ export default {
 
 @media (max-width: 768px) {
   .filterInhoud {
-    margin-left: 10%;
+    margin-left: 11%;
     margin-right: 10%;
     font-size: 20px;
   }
@@ -485,7 +485,7 @@ export default {
 
 @media (max-width: 1350px) {
   .select {
-    margin-right: 100px;
+    margin-right: 60px;
   }
 }
 
