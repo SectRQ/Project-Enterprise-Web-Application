@@ -59,10 +59,7 @@
 
 <script>
 import navBar from "@/components/NavBar.vue";
-import {accountAdaptor} from "@/services/accountAdaptor";
-import {ProfileBatuhanAdaptor} from "@/services/ProfileBatuhanAdaptor";
-import axios from "axios";
-// import axios from "axios";
+
 
 export default {
   components: {navBar},

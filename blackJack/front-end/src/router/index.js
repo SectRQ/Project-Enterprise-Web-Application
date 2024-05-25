@@ -1,7 +1,6 @@
 import {createRouter, createWebHashHistory} from "vue-router";
 import StatisticsComponent from "@/components/StatisticsComponent";
 import ProfilePage from "@/components/ProfilePage";
-import editProfile from "@/components/editProfile";
 import WelcomeComponent from "@/components/WelcomeComponent";
 import LoginComponent from "@/components/LoginComponent";
 import SignupComponent from "@/components/SignupComponent";

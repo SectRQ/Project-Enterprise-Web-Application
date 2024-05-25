@@ -52,12 +52,7 @@
   </div>
 </template>
 <script>
-import {Statistic} from "@/models/statistics";
-import axios from 'axios';
 import navBar from "@/components/NavBar.vue";
-import profileBatuhan from "@/components/profileBatuhan";
-import {StatisticsAdaptor} from "@/services/StatisticsAdaptor";
-import StatsProfile from "@/components/StatsProfile";
 
 export default {
   name: 'StatisticsOverview',

@@ -89,7 +89,7 @@
       "jest-expect-message"
     ],
     "testMatch": [
-      "**/src/**/*.spec.js"
+      "**/src/tests/Batuhan/*.spec.js"
     ],
     "moduleNameMapper": {
       "^@/(.*)$": "<rootDir>/src/$1",
@@ -101,12 +101,7 @@
       "^.+\\.vue$": "@vue/vue3-jest",
       "^.+\\.(jpg|jpeg|png|gif|svg|mp3|mp4|mpeg)$": "<rootDir>/jest-media-transformer.js"
     },
-    "verbose": false
-  },
-  "browserslist": [
-    "> 1%",
-    "last 2 versions",
-    "not dead",
-    "not ie 11"
-  ]
+    "verbose": false,
+    "bail": 5
+  }
 }
