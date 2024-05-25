@@ -14,6 +14,7 @@ describe('StatisticsComponent.vue', () => {
         expect(wrapper.vm.perPage).toBe(3);
     });
 
+
     it('increments current page when nextPage is called', async () => {
         try {
             wrapper.setData({
