@@ -1,3 +1,5 @@
+
+
 export class accountAdaptor {
     resourcesUrl;
 
@@ -134,24 +136,22 @@ export class accountAdaptor {
         }
     }
 
-    async asyncUpdate(lobby) {
+    async asyncFriendRequest(id,friendId){
         try {
             let url;
 
-            // If the offer ID is not 0, it means it's an existing offer
-            url = this.resourcesUrl + "/updateOffer/" + lobby.id;
+            url = this.resourcesUrl +"/"+ id +"/addFriend/" + friendId;
 
 
             const response = await fetch(url, {
-                method: 'PUT',
+                method: 'put',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify(lobby),
             });
 
             if (!response.ok) {
-                throw new Error(`Failed to save/update offer. Status: ${response.status}`);
+                throw new Error(`Failed to befriend. Status: ${response.status}`);
             }
 
             // Check if response body is not empty before parsing as JSON
@@ -168,30 +168,9 @@ export class accountAdaptor {
         }
     }
 
-    async asyncDeleteById(id) {
-        try {
-            const response = await fetch(this.resourcesUrl + "/deleteLobby/" + id, {
-                method: 'DELETE'
-            });
 
-            if (!response.ok) {
-                console.error("Error deleting offer:", response.status, response.statusText);
-                return {success: false, message: `Failed to delete lobby. Status: ${response.status}`};
-            }
 
-            // Check if response body is not empty before parsing as JSON
-            const responseBody = await response.text();
-            if (responseBody) {
-                return JSON.parse(responseBody);
-            }
 
-            // If response body is empty, return a success message or another appropriate value
-            return {success: true, message: "lobby deleted successfully."};
-        } catch (error) {
-            console.error("Error deleting offer:", error);
-            throw error;
-        }
-    }
 
 
     async updateName(id, displayName, token) {
@@ -265,6 +244,20 @@ export class accountAdaptor {
         } else {
             console.log(response);
             return response;
+        }
+    }
+
+    async getRequets(id){
+        let url
+        url= this.resourcesUrl+"/requests/"+id
+        let response = await fetch(url,{
+            method: 'GET',
+        });
+
+        if (response.ok) {
+            return await response.json();
+        } else {
+            throw new Error('Failed to fetch requets');
         }
     }
 

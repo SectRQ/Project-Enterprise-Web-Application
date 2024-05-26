@@ -74,21 +74,21 @@ export default {
     },
     joinGame(gameIndex) {
       const game = this.joinableGames[gameIndex];
-      this.joinedLobby = true
+      this.joinedLobby = true;
 
       const accountInfoString = sessionStorage.getItem('token_ACC');
-
-      // Parse the JSON string into a JavaScript object to use the info
       const accountInfo = JSON.parse(accountInfoString);
 
-      this.lobbyAdaptor.asyncAddMemberToLobby(game.id, accountInfo.id)
-      sessionStorage.setItem('idLobby',null)
-      this.$emit('disableTab',true)
+      this.lobbyAdaptor.asyncAddMemberToLobby(game.id, accountInfo.id);
+      sessionStorage.setItem('idLobby', false);
+      sessionStorage.setItem("joinedLobbyId", game.id);
+
+      // Emit the event to disable the tab
+      this.$emit('disableTab', true);
 
       // Perform the action to join the game here
       console.log("Joining game:", game.id);
-      sessionStorage.setItem("joinedLobbyId", game.id)
-    },
+    }
   },
 };
 

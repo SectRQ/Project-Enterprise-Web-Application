@@ -8,12 +8,14 @@
 
         <div class="tab-container">
           <button class="tab" id="createdLobby"
-                  :class="{ 'active-tab': selectedTab === 'lobby', 'tab-disabled': isLobbyDisabled }"
-                  @click="selectedTab = 'lobby'">Your Lobby</button>
+                  :class="{ 'active-tab': selectedTab === 'lobby', 'tab-disabled': lobbyJoined  }"
+                  @click="selectedTab = 'lobby'">Your Lobby
+          </button>
 
           <button class="tab" id="joinAbleLobbies"
-                  :class="{ 'active-tab': selectedTab === 'joinableGames', 'tab-disabled': isJoinableGamesDisabled }"
-                  @click="selectedTab = 'joinableGames'">Joinable Games</button>
+                  :class="{ 'active-tab': selectedTab === 'joinableGames' , 'tab-disabled': lobbyCreated  }"
+                  @click="selectedTab = 'joinableGames'">Joinable Games
+          </button>
 
         </div>
       </div>
@@ -32,43 +34,45 @@
 import LobbyForm from "@/components/lobbyComponents/LobbyForm.vue";
 import JoinAbleLobbies from "@/components/lobbyComponents/JoinAbleLobbies.vue";
 import NavBar from "@/components/NavBar.vue";
-import {getElement} from "bootstrap/js/src/util";
 
 export default {
   components: {NavBar, JoinAbleLobbies, LobbyForm},
   data() {
     return {
       selectedTab: 'lobby',
-      lobbyCreated: false,
-      lobbyJoined: false
+      lobbyCreated: null,
+      lobbyJoined: null
     };
+
   }, computed: {
-    isLobbyDisabled() {
-      return this.lobbyCreated && !this.lobbyJoined;
+    lobbyCreated: {
+      get() {
+        return this.lobbyCreated !== null;
+      }
     },
-    isJoinableGamesDisabled() {
-      return this.lobbyJoined && !this.lobbyCreated;
+    lobbyJoined: {
+      get() {
+        return this.lobbyJoined !== null;
+      }
     }
   },
-
   methods: {
     tabDisabledLobbyCreated(value) {
-      this.lobbyCreated = value
-      console.log("hooiii",value)
-
+      this.lobbyCreated = value;
+      console.log("Lobby creation status:", value);
     },
     tabDisabledLobbyJoined(value) {
-      this.lobbyJoined=value
-      console.log("hooiii",value)
-
-
-    },
-    lobbyCreated(lobby) {
-      this.Lobby = lobby;
-      this.selectedTab = null;
+      this.lobbyJoined = value;
+      sessionStorage.setItem('lobbyJoined', JSON.stringify(value)); // Save state to sessionStorage
+      console.log("Joinable lobby status:", value);
     }
-
+  },
+  lobbyCreated(lobby) {
+    this.Lobby = lobby;
+    this.selectedTab = null;
   }
+
+
 }
 </script>
 
@@ -110,7 +114,7 @@ export default {
   border-radius: 20px;
 }
 
-.disabled-tab {
+.tab-disabled {
   pointer-events: none;
   opacity: 0.5;
 }

@@ -1,0 +1,113 @@
+package app.notifications;
+
+import org.springframework.stereotype.Component;
+import org.springframework.web.socket.TextMessage;
+import org.springframework.web.socket.WebSocketSession;
+import org.springframework.web.socket.handler.TextWebSocketHandler;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+
+@Component
+public class NotificationDistributor extends TextWebSocketHandler {
+    // A subscription map of client WebSocket sessions per topic
+    private final Map<String, Map<String, WebSocketSession>> sessionsByTopic = new HashMap<>();
+
+    @Override
+    public void afterConnectionEstablished(WebSocketSession session) {
+        // We are happy not to track all sessions separately
+        System.out.printf("Connection established for session=%s\n", session);
+    }
+
+    @Override
+    public void handleTransportError(WebSocketSession session, Throwable throwable) {
+        System.out.printf("%s error occurred at sender %s\n", throwable, session);
+    }
+
+    /**
+     * Handles an incoming websocket message from the given fromSession
+     * Simple message protocol:
+     * subscribe topic         the fromSession subscribes for being notified about a given topic
+     * unsubscribe topic       the fromSession unsubscribes from being notified about a given topic
+     * notify topic            the fromSession wants to notify all sessions that have subscribed for the given topic
+     * There is no further information content passed along with the notification about a topic
+     * The notification acts like an alarm on the topic: something has happened.
+     * It is up to the clients to undertake further initiative to find out how to follow up on the alarm.
+     *
+     * @param fromSession
+     * @param message
+     */
+    @Override
+    public void handleTextMessage(WebSocketSession fromSession, TextMessage message) {
+        String command = message.getPayload();
+        // Take the topic from the first argument after the command
+        String topic = command.split(" ")[1];
+        if (command.startsWith("notify ")) {                    // Syntax:  notify topic
+            // Notify all subscribing sessions about this topic, except fromSession itself
+            this.notify(topic, fromSession);
+        } else if (command.startsWith("subscribe ")) {          // Syntax:  subscribe topic
+            this.subscribe(topic, fromSession);
+        } else if (command.startsWith("unsubscribe ")) {        // Syntax:  unsubscribe topic
+            this.unsubscribe(topic, fromSession);
+        } else {
+            System.out.printf("Unsupported message '%s' from %s", command, fromSession);
+        }
+    }
+
+    private void subscribe(String topic, WebSocketSession session) {
+        // Subscribe the session for notifications about the given topic argument
+        sessionsByTopic.computeIfAbsent(topic, k -> new HashMap<>()).put(session.getId(), session);
+    }
+
+    private void unsubscribe(String topic, WebSocketSession session) {
+        Map<String, WebSocketSession> sessionsMap = sessionsByTopic.get(topic);
+        if (sessionsMap != null) {
+            sessionsMap.remove(session.getId());
+            if (sessionsMap.isEmpty()) {
+                sessionsByTopic.remove(topic);
+            }
+        }
+    }
+
+    public void notify(String topic, WebSocketSession fromSession) {
+        // Get all sessions that have subscribed to the given topic
+        Map<String, WebSocketSession> sessionsMap = sessionsByTopic.get(topic);
+        if (sessionsMap == null) return;        // No notifications required
+
+        // Send a notification message to every subscribed session
+        //  except the fromSession, if any, which has initiated the notification
+        //  also clean-up from the map any sessions that throw errors (lost connection)
+        System.out.printf("Notifying %d sessions about change in topic %s\n", sessionsMap.size(), topic);
+
+        Set<WebSocketSession> lostSessions = new HashSet<>();
+        TextMessage message = new TextMessage("notify " + topic);
+        for (WebSocketSession session : sessionsMap.values()) {
+            try {
+                if (fromSession == null || !session.getId().equals(fromSession.getId())) {
+                    session.sendMessage(message);
+                }
+            } catch (Exception e) {
+                // Remember this session as a lost session
+                lostSessions.add(session);
+                System.out.printf("Communication %s:'%s' on %s to %s\n", e.getClass().getName(), e.getMessage(), topic, session);
+            }
+        }
+
+        // Clean-up any lost sessions that were collected into lostSessions
+        for (WebSocketSession lostSession : lostSessions) {
+            sessionsMap.remove(lostSession.getId());
+        }
+
+        // Also clean-up any topic that has no subscribed sessions anymore
+        if (sessionsMap.isEmpty()) {
+            sessionsByTopic.remove(topic);
+        }
+    }
+
+    public void notify(String topic) {
+        // Notify everybody, without discarding any originating session
+        this.notify(topic, null);
+    }
+}

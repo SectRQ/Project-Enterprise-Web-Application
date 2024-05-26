@@ -44,6 +44,13 @@ export default {
     leaveLobby() {
       this.lobbyAdaptor.asyncRemoveMember(sessionStorage.getItem("joinedLobbyId"), this.currentAccountId);
       this.$emit("leave-lobby", false);
+
+      try {
+        sessionStorage.setItem("joinedLobbyId",null)
+
+      }catch (e){
+        console.log(e)
+      }
     },
     async getData() {
       if (sessionStorage.getItem("joinedLobbyId")) {
