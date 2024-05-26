@@ -1,6 +1,5 @@
 <template>
-  <navBar></navBar>
-  <div v-if="showingAccount === false">
+  <div>
     <div class="filter">
       <div class="filterInhoud">
         <select v-model="selectedOption" class="select">
@@ -22,7 +21,6 @@
           <div class="col">
             <div class="testAndImage">
               <div class="test">{{ user.rank }}</div>
-              <!--              <img :src="user.profilePicturePath" class="img-fluid profileImg" alt="Profile Picture">-->
               <img :src="user.profilePicture ? `data:image/png;base64,${user.profilePicture}` : require('@/assets/defaultNPC.png')" class="img-fluid profileImg" alt="Profile Picture">
             </div>
           </div>
@@ -52,17 +50,10 @@
   </div>
 </template>
 <script>
-import {Statistic} from "@/models/statistics";
-import axios from 'axios';
-import navBar from "@/components/NavBar.vue";
-import profileBatuhan from "@/components/profileBatuhan";
-import {StatisticsAdaptor} from "@/services/StatisticsAdaptor";
-import StatsProfile from "@/components/StatsProfile";
 
 export default {
   name: 'StatisticsOverview',
   inject: ['sessionService'],
-  components: {navBar},
   data() {
     return {
       statistics: [],
@@ -80,41 +71,15 @@ export default {
     }
   },
   async created() {
-    const users = await this.sessionService.fetchAllUsers();
-    this.users = users;
-    // let displayname = this.users.map(user => user.displayName);
-    // console.log("dit is de displayname")
-    // console.log(displayname)
-    // console.log(users)
-
+    this.users = await this.sessionService.fetchAllUsers();
   },
   computed: {
-    selectedText() {
-      return this.selectedOption === 'Wins' ? ' Wins' : 'Credits';
-    },
+
     paginatedData() {
       const start = (this.currentPage - 1) * this.perPage;
       const end = start + this.perPage;
       return this.rankedStatistics.slice(start, end);
     },
-    // filteredCards() {
-    //   const lowerCaseSearch = this.search.toLowerCase();
-    //   let filteredStatistics;
-    //
-    //   if (this.search) {
-    //     filteredStatistics = this.statistics.filter((statistic) => {
-    //       return statistic.displayName.toLowerCase().includes(lowerCaseSearch);
-    //     });
-    //   } else {
-    //     filteredStatistics = this.statistics;
-    //   }
-    //   if (this.selectedOption === 'Wins') {
-    //     return filteredStatistics.sort((a, b) => b.wins - a.wins);
-    //   } else {
-    //     return filteredStatistics.sort((a, b) => b.totalCredits - a.totalCredits);
-    //   }
-    //
-    // },
     filteredCards() {
       const lowerCaseSearch = this.search.toLowerCase();
       let filteredStatistics;
@@ -123,7 +88,6 @@ export default {
         filteredStatistics = this.users.filter((user) => {
           return user.displayName.toLowerCase().includes(lowerCaseSearch);
         });
-        console.log(filteredStatistics)
       } else {
         filteredStatistics = this.users;
       }
@@ -153,8 +117,7 @@ export default {
       if ((this.currentPage * this.perPage) < this.filteredCards.length) {
         this.currentPage++;
       }
-    }
-    ,
+    },
     prevPage() {
       if (this.currentPage > 1) {
         this.currentPage--;
@@ -165,11 +128,6 @@ export default {
 
 </script>
 <style scoped>
-.inputSend {
-  margin-left: 45%;
-  margin-top: 5%;
-}
-
 .buttonGroep {
   display: flex;
   justify-content: center;
@@ -245,11 +203,7 @@ export default {
   height: 50px;
 }
 
-#button {
-  color: white;
-  background-color: green;
-  border-color: blue;
-}
+
 
 .flag {
   width: 70%;
@@ -389,7 +343,7 @@ export default {
 
 @media (max-width: 768px) {
   .filterInhoud {
-    margin-left: 10%;
+    margin-left: 11%;
     margin-right: 10%;
     font-size: 20px;
   }
@@ -531,7 +485,7 @@ export default {
 
 @media (max-width: 1350px) {
   .select {
-    margin-right: 100px;
+    margin-right: 60px;
   }
 }
 

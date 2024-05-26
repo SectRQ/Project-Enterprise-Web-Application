@@ -113,6 +113,11 @@ public class AuthenticationController {
 
     }
 
+    /**
+     * @Author Ali
+     *
+     * @return
+     */
     @GetMapping(path = "/account/all", produces = "application/json")
     public List<Account> getAccounts() {
         return accountEntityRepository.findAll();

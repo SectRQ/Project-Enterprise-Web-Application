@@ -1,7 +1,6 @@
 import {createRouter, createWebHashHistory} from "vue-router";
 import StatisticsComponent from "@/components/StatisticsComponent";
 import ProfilePage from "@/components/ProfilePage";
-import editProfile from "@/components/editProfile";
 import WelcomeComponent from "@/components/WelcomeComponent";
 import LoginComponent from "@/components/LoginComponent";
 import SignupComponent from "@/components/SignupComponent";
@@ -15,11 +14,12 @@ import profileBatuhan from "@/components/profileBatuhan.vue";
 import rules from "@/components/rules.vue";
 import StatsProfile from "@/components/StatsProfile";
 import shopComponent from "@/components/ShopComponent";
+import statisticsComponent from "@/components/StatisticsComponent.vue";
 
 
 const routes = [
     {path: "/", redirect: "/home"},
-    {name: 'statistics', path: '/statistics', component: StatisticsComponent},
+    {name: 'statistics', path: '/statistics',component: StatisticsComponent},
     {name: 'play', path: "/play", component: BlackJackComponent},
     {name: 'profile', path: '/', component: ProfilePage},
     {name: 'home', path: '/home', component: WelcomeComponent},

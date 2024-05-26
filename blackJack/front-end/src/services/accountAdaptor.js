@@ -27,7 +27,7 @@ export class accountAdaptor {
         }
     }
 
-  async getAccountData() {
+    async getAccountData() {
         // Define the URL for fetching the account data
         const url = this.resourcesUrl + "/getAccounts";
 
@@ -47,8 +47,7 @@ export class accountAdaptor {
             console.error(`Error fetching account data:`, error);
             return null;
         }
-  }
-
+    }
 
 
     async asyncFindAll() {
@@ -198,7 +197,6 @@ export class accountAdaptor {
     }
 
 
-
     async updateCountry(id, country, token) {
         const body = JSON.stringify({country: country});
         let response = await fetch(`${this.resourcesUrl}/updateCountry/${id}`, {
@@ -222,6 +220,7 @@ export class accountAdaptor {
             return response;
         }
     }
+
     async updateProfilePicture(id, profilePicture, token) {
         let formData = new FormData();
         formData.append('file', profilePicture);
@@ -244,8 +243,37 @@ export class accountAdaptor {
         } else {
             console.log(response);
             return response;
+        }}
+
+        async asyncDeleteById(id)
+        {
+            try {
+                const response = await fetch(this.resourcesUrl + '/' + id, {
+                    method: 'DELETE'
+                });
+
+                if (!response.ok) {
+                    console.error("Error deleting offer:", response.status, response.statusText);
+                    return {success: false, message: `Failed to delete lobby. Status: ${response.status}`};
+                }
+
+                // Check if response body is not empty before parsing as JSON
+                const responseBody = await response.text();
+                if (responseBody) {
+                    return JSON.parse(responseBody);
+                }
+
+                // If response body is empty, return a success message or another appropriate value
+                return {success: true, message: "lobby deleted successfully."};
+            } catch (error) {
+                console.error("Error deleting offer:", error);
+                throw error;
+            }
         }
-    }
+
+}
+
+
 
     async getRequets(id){
         let url
@@ -281,6 +309,8 @@ export class accountAdaptor {
     //         return null;
     //     }
     // }
-}
+
+
+
 
 

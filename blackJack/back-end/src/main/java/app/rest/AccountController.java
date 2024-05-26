@@ -179,6 +179,16 @@ public class AccountController {
         }
 
     }
+    @DeleteMapping(path = "/{id}")
+    public ResponseEntity<Account> deleteAccount(@PathVariable Long id){
+        Account account = accountEntityRepository.findById(id);
+        if (account != null){
+            accountEntityRepository.deleteByid(id);
+            return ResponseEntity.noContent().build();
+        }
+        throw new PreConditionNotFoundException("sorry but account with id:" + id + "is not found");
+
+    }
 
 
 }

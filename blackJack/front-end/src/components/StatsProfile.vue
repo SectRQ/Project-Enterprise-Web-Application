@@ -3,35 +3,29 @@
   <article class="total">
     <div class="profile-page">
 
-      <img :src="profilePictureUrl" alt="Profile image" class="round-image">
-<!--      <input type="file" @change="onFileChange" ref="fileInput" style="display: none">-->
+      <img :src="profilePicture ? `data:image/png;base64,${profilePicture}` : require('@/assets/defaultNPC.png')"
+           alt="Profile image" class="round-image">
+      <!--      <input type="file" @change="onFileChange" ref="fileInput" style="display: none">-->
 
     </div>
     <div class="profile-container">
-      <div class="profile-header">
-
-      </div>
+      <div class="profile-header"></div>
       <div class="profile-information">
         <h2 class="username">
           <span v-if="!editingName">Name: {{ this.displayName }}</span>
-<!--          <input v-else type="text" v-model="displayName" @blur="editingName = false; updateName()"/>-->
+          <!--          <input v-else type="text" v-model="displayName" @blur="editingName = false; updateName()"/>-->
         </h2>
         <h2 class="user-detail">Mail: {{ this.email }}</h2>
 
 
-        <h2 class="age">
-          <span v-if="!editingAge" @click="editingAge = true">Age: {{ this.age }}</span>
-<!--          <input v-else type="number" v-model="age" @blur="editingAge = false; updateAge()" required>-->
-        </h2>
-
         <div class="optionBar" style="display: flex; align-items: center;">
           <h3 class="country">Country</h3>
-<!--          <select class="selected" v-model="selectedCountry" @change="updateCountry">-->
-<!--            <option v-for="country in countries" :value="country.code" :key="country.code">-->
-<!--              {{ country.code }}-->
-<!--            </option>-->
-<!--          </select>-->
-          <span class="selected"> {{this.selectedCountry}} </span>
+          <!--          <select class="selected" v-model="selectedCountry" @change="updateCountry">-->
+          <!--            <option v-for="country in countries" :value="country.code" :key="country.code">-->
+          <!--              {{ country.code }}-->
+          <!--            </option>-->
+          <!--          </select>-->
+          <span class="selected"> {{ this.selectedCountry }} </span>
         </div>
 
       </div>
@@ -48,6 +42,10 @@
           <p>Total Games Played</p>
           <h3>{{ this.totalGamesPlayed }}</h3>
         </div>
+        <div class="stat">
+          <p>Created at:</p>
+          <h2 class="account-created">{{ this.accountCreationDate }}</h2>
+        </div>
       </div>
     </div>
 
@@ -55,18 +53,13 @@
   </article>
 
 
-
 </template>
 
 <script>
 import navBar from "@/components/NavBar.vue";
-import {accountAdaptor} from "@/services/accountAdaptor";
-import {ProfileBatuhanAdaptor} from "@/services/ProfileBatuhanAdaptor";
-import axios from "axios";
-// import axios from "axios";
 
 export default {
-  components: {navBar},
+  components: { navBar },
   inject: ['sessionService'],
   name: "StatsProfile",
   data() {
@@ -85,7 +78,8 @@ export default {
       age: 0,
       editingAge: false,
       selectedCountry: null,
-      countries: null
+      countries: null,
+      accountCreationDate: null,
     };
   },
 
@@ -121,6 +115,7 @@ export default {
         this.credits = account.credits;
         this.totalGamesPlayed = account.totalGamesPlayed;
         this.profilePicture = account.profilePicture; // Set the base64 string
+        this.accountCreationDate = account.accountCreationDate;
 
         this.authenticatedUser = account;
 
@@ -138,38 +133,12 @@ export default {
       return `data:image/png;base64,${this.profilePicture}`;
     }
   }
-
-
-
-  // onFileChange(e) {
-  //   const file = e.target.files[0];
-  //   this.profilePicture = URL.createObjectURL(file);
-  // },
-
-
-  // async updateEmail() {
-  //   try {
-  //     const response = await axios.put(`http://localhost:8085/authentication/updateEmail/${this.userId}`, {
-  //       email: this.newEmail
-  //     });
-  //
-  //     // Update the email in the frontend
-  //     this.email = this.newEmail;
-  //
-  //     // Clear the newEmail field
-  //     this.newEmail = '';
-  //   } catch (error) {
-  //     console.error('Error updating email:', error);
-  //   }
-  // }
-
-}
+};
 </script>
-
 
 <style scoped>
 
-.selected{
+.selected {
   width: 27em;
   height: 30px;
   border-radius: 5px;
@@ -178,11 +147,13 @@ export default {
   font-size: 20px;
   margin-left: 10px;
 }
+
 .optionBar {
   margin-top: 3%;
   width: 60%;
   height: 20%;
 }
+
 .editIcon {
   margin-bottom: 7px;
   width: 28px;
@@ -190,43 +161,65 @@ export default {
   margin-right: 10px;
 }
 
-.profile-header {
-  font-size: 25px;
-  color: white;
-  margin-left: 30em;
-  margin-top: 10em;
+.profile-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.round-image {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+}
+
+.profile-container {
+  width: 100%;
+  max-width: 1200px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-header,
+.profile-information,
+.profile-stats {
+  margin-bottom: 20px;
+  width: 100%;
 }
 
 .profile-information {
-  font-size: 25px;
-  color: white;
-  margin-left: 25em;
-  margin-top: 14em;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
 }
 
-.profile-stats {
-  justify-content: center;
+.optionBar {
+  display: flex;
   align-items: center;
   margin-top: 10em;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 10px;
   font-size: 20px;
   color: white;
+
 }
 
 .stat {
   background-color: darkolivegreen;
-  padding: 1em;
+  padding: 1.3em;
   border-radius: 5px;
   text-align: center;
-  width: 50%;
-  margin: auto;
+  margin: auto auto auto 8em;
+  width: 55%;
+  height: 85%;
 }
 
 .profile-page {
-  /* other styles... */
   background-image: v-bind(profilePictureUrl);
   background-repeat: no-repeat;
   background-size: cover;
@@ -249,25 +242,314 @@ export default {
   top: 0;
   left: 0;
   width: 100%;
-  height: 35%;
-  background-image: url("../assets/img.png");
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
-  z-index: -1;
+  max-width: 300px;
+  margin-bottom: 10px;
 }
 
-.changeEmail {
-  margin-top: 30em;
-  margin-left: 300px;
-  width: 50%;
-}
+@media screen and (max-width: 1600px) {
+  .profile-information {
+    margin-left: 17em;
+    margin-top: 30em;
+    grid-gap: 20px;
+    grid-template-columns: repeat(2, 1fr);
 
-.changeEmail {
-  margin-bottom: 90px;
-  margin-left: 300px;
-  width: 50%;
+  }
 }
 
 
+@media screen and (min-width: 1400px) {
+  .profile-information {
+    margin-left: 7em;
+    margin-top: 20em;
+    grid-gap: 20px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .profile-stats {
+    margin-top: 6em;
+    margin-bottom: 4em;
+    grid-gap: 2px;
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media screen and (max-width: 1400px) {
+  .profile-information {
+    margin-left: 7em;
+    margin-top: 25em;
+    grid-gap: 20px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .profile-page::before {
+    width: 140%;
+  }
+
+  .round-image {
+    position: absolute;
+    top: 10%;
+    left: 20%;
+    width: 30%;
+    border-radius: 50%;
+  }
+
+  .profile-stats {
+    margin-top: 6em;
+    margin-left: 16em;
+    margin-bottom: 4em;
+    grid-gap: 2px;
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media screen and (max-width: 1200px) {
+  .profile-information {
+    margin-left: 7em;
+    margin-top: 23em;
+    grid-gap: 20px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .profile-information {
+    grid-template-columns: 1fr;
+    margin-left: 12em;
+    margin-top: 23em;
+  }
+
+  .profile-stats {
+    margin-left: 8em;
+    grid-template-columns: repeat(1, 1fr);
+    margin-top: 5em;
+    grid-gap: 10px;
+  }
+
+  .profile-page::before {
+    width: 250%;
+  }
+}
+
+/* For mobile phones: */
+@media screen and (max-width: 480px) {
+  .profile-information {
+    grid-template-columns: 1fr;
+    margin-left: 12em;
+    margin-top: 10em;
+    font-size: 18px;
+  }
+
+  .username {
+    font-size: 23px;
+  }
+
+  .email.user-detail {
+    font-size: 23px;
+  }
+
+  .country {
+    font-size: 23px;
+  }
+
+  .stat {
+    margin-right: 10em;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  .profile-stats {
+    grid-template-columns: repeat(1, 1fr);
+    margin-top: 5em;
+    grid-gap: 10px;
+  }
+
+}
+
+@media screen and (max-width: 1030px) {
+  .profile-page::before {
+    width: 130%;
+  }
+}
+
+@media screen and (max-width: 630px) {
+  .profile-page::before {
+    width: 250%;
+  }
+}
+
+
+@media screen and (max-width: 530px) {
+  .profile-page::before {
+    width: 150%;
+  }
+
+  .profile-information {
+    margin-top: 30em;
+    margin-left: 8em;
+    grid-gap: 10px;
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  .round-image {
+    width: 50%;
+  }
+
+  .selected {
+    width: 20em;
+    height: 30px;
+    font-size: 20px;
+    margin-left: 10px;
+  }
+
+  .delete-container {
+    display: flex;
+    flex-direction: row;
+    height: 200px;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    padding: 0px 100px;
+  }
+
+  .delete-profile-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 35px;
+    cursor: pointer;
+    border-radius: 3px;
+    margin: 0px 13px;
+    font-size: 1.5em;
+  }
+
+  .delete-profile-btn:hover {
+    background-color: #c82333;
+  }
+
+  .popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black overlay */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .popup {
+    background-color: #000; /* Black background */
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+  }
+
+  .verwijder-buttons {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+  }
+
+  .verwijder-warning {
+    color: white;
+  }
+
+  .confirm-delete-btn {
+    background-color: #f00; /* Red color */
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    margin-top: 20px;
+    cursor: pointer;
+  }
+
+  .cancel-btn {
+    background-color: green;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    margin-top: 20px;
+    cursor: pointer;
+  }
+
+
+  .success-message {
+    position: fixed;
+    top: 30%;
+    left: 10%;
+    width: 80%;
+    height: 20%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    padding: 50px;
+    margin: 50px;
+    text-align: center;
+    border-radius: 5px;
+    font-size: 50px;
+  }
+
+  @media screen and (max-width: 400px) {
+    .profile-page::before {
+      width: 250%;
+    }
+
+    .profile-information {
+      margin-top: 35em;
+      margin-bottom: 4em;
+      margin-left:20em;
+      grid-gap: 5em;
+    }
+
+    .round-image {
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      width: 40%;
+      border-radius: 50%;
+    }
+
+    .profile-stats {
+      margin-top: 5em;
+      margin-bottom: 4em;
+      margin-left: 21em;
+      grid-gap: 2px;
+      grid-template-columns: repeat(1, 1fr);
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-information {
+    font-size: 16px;
+    align-items: center;
+  }
+
+  .stat {
+    padding: 0.5em;
+    max-width: 150px;
+  }
+
+  .round-image {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+@media (max-width: 768px) and (min-width: 480px) {
+  .profile-page {
+    order: -1;
+    margin-bottom: 0;
+  }
+}
 </style>
