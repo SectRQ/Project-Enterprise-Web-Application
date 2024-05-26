@@ -487,6 +487,21 @@ export default {
   border-radius: 5px;
   font-size: 50px;
 }
+@media screen and (min-width: 2100px) {
+  .profile-information {
+    margin-left: 25em;
+    margin-top: 20em;
+    grid-gap: 20px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .profile-stats {
+    margin-top: 6em;
+    margin-bottom: 4em;
+    grid-gap: 2px;
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
 
 
 @media screen and (max-width: 1600px) {
@@ -500,10 +515,10 @@ export default {
 
 }
 
-@media screen and (min-width: 1600px) {
+@media screen and (min-width: 1600px) and (max-width: 2100px){
   .profile-information {
     margin-left: 15em;
-    margin-top: 15em;
+    margin-top: 11em;
     grid-gap: 20px;
     grid-template-columns: repeat(2, 1fr);
   }
@@ -867,6 +882,27 @@ export default {
   .profile-page::before {
     width: 250%;
   }
+  .popup-overlay {
+    width: 100%;
+    height: 100%;
+  }
+  .popup {
+    width: 70%;
+    height: 30%;
+  }
+  .verwijder-warning {
+    font-size: 50px;
+  }
+  .confirm-delete-btn {
+    font-size: 50px;
+    padding: 10px 20px;
+    margin-top: 20px;
+  }
+  .cancel-btn {
+    font-size: 50px;
+    padding: 10px 20px;
+    margin-top: 20px;
+  }
 }
 
 @media screen and (min-width: 350px) and (max-width: 500px) {
@@ -936,6 +972,27 @@ export default {
 
   .profile-page::before {
     width: 350%;
+  }
+  .popup-overlay {
+    width: 100%;
+    height: 100%;
+  }
+  .popup {
+      width: 70%;
+      height: 30%;
+    }
+  .verwijder-warning {
+    font-size: 50px;
+  }
+  .confirm-delete-btn {
+    font-size: 50px;
+    padding: 10px 20px;
+    margin-top: 20px;
+  }
+  .cancel-btn {
+    font-size: 50px;
+    padding: 10px 20px;
+    margin-top: 20px;
   }
 }
 @media screen and (max-width: 700px) {
