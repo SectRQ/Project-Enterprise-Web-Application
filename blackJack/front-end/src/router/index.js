@@ -14,7 +14,8 @@ import profileBatuhan from "@/components/profileBatuhan.vue";
 import rules from "@/components/rules.vue";
 import StatsProfile from "@/components/StatsProfile";
 import shopComponent from "@/components/ShopComponent";
-import statisticsComponent from "@/components/StatisticsComponent.vue";
+import passwordResetComponent from "@/components/PasswordResetComponent";
+
 
 
 const routes = [
@@ -34,6 +35,7 @@ const routes = [
     {name: 'rules', path: '/rules', component: rules},
     {name: 'StatsProfile', path: '/statsProfile/:id', component: StatsProfile},
     {name: 'shop', path: '/shop', component: shopComponent},
+    {name: 'password-reset', path: '/password-reset', component: passwordResetComponent}
 
 ];
 

@@ -14,7 +14,7 @@
     <div class="second-container">
       <router-link to="/sign-up">DON'T HAVE AN ACCOUNT? SIGN UP</router-link>
       <button type="submit" class="btn btn-primary">Login</button>
-      <span>Forgot password?</span>
+      <router-link to="/password-reset"><span>Forgot password?</span></router-link>
     </div>
   </form>
 </div>
