@@ -46,9 +46,9 @@ public class Account {
     private int totalGamesPlayed;
 
 
-    @Column(length = 100) // Adjust the length as needed
+    @Column(length = 2) // Adjust the length as needed
     @Convert(converter = CardSetConverter.class)
-    private Set<Card> PlayerHand;
+    private List<Card> PlayerHand = new ArrayList<>();
 
     @PrePersist
     protected void onCreate() {
@@ -214,11 +214,11 @@ public class Account {
 
     // generate unique line of numbers and letters
 
-    public Set<Card> getPlayerHand() {
+    public List<Card> getPlayerHand() {
         return PlayerHand;
     }
 
-    public void setPlayerHand(Set<Card> playerHand) {
+    public void setPlayerHand(List<Card> playerHand) {
         PlayerHand = playerHand;
     }
 

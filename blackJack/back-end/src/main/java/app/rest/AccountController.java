@@ -57,7 +57,7 @@ public class AccountController {
 
 
     @PostMapping("/setPlayerHand/{id}")
-    public ResponseEntity<Account> setPlayerHand(@PathVariable long id, @RequestBody Set<Card> newPlayerHand) {
+    public ResponseEntity<Account> setPlayerHand(@PathVariable long id, @RequestBody List<Card> newPlayerHand) {
         Account account = accountEntityRepository.findById(id);
 
         if (account != null) {
