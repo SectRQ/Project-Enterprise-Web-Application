@@ -15,6 +15,7 @@ import rules from "@/components/rules.vue";
 import StatsProfile from "@/components/StatsProfile";
 import shopComponent from "@/components/ShopComponent";
 import passwordResetComponent from "@/components/PasswordResetComponent";
+import ResetLinkComponent from "@/components/ResetLinkComponent";
 
 
 
@@ -35,7 +36,9 @@ const routes = [
     {name: 'rules', path: '/rules', component: rules},
     {name: 'StatsProfile', path: '/statsProfile/:id', component: StatsProfile},
     {name: 'shop', path: '/shop', component: shopComponent},
-    {name: 'password-reset', path: '/password-reset', component: passwordResetComponent}
+    {name: 'password-reset', path: '/passwordReset', component: passwordResetComponent},
+    {name: 'password-reset-link', path: '/passwordResetLink', component: ResetLinkComponent}
+
 
 ];
 

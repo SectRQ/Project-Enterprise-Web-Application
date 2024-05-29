@@ -25,32 +25,6 @@ export class accountAdaptor {
         }
     }
 
-    async getAccountData() {
-        // Define the URL for fetching the account data
-        const url = this.resourcesUrl + "/getAccounts";
-
-        try {
-            // Fetch the data from the backend
-            const response = await fetch(url);
-
-            // If the response is not ok (status code is not in the range 200-299), throw an error
-            if (!response.ok) {
-                throw new Error(`Failed to fetch account data. Status: ${response.status}`);
-            }
-
-            // Parse the response body as JSON and return it
-            return await response.json();
-        } catch (error) {
-            // If an error occurred (network error, or response was not ok), log it and return null
-            console.error(`Error fetching account data:`, error);
-            return null;
-        }
-    }
-
-
-    async asyncFindAll() {
-        return await this.fetchJson(this.resourcesUrl + "/getAccounts")
-    }
 
     async updateCredits(id, credits) {
         const body = JSON.stringify({playerCredits: credits});
@@ -264,58 +238,57 @@ export class accountAdaptor {
         } else {
             console.log(response);
             return response;
-        }}
-
-        async asyncDeleteById(id)
-        {
-            try {
-                const response = await fetch(this.resourcesUrl + '/' + id, {
-                    method: 'DELETE'
-                });
-
-                if (!response.ok) {
-                    console.error("Error deleting offer:", response.status, response.statusText);
-                    return {success: false, message: `Failed to delete lobby. Status: ${response.status}`};
-                }
-
-                // Check if response body is not empty before parsing as JSON
-                const responseBody = await response.text();
-                if (responseBody) {
-                    return JSON.parse(responseBody);
-                }
-
-                // If response body is empty, return a success message or another appropriate value
-                return {success: true, message: "lobby deleted successfully."};
-            } catch (error) {
-                console.error("Error deleting offer:", error);
-                throw error;
-            }
         }
+    }
+
+    async asyncDeleteById(id) {
+        try {
+            const response = await fetch(this.resourcesUrl + '/' + id, {
+                method: 'DELETE'
+            });
+
+            if (!response.ok) {
+                console.error("Error deleting offer:", response.status, response.statusText);
+                return {success: false, message: `Failed to delete lobby. Status: ${response.status}`};
+            }
+
+            // Check if response body is not empty before parsing as JSON
+            const responseBody = await response.text();
+            if (responseBody) {
+                return JSON.parse(responseBody);
+            }
+
+            // If response body is empty, return a success message or another appropriate value
+            return {success: true, message: "lobby deleted successfully."};
+        } catch (error) {
+            console.error("Error deleting offer:", error);
+            throw error;
+        }
+    }
 
 }
 
 
-
-    // static async updateEmail(id, newEmail) {
-    //     try {
-    //         const response = await fetch(this.resourcesUrl + "/updateEmail/" + id, {
-    //             method: 'PUT',
-    //             headers: {
-    //                 'Content-Type': 'application/json'
-    //             },
-    //             body: JSON.stringify({ email: newEmail })
-    //         });
-    //
-    //         if (!response.ok) {
-    //             throw new Error(`Failed to update email. Status: ${response.status}`);
-    //         }
-    //
-    //         return await response.json();
-    //     } catch (error) {
-    //         console.error(`Error updating email:`, error);
-    //         return null;
-    //     }
-    // }
+// static async updateEmail(id, newEmail) {
+//     try {
+//         const response = await fetch(this.resourcesUrl + "/updateEmail/" + id, {
+//             method: 'PUT',
+//             headers: {
+//                 'Content-Type': 'application/json'
+//             },
+//             body: JSON.stringify({ email: newEmail })
+//         });
+//
+//         if (!response.ok) {
+//             throw new Error(`Failed to update email. Status: ${response.status}`);
+//         }
+//
+//         return await response.json();
+//     } catch (error) {
+//         console.error(`Error updating email:`, error);
+//         return null;
+//     }
+// }
 
 
 
