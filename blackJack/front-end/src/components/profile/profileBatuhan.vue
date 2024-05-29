@@ -68,19 +68,19 @@
 
       <div class="profile-stats">
         <div class="stat">
-          <p>Matches won</p>
-          <h3>{{ this.matchesWon }}</h3>
+          <p class="info">Matches won</p>
+          <h3 class="info-user">{{ this.matchesWon }}</h3>
         </div>
         <div class="stat">
-          <p>Credits</p>
-          <h3>${{ this.credits }}</h3>
+          <p class="info">Credits</p>
+          <h3 class="info-user">${{ this.credits }}</h3>
         </div>
         <div class="stat">
-          <p>Total Games Played</p>
-          <h3>{{ this.totalGamesPlayed }}</h3>
+          <p class="info">Total Games Played</p>
+          <h3 class="info-user">{{ this.totalGamesPlayed }}</h3>
         </div>
         <div class="stat">
-          <p>Created at:</p>
+          <p class="info">Created at:</p>
           <h2 class="account-created">{{ this.accountCreationDate }}</h2>
         </div>
       </div>
@@ -361,7 +361,6 @@ export default {
 }
 
 .profile-page {
-  /* other styles... */
   background-image: v-bind(profilePictureUrl);
   background-repeat: no-repeat;
   background-size: cover;
@@ -395,7 +394,6 @@ export default {
 .delete-container {
   display: flex;
   flex-direction: row;
-  height: 200px;
   justify-content: flex-end;
   flex-wrap: nowrap;
   align-items: flex-end;
@@ -489,21 +487,10 @@ export default {
   border-radius: 5px;
   font-size: 50px;
 }
-
-@media screen and (max-width: 1600px) {
+@media screen and (min-width: 2100px) {
   .profile-information {
-    margin-left: 17em;
-    margin-top: 30em;
-    grid-gap: 20px;
-    grid-template-columns: repeat(2, 1fr);
-
-  }
-}
-
-@media screen and (min-width: 1400px) {
-  .profile-information {
-    margin-left: 7em;
-    margin-top: 4em;
+    margin-left: 25em;
+    margin-top: 20em;
     grid-gap: 20px;
     grid-template-columns: repeat(2, 1fr);
   }
@@ -516,10 +503,57 @@ export default {
   }
 }
 
-@media screen and (max-width: 1400px) {
+
+@media screen and (max-width: 1600px) {
+  .profile-information {
+    margin-left: 17em;
+    margin-top: 30em;
+    grid-gap: 20px;
+    grid-template-columns: repeat(2, 1fr);
+
+  }
+
+}
+
+@media screen and (min-width: 1600px) and (max-width: 2100px){
+  .profile-information {
+    margin-left: 15em;
+    margin-top: 11em;
+    grid-gap: 20px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .profile-stats {
+    margin-top: 6em;
+    margin-bottom: 4em;
+    grid-gap: 2px;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+}
+
+
+@media screen and (min-width: 1400px) and (max-width: 1600px) {
   .profile-information {
     margin-left: 7em;
-    margin-top: 5em;
+    margin-top: 10em;
+    grid-gap: 20px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .profile-stats {
+    margin-top: 6em;
+    margin-bottom: 4em;
+    grid-gap: 2px;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+}
+
+@media screen and (max-width: 1400px) {
+  .profile-information {
+    margin-left: 15em;
+    margin-top: 15em;
     grid-gap: 20px;
     grid-template-columns: repeat(2, 1fr);
   }
@@ -527,30 +561,252 @@ export default {
   .profile-page::before {
     width: 140%;
   }
+
+  .round-image {
+    position: absolute;
+    top: 10%;
+    left: 20%;
+    width: 30%;
+    border-radius: 50%;
+  }
+
+
+  .profile-stats {
+    margin-top: 6em;
+    margin-left: 22em;
+    margin-bottom: 4em;
+    grid-gap: 2px;
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  .user-detail {
+    font-size: 48px;
+  }
+
+  .username {
+    font-size: 48px;
+  }
+
+  .country {
+    font-size: 48px;
+    padding-right: 10px;
+  }
+
+  .selected {
+    height: 1.5em;
+    width: 11em;
+    border-radius: 5px;
+    background-color: darkolivegreen;
+    color: white;
+    font-size: 50px;
+  }
+
+  .stat {
+    width: 100%;
+  }
+
+  .info {
+    font-size: 48px;
+  }
+
+  .info-user {
+    font-size: 48px;
+  }
+
+  .account-created {
+    font-size: 48px;
+  }
+
 }
 
-@media screen and (max-width: 1200px) {
-  .profile-information {
-    margin-left: 15em;
-    margin-top: 3em;
-    grid-gap: 20px;
-    grid-template-columns: repeat(1, 1fr);
 
+@media screen and (min-width: 1100px) and (max-width: 1200px) {
+  .profile-information {
+    margin-left: 35em;
+    margin-top: 12em;
+    grid-gap: 60px;
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  .delete-container {
+    margin-left: 80em;
+    margin-right: 20em;
+  }
+
+  .delete-profile-btn {
+    font-size: 50px;
+    margin-right: 5em;
+    margin-left: 20em;
+    width: 30em;
+
+  }
+
+  .profile-stats {
+    margin-left: 18em;
+    margin-top: 5em;
+    grid-template-columns: repeat(1, 1fr);
+    grid-gap: 10px;
+    width: 100%;
+  }
+
+  .profile-page::before {
+    width: 190%;
+  }
+
+}
+
+@media screen and (min-width: 1000px) and (max-width: 1100px) {
+  .profile-information {
+    margin-left: 22em;
+    margin-top: 12em;
+    grid-gap: 60px;
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  .profile-stats {
+    margin-left: 4em;
+    margin-top: 5em;
+    grid-template-columns: repeat(1, 1fr);
+    grid-gap: 10px;
+    width: 100%;
   }
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (min-width: 800px) and (max-width: 1000px) {
   .profile-information {
-    grid-template-columns: 1fr;
-    margin-left: 12em;
-    margin-top: 4em;
+    margin-left: 15em;
+    margin-top: 8em;
+    grid-gap: 30px;
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  .profile-stats {
+    margin-left: 2em;
+    margin-top: 5em;
+    grid-template-columns: repeat(1, 1fr);
+    grid-gap: 10px;
+    width: 100%;
+  }
+
+}
+
+
+@media screen and (min-width: 600px) and (max-width: 800px) {
+  .profile-information {
+    margin-left: 10em;
+    margin-top: 8em;
+    grid-gap: 30px;
+    grid-template-columns: repeat(1, 1fr);
+  }
+  .delete-container {
+    margin: 12em 20em 12em 59em;
+  }
+  .delete-profile-btn {
+    font-size: 50px;
+    margin-left: 30em;
+    padding-left: 150px;
+    padding-right: 150px;
   }
 
   .profile-stats {
     margin-left: 8em;
-    grid-template-columns: repeat(1, 1fr);
     margin-top: 5em;
+    grid-template-columns: repeat(1, 1fr);
     grid-gap: 10px;
+    width: 100%;
+  }
+
+  .username {
+    font-size: 48px;
+  }
+
+  .user-detail {
+    font-size: 48px;
+  }
+
+  .country {
+    font-size: 48px;
+  }
+
+  .info {
+    font-size: 48px;
+  }
+
+  .info-user {
+    font-size: 48px;
+  }
+
+  .account-created {
+    font-size: 48px;
+  }
+
+  .profile-page::before {
+    width: 190%;
+  }
+}
+
+@media screen and (min-width: 400px) and (max-width: 500px) {
+  .round-image {
+    width: 100%;
+    left: 60%;
+  }
+
+  .profile-information {
+    margin-left: 10em;
+    margin-top: 5em;
+    grid-gap: 30px;
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  .delete-container {
+    margin: 12em 20em 12em 39em;
+  }
+
+  .delete-profile-btn {
+    font-size: 30px;
+    margin-left: 20em;
+    width: 25em;
+    padding-left: 200px;
+    padding-right: 200px;
+    margin-top: 15em;
+
+  }
+
+  .profile-stats {
+    margin-left: 8em;
+    margin-top: 5em;
+    grid-template-columns: repeat(1, 1fr);
+    grid-gap: 10px;
+    width: 100%;
+
+  }
+
+  .stat {
+    width: 100%;
+  }
+
+  .username {
+    font-size: 48px;
+  }
+
+  .user-detail {
+    font-size: 48px;
+  }
+
+  .country {
+    font-size: 48px;
+  }
+
+  .info {
+    font-size: 48px;
+  }
+
+  .info-user {
+    font-size: 48px;
+  }
+
+  .account-created {
+    font-size: 48px;
   }
 
   .profile-page::before {
@@ -558,34 +814,187 @@ export default {
   }
 }
 
-/* For mobile phones: */
-@media screen and (max-width: 480px) {
+@media screen and (min-width: 500px) and (max-width: 600px) {
+  .round-image {
+    width: 100%;
+    left: 80%;
+  }
+
   .profile-information {
-    grid-template-columns: 1fr;
-    margin-left: 12em;
-    margin-top: 10em;
-    font-size: 18px;
+    margin-left: 4em;
+    margin-top: 5em;
+    grid-gap: 30px;
+    grid-template-columns: repeat(1, 1fr);
   }
 
-  .username {
-    font-size: 53px;
+  .delete-container {
+    margin: 12em 20em 22em 55em;
   }
 
-  .email.user-detail {
-    font-size: 53px;
+  .delete-profile-btn {
+    font-size: 60px;
+    margin-left: 30em;
+    width: 25em;
+    padding-left: 200px;
+    padding-right: 200px;
+    margin-top: 12em;
+
   }
 
-  .country {
-    font-size: 53px;
+  .profile-stats {
+    margin-left: 15em;
+    margin-top: 5em;
+    grid-template-columns: repeat(1, 1fr);
+    grid-gap: 20px;
+    width: 100%;
+
   }
 
   .stat {
-    margin-right: 140px;
-    width: 17em;
-    font-size: 35px;
+    width: 100%;
+    height: 100%;
+  }
+
+  .username {
+    font-size: 88px;
+  }
+
+  .user-detail {
+    font-size: 78px;
+  }
+
+  .country {
+    font-size: 88px;
+  }
+
+  .info {
+    font-size: 88px;
+  }
+
+  .info-user {
+    font-size: 88px;
+  }
+
+  .account-created {
+    font-size: 88px;
+  }
+
+  .profile-page::before {
+    width: 250%;
+  }
+  .popup-overlay {
+    width: 100%;
+    height: 100%;
+  }
+  .popup {
+    width: 70%;
+    height: 30%;
+  }
+  .verwijder-warning {
+    font-size: 50px;
+  }
+  .confirm-delete-btn {
+    font-size: 50px;
+    padding: 10px 20px;
+    margin-top: 20px;
+  }
+  .cancel-btn {
+    font-size: 50px;
+    padding: 10px 20px;
+    margin-top: 20px;
   }
 }
 
+@media screen and (min-width: 350px) and (max-width: 500px) {
+  .round-image {
+    width: 100%;
+    left: 100%;
+  }
+
+  .profile-information {
+    margin-left: 4em;
+    margin-top: 5em;
+    grid-gap: 30px;
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  .delete-container {
+    margin: 2em 20em 2em 50em;
+  }
+
+  .delete-profile-btn {
+    font-size: 60px;
+    margin-left: 10em;
+    width: 25em;
+    padding-left: 200px;
+    padding-right: 200px;
+    margin-top: 8em;
+
+  }
+
+  .profile-stats {
+    margin-left: 15em;
+    margin-top: 5em;
+    grid-template-columns: repeat(1, 1fr);
+    grid-gap: 20px;
+    width: 100%;
+
+  }
+
+  .stat {
+    width: 100%;
+    height: 100%;
+  }
+
+  .username {
+    font-size: 88px;
+  }
+
+  .user-detail {
+    font-size: 78px;
+  }
+
+  .country {
+    font-size: 88px;
+  }
+
+  .info {
+    font-size: 88px;
+  }
+
+  .info-user {
+    font-size: 88px;
+  }
+
+  .account-created {
+    font-size: 88px;
+  }
+
+  .profile-page::before {
+    width: 350%;
+  }
+  .popup-overlay {
+    width: 100%;
+    height: 100%;
+  }
+  .popup {
+      width: 70%;
+      height: 30%;
+    }
+  .verwijder-warning {
+    font-size: 50px;
+  }
+  .confirm-delete-btn {
+    font-size: 50px;
+    padding: 10px 20px;
+    margin-top: 20px;
+  }
+  .cancel-btn {
+    font-size: 50px;
+    padding: 10px 20px;
+    margin-top: 20px;
+  }
+}
 @media screen and (max-width: 700px) {
   .profile-stats {
     grid-template-columns: repeat(1, 1fr);
@@ -595,164 +1004,5 @@ export default {
 
 }
 
-@media screen and (max-width: 1030px) {
-  .profile-page::before {
-    width: 130%;
-  }
-}
 
-@media screen and (max-width: 630px) {
-  .profile-page::before {
-    width: 250%;
-  }
-}
-
-
-@media screen and (max-width: 530px) {
-  .profile-page::before {
-    width: 150%;
-  }
-
-  .profile-information {
-    font-size: 9px;
-  }
-
-  .email {
-    font-size: 20px;
-  }
-
-  .selected {
-    width: 20em;
-    height: 30px;
-    font-size: 20px;
-    margin-left: 10px;
-  }
-
-  .delete-container {
-    display: flex;
-    flex-direction: row;
-    height: 200px;
-    justify-content: flex-end;
-    flex-wrap: nowrap;
-    align-items: flex-end;
-    padding: 0px 100px;
-  }
-
-  .delete-profile-btn {
-    background-color: #dc3545;
-    color: white;
-    border: none;
-    padding: 10px 35px;
-    cursor: pointer;
-    border-radius: 3px;
-    margin: 0px 13px;
-    font-size: 1.5em;
-  }
-
-  .delete-profile-btn:hover {
-    background-color: #c82333;
-  }
-
-  .popup-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black overlay */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .popup {
-    background-color: #000; /* Black background */
-    padding: 20px;
-    border-radius: 10px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-  }
-
-  .verwijder-buttons {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-  }
-
-  .verwijder-warning {
-    color: white;
-  }
-
-  .confirm-delete-btn {
-    background-color: #f00; /* Red color */
-    color: #fff;
-    border: none;
-    border-radius: 5px;
-    padding: 10px 20px;
-    margin-top: 20px;
-    cursor: pointer;
-  }
-
-  .cancel-btn {
-    background-color: green;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    padding: 10px 20px;
-    margin-top: 20px;
-    cursor: pointer;
-  }
-
-
-  .success-message {
-    position: fixed;
-    top: 30%;
-    left: 10%;
-    width: 80%;
-    height: 20%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-
-    background-color: #d4edda;
-    color: #155724;
-    border: 1px solid #c3e6cb;
-    padding: 50px;
-    margin: 50px;
-    text-align: center;
-    border-radius: 5px;
-    font-size: 50px;
-  }
-
-  @media screen and (max-width: 400px) {
-    .profile-page::before {
-      width: 250%;
-    }
-
-    .profile-information {
-      margin-top: 10em;
-      margin-bottom: 4em;
-      margin-left: 30em;
-      grid-gap: 5em;
-    }
-
-    .round-image {
-      position: absolute;
-      top: 10%;
-      left: 50%;
-      width: 40%;
-      border-radius: 50%;
-    }
-
-    .profile-stats {
-      margin-top: 5em;
-      margin-bottom: 4em;
-      margin-left: 21em;
-      grid-gap: 2px;
-      grid-template-columns: repeat(1, 1fr);
-    }
-  }
-}
 </style>
