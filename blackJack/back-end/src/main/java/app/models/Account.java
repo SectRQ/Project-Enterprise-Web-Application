@@ -46,7 +46,7 @@ public class Account {
     private int totalGamesPlayed;
 
 
-    @Column(length = 2) // Adjust the length as needed
+    @Column(length = 1000) // Adjust the length as needed
     @Convert(converter = CardSetConverter.class)
     private List<Card> PlayerHand = new ArrayList<>();
 
