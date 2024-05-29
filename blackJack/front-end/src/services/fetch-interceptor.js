@@ -60,7 +60,11 @@ export class FetchInterceptor {
             let errorMessage = `Request-url = ${response.request.url}`
                 + `<br>Response status code = ${response.status}`
                 + `<br>Error Message = ${error.error}: ${error.message}`
-            FetchInterceptor.theInstance.session.router.push({ name: 'ERROR', params: { message: errorMessage}});  // vue-router
+            if (FetchInterceptor.theInstance.session.router) {
+                FetchInterceptor.theInstance.session.router.push({ name: 'ERROR', params: { message: errorMessage}});  // vue-router
+            } else {
+                console.error('FetchInterceptor.theInstance.session.router is undefined');
+            }
         }
     }
 
