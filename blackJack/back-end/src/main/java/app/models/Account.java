@@ -1,11 +1,13 @@
 package app.models;
 
+import app.rest.converter.CardSetConverter;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonView;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
@@ -47,6 +49,8 @@ public class Account {
 
     @Column
     private int totalGamesPlayed;
+
+
 
     @PrePersist
     protected void onCreate() {
@@ -93,6 +97,8 @@ public class Account {
         this.credits = credits;
     }
 
+
+
     public int getTotalGamesPlayed() {
         return totalGamesPlayed;
     }
@@ -104,8 +110,6 @@ public class Account {
     @JsonBackReference
     private Lobby lobby;
 
-
-
     @ManyToMany
     @JoinTable(
             name = "account_friends",
@@ -115,6 +119,9 @@ public class Account {
     @JsonView({ViewClasses.Summary.class})
     private Set<Account> friends;
 
+    @Column(length = 10000) // Adjust the length as needed
+    @Convert(converter = CardSetConverter.class)
+    private List<Card> PlayerHand;
     public Account(){
 
     }
@@ -141,6 +148,8 @@ public class Account {
         this.hashedPassword = hashedPassword;
         this.role = role;
     }
+
+
 
 
     // generate unique line of numbers and letters
@@ -221,4 +230,20 @@ public class Account {
         this.role = role;
     }
 
+    public boolean isHasWon() {
+        return hasWon;
+    }
+
+    public void setHasWon(boolean hasWon) {
+        this.hasWon = hasWon;
+    }
+
+
+    public List<Card> getPlayerHand() {
+        return PlayerHand;
+    }
+
+    public void setPlayerHand(List<Card> playerHand) {
+        PlayerHand = playerHand;
+    }
 }

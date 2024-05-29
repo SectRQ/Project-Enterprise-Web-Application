@@ -1,6 +1,8 @@
 package app.rest;
 
 import app.models.Account;
+import app.models.Card;
+import app.models.Lobby;
 import app.models.ProfileBatuhan;
 import app.repositories.EntityRepository;
 import app.rest.exceptions.PreConditionFailedException;
@@ -44,14 +46,40 @@ public class AccountController {
         }
 
     }
+    @PostMapping("/calculateHandValue/{id}")
+    private int calculateHandValue(@PathVariable long id) {
+        Account account = accountEntityRepository.findById(id);
 
+        int value = 0;
+        int numAces = 0;
+
+        for (Card card : account.getPlayerHand()) {
+            if (card != null && card.getValue().equals("A")) {
+                numAces++;
+            } else if (card != null && (card.getValue().equals("J") || card.getValue().equals("Q") || card.getValue().equals("K"))) {
+                value += 10;
+            } else if (card != null && !card.getValue().equals("Hidden")) { // Skip the "Hidden" card
+                value += Integer.parseInt(card.getValue());
+            }
+        }
+
+        for (int i = 0; i < numAces; i++) {
+            if (value + 11 <= 21) {
+                value += 11;
+            } else {
+                value += 1;
+            }
+        }
+
+        return value;
+    }
     @GetMapping(path = "/", produces = "application/json")
     public List<Account> getAccounts() {
         return accountEntityRepository.findAll();
     }
 
     @Transactional
-    @PutMapping("/{accountId}/addFriend/{friendId}")
+    @PostMapping("/{accountId}/addFriend/{friendId}")
     public ResponseEntity<Account> friendRequest(@PathVariable Long accountId, @PathVariable Long friendId) {
         // Retrieve the lobby from the repository
         Account account = accountEntityRepository.findById(accountId);

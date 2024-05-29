@@ -1,5 +1,5 @@
 <template>
-  <div v-if="yourLobby">
+  <div v-if="lobbyMade === true">
     <div class="member-section">
       <h1>Lobby name: {{ yourLobby.name }}</h1>
       <h5>Members:</h5>
@@ -15,6 +15,7 @@
       <button @click="openFriendsPopup(true)" class="add-button">+</button>
     </div>
     <button @click="deleteLobby(true)" class="delete-lobby-button">Delete Lobby</button>
+    <button @click="startTable" class="add-button">start game</button>
 
   </div>
   <!-- Popup for inviting friends -->
@@ -30,10 +31,15 @@
       <button @click="selectedSlot = null" class="close-button">Close</button>
     </div>
   </div>
+
+  <BlackJackComponentMultiplayer v-if="gameStarted === true && lobbyMade === false"></BlackJackComponentMultiplayer>
 </template>
 
 <script>
+import BlackJackComponentMultiplayer from "@/components/game/BlackJackComponentMultiplayer.vue";
+
 export default {
+  components: {BlackJackComponentMultiplayer},
   inject: ['accountAdaptor', 'lobbyAdaptor'],
   emits: ['update-lobby','delete-Lobby'],
   props: {yourLobby: Object},
@@ -43,6 +49,8 @@ export default {
       selectedSlot: null,
       friends: [],
       members: [],
+      gameStarted: null,
+      lobbyMade:true
     };
   },
   async created() {
@@ -58,6 +66,11 @@ export default {
     this.friends = this.currentAccount.friends;
     },
   methods: {
+
+    startTable(){
+      this.$router.push("/multiplayer")
+
+    },
     openFriendsPopup(slot) {
       this.selectedSlot = slot;
     },

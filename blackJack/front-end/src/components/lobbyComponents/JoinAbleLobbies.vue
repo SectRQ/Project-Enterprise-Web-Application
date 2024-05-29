@@ -28,18 +28,16 @@
     </div>
   </div>
 
-  <div v-if="joinedLobby">
-  <joinedLobby @leave-lobby="leaveLobby" ></joinedLobby>
-  </div>
+  <joined-lobby v-else @leaveLobby="leaveLobby"></joined-lobby>
 </template>
 
 <script>
 import JoinedLobby from "@/components/lobbyComponents/joinedLobby.vue";
 
 export default {
-  components: {JoinedLobby},
-  inject: ['lobbyAdaptor'],
-  emits:['disableTab'],
+  components: { JoinedLobby },
+  inject: ['lobbyAdaptor', 'notificationService'],
+  emits: ['disableTab'],
   data() {
     return {
       joinedLobby: false,
@@ -49,49 +47,52 @@ export default {
   },
 
   async created() {
+    this.notificationService.subscribe("lobbies", this.getAllLobbies);
+
     try {
       this.joinableGames = await this.lobbyAdaptor.asyncFindAll();
-
     } catch (error) {
       console.error('Error fetching joinable games:', error);
     }
   },
   methods: {
     async getAllLobbies() {
-      this.joinableGames = await this.lobbyAdaptor.asyncFindAll();
-
-    },leaveLobby(value){
-      this.joinedLobby=value
-      console.log(value)
-   },
+      try {
+        this.joinableGames = await this.lobbyAdaptor.asyncFindAll();
+      } catch (error) {
+        console.error('Error fetching joinable games:', error);
+      }
+    },
+    leaveLobby(value) {
+      this.joinedLobby = value;
+      console.log(value);
+    },
     showPopup() {
-      // Show the pop-up when the button is clicked
       this.showModal = true;
     },
     hidePopup() {
-      // Hide the pop-up when the close button is clicked
       this.showModal = false;
     },
-    joinGame(gameIndex) {
+    async joinGame(gameIndex) {
       const game = this.joinableGames[gameIndex];
       this.joinedLobby = true;
 
       const accountInfoString = sessionStorage.getItem('token_ACC');
       const accountInfo = JSON.parse(accountInfoString);
 
-      this.lobbyAdaptor.asyncAddMemberToLobby(game.id, accountInfo.id);
-      sessionStorage.setItem('idLobby', false);
-      sessionStorage.setItem("joinedLobbyId", game.id);
+      try {
+        await this.lobbyAdaptor.asyncAddMemberToLobby(game.id, accountInfo.id);
+        sessionStorage.setItem('idLobby', null);
+        sessionStorage.setItem("joinedLobbyId", game.id);
 
-      // Emit the event to disable the tab
-      this.$emit('disableTab', true);
-
-      // Perform the action to join the game here
-      console.log("Joining game:", game.id);
+        this.$emit('disableTab', true);
+        console.log("Joining game:", game.id);
+      } catch (error) {
+        console.error('Error joining game:', error);
+      }
     }
   },
 };
-
 </script>
 
 <style scoped>

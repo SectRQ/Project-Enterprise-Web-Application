@@ -2,19 +2,20 @@ import {createRouter, createWebHashHistory} from "vue-router";
 import StatisticsComponent from "@/components/StatisticsComponent";
 import ProfilePage from "@/components/ProfilePage";
 import WelcomeComponent from "@/components/WelcomeComponent";
-import LoginComponent from "@/components/LoginComponent";
+import LoginComponent from "@/components/authentication/LoginComponent.vue";
 import SignupComponent from "@/components/SignupComponent";
 import UnkownRoute from "@/components/pathNotFound.vue"
 import GameLandingPage from "@/components/gameLandingPage.vue";
-import BlackJackComponent from "@/components/BlackJackComponent.vue";
+import BlackJackComponent from "@/components/game/BlackJackComponent.vue";
 import Lobby from "@/components/lobbyComponents/lobby.vue";
 import FriendList from "@/components/FriendList.vue";
 import imageStoringFireBase from "@/components/imageStoringFireBase.vue";
-import profileBatuhan from "@/components/profileBatuhan.vue";
+import profileBatuhan from "@/components/profile/profileBatuhan.vue";
 import rules from "@/components/rules.vue";
-import StatsProfile from "@/components/StatsProfile";
+import StatsProfile from "@/components/profile/StatsProfile.vue";
 import shopComponent from "@/components/ShopComponent";
 import statisticsComponent from "@/components/StatisticsComponent.vue";
+import blackJackComponentMultiplayer from "@/components/game/BlackJackComponentMultiplayer.vue";
 
 
 const routes = [
@@ -34,6 +35,7 @@ const routes = [
     {name: 'rules', path: '/rules', component: rules},
     {name: 'StatsProfile', path: '/statsProfile/:id', component: StatsProfile},
     {name: 'shop', path: '/shop', component: shopComponent},
+    {name: 'blackJackComponentMultiplayer',path: '/multiplayer',component: blackJackComponentMultiplayer}
 
 ];
 

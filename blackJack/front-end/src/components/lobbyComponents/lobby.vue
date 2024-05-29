@@ -8,15 +8,14 @@
 
         <div class="tab-container">
           <button class="tab" id="createdLobby"
-                  :class="{ 'active-tab': selectedTab === 'lobby', 'tab-disabled': lobbyJoined  }"
+                  :class="{ 'active-tab': selectedTab === 'lobby', 'tab-disabled': isLobbyJoined }"
                   @click="selectedTab = 'lobby'">Your Lobby
           </button>
 
           <button class="tab" id="joinAbleLobbies"
-                  :class="{ 'active-tab': selectedTab === 'joinableGames' , 'tab-disabled': lobbyCreated  }"
+                  :class="{ 'active-tab': selectedTab === 'joinableGames', 'tab-disabled': isLobbyCreated }"
                   @click="selectedTab = 'joinableGames'">Joinable Games
           </button>
-
         </div>
       </div>
 
@@ -24,7 +23,7 @@
         <LobbyForm @disableTab="tabDisabledLobbyCreated"></LobbyForm>
       </div>
       <div v-if="selectedTab === 'joinableGames'">
-        <joinAbleLobbies @disableTab="tabDisabledLobbyJoined"></joinAbleLobbies>
+        <JoinAbleLobbies @disableTab="tabDisabledLobbyJoined"></JoinAbleLobbies>
       </div>
     </div>
   </div>
@@ -36,25 +35,21 @@ import JoinAbleLobbies from "@/components/lobbyComponents/JoinAbleLobbies.vue";
 import NavBar from "@/components/NavBar.vue";
 
 export default {
-  components: {NavBar, JoinAbleLobbies, LobbyForm},
+  components: { NavBar, JoinAbleLobbies, LobbyForm },
   data() {
     return {
       selectedTab: 'lobby',
       lobbyCreated: null,
-      lobbyJoined: null
+      lobbyJoined: null,
     };
-
-  }, computed: {
-    lobbyCreated: {
-      get() {
-        return this.lobbyCreated !== null;
-      }
+  },
+  computed: {
+    isLobbyCreated() {
+      return this.lobbyCreated !== null;
     },
-    lobbyJoined: {
-      get() {
-        return this.lobbyJoined !== null;
-      }
-    }
+    isLobbyJoined() {
+      return this.lobbyJoined !== null;
+    },
   },
   methods: {
     tabDisabledLobbyCreated(value) {
@@ -65,15 +60,9 @@ export default {
       this.lobbyJoined = value;
       sessionStorage.setItem('lobbyJoined', JSON.stringify(value)); // Save state to sessionStorage
       console.log("Joinable lobby status:", value);
-    }
+    },
   },
-  lobbyCreated(lobby) {
-    this.Lobby = lobby;
-    this.selectedTab = null;
-  }
-
-
-}
+};
 </script>
 
 <style scoped>

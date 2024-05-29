@@ -134,7 +134,6 @@ export class accountAdaptor {
             throw e; // Make sure to rethrow the error
         }
     }
-
     async asyncFriendRequest(id,friendId){
         try {
             let url;
@@ -143,7 +142,7 @@ export class accountAdaptor {
 
 
             const response = await fetch(url, {
-                method: 'put',
+                method: 'post',
                 headers: {
                     'Content-Type': 'application/json',
                 },
@@ -166,6 +165,7 @@ export class accountAdaptor {
             throw e; // Make sure to rethrow the error
         }
     }
+
 
 
 
@@ -271,23 +271,12 @@ export class accountAdaptor {
             }
         }
 
+
+
+
+
+
 }
-
-
-
-    async getRequets(id){
-        let url
-        url= this.resourcesUrl+"/requests/"+id
-        let response = await fetch(url,{
-            method: 'GET',
-        });
-
-        if (response.ok) {
-            return await response.json();
-        } else {
-            throw new Error('Failed to fetch requets');
-        }
-    }
 
     // static async updateEmail(id, newEmail) {
     //     try {

@@ -60,7 +60,6 @@ public class APIConfig implements WebMvcConfigurer, WebSocketConfigurer {
 
     @Override
     public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
-        registry.addHandler(this.announcementDistributor,"/announcements").setAllowedOriginPatterns("http://localhost:*","https://front-end-ige8.onrender.com");
         registry.addHandler(this.notificationDistributor,"/notifications").setAllowedOriginPatterns("http://localhost:*","https://front-end-ige8.onrender.com");
 
     }

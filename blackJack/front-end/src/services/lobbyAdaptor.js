@@ -1,5 +1,3 @@
-import {accountAdaptor} from "@/services/accountAdaptor";
-
 export class lobbyAdaptor {
     resourcesUrl;
 
@@ -110,6 +108,30 @@ export class lobbyAdaptor {
         } catch (e) {
             console.error(e);
             throw e; // Make sure to rethrow the error
+        }
+    }
+    async asyncInititializeDeck(id) {
+        try {
+            const url = this.resourcesUrl + "/deck/"+id;
+
+            const response = await fetch(url, {
+                method: 'POST', // Use POST method for creating a new lobby
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`Failed to remove member to lobby. Status: ${response.status}`);
+            }
+
+            // Update the lobby in the local state if needed
+            // Handle the response as needed
+
+            return await response.json();
+        } catch (error) {
+            console.error(`Error adding member to lobby with ID ${id}:`, error);
+            throw error;
         }
     }
 

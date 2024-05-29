@@ -37,7 +37,7 @@
       </div>
       <div class="profile-information">
         <h2 class="username">
-          <img class="editIcon" src="@/assets/edit.png" alt="Edit icon" @click="editingName = !editingName"/>
+          <img class="editIcon" src="../../assets/edit.png" alt="Edit icon" @click="editingName = !editingName"/>
           <span v-if="!editingName">Name: {{ this.displayName }}</span>
           <input v-else type="text" v-model="displayName" @blur="editingName = false; updateName()"/>
         </h2>
@@ -385,7 +385,7 @@ export default {
   left: 0;
   width: 100%;
   height: 35%;
-  background-image: url("../assets/img.png");
+  background-image: url("../../assets/img.png");
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;

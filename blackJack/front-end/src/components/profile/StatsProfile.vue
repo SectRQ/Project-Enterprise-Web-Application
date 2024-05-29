@@ -27,7 +27,10 @@
           <!--          </select>-->
           <span class="selected"> {{ this.selectedCountry }} </span>
         </div>
-
+        <div>
+          <button class="add-friend-btn">
+          </button>
+        </div>
       </div>
       <div class="profile-stats">
         <div class="stat">
@@ -59,8 +62,8 @@
 import navBar from "@/components/NavBar.vue";
 
 export default {
-  components: { navBar },
-  inject: ['sessionService'],
+  components: {navBar},
+  inject: ['sessionService', 'notificationService'],
   name: "StatsProfile",
   data() {
     return {
@@ -86,8 +89,13 @@ export default {
   mounted() {
     this.fetchUserProfile();
   },
-
+   created() {
+    this.setAccount()
+   },
   methods: {
+    friendRequest() {
+      this.notificationService.notify("invite-" + this.userId)
+    },
     triggerFileInput() {
       this.$refs.fileInput.click();
     },
@@ -127,6 +135,10 @@ export default {
         console.error('Error fetching user profile:', error);
       }
     },
+    setAccount() {
+      this.notificationService.unsubscribe("invite")
+      this.notificationService.subscribe("invite-" + this.userId)
+    }
   },
   computed: {
     profilePictureUrl() {
@@ -173,7 +185,28 @@ export default {
   height: 150px;
   border-radius: 50%;
 }
+.add-friend-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background-color: #FFFFFF;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  margin-top: 20px;
+}
 
+.add-friend-btn:hover {
+  background-color: #E0E0E0;
+}
+
+.add-friend-btn:active {
+  background-color: #CCCCCC;
+}
 .profile-container {
   width: 100%;
   max-width: 1200px;
@@ -507,7 +540,7 @@ export default {
     .profile-information {
       margin-top: 35em;
       margin-bottom: 4em;
-      margin-left:20em;
+      margin-left: 20em;
       grid-gap: 5em;
     }
 

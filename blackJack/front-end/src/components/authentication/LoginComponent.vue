@@ -77,7 +77,7 @@ a{
 }
 .container-fluid{
   text-align: center;
-  background-image: url('../assets/cardss.png') ,url('../assets/green-casino.jpg');
+  background-image: url('../../assets/cardss.png') ,url('../../assets/green-casino.jpg');
   background-blend-mode: darken;
   position: fixed;
   top: 50%;

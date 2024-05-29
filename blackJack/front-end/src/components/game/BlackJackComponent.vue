@@ -1,7 +1,7 @@
 <template>
   <navBar></navBar>
   <router-link to="/rules">
-    <img src="@/assets/rules.png" alt="Rules" class="rules-icon">
+    <img src="../../assets/rules.png" alt="Rules" class="rules-icon">
   </router-link>
   <div class="container d-flex flex-column justify-content-between align-items-center vh-100">
     <!-- Dealer's Hand -->
@@ -107,7 +107,7 @@ export default {
     navBar,
     Card
   },
-  inject: ['sessionService', "accountAdaptor"],
+  inject: ['sessionService', "accountAdaptor","lobbyAdaptor"],
   data() {
     return {
       playerHand: [],
@@ -128,10 +128,13 @@ export default {
     this.fetchUserProfile();
 
   },
-  // created() {
-  //   this.accountAdaptor.updateCredits(this.userId, this.playerCredits)
-  //
-  // },
+  created() {
+    if (sessionStorage.getItem("idLobby")) {
+      this.lobby=this.lobbyAdaptor.asyncFindById(sessionStorage.getItem("idLobby"))
+    }
+    else{this.lobby= this.lobbyAdaptor.asyncFindById(sessionStorage.getItem("joinedLobbyId"))}
+  }
+  ,
 
   methods: {
     placeBet(amount) {

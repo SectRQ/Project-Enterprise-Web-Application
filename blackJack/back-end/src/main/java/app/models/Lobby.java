@@ -1,8 +1,10 @@
 package app.models;
 
+import app.rest.converter.CardSetConverter;
 import com.fasterxml.jackson.annotation.JsonView;
 import jakarta.persistence.*;
 
+import java.util.List;
 import java.util.Set;
 
 @NamedQueries({
@@ -22,9 +24,17 @@ public class Lobby {
     private Long id;
     @JsonView({ViewClasses.Summary.class})
     private String name;
-
+    private boolean stand;
     private boolean openOrClosed;
-    @OneToMany(mappedBy = "lobby" , fetch = FetchType.LAZY)
+    @Column(length = 10000) // Adjust the length as needed
+    @Convert(converter = CardSetConverter.class)
+
+    private List<Card> deck;
+
+    @Column(length = 10000) // Adjust the length as needed
+    @Convert(converter = CardSetConverter.class)
+    private Set<Card> dealerHand;
+    @OneToMany(mappedBy = "lobby", fetch = FetchType.LAZY)
     @JsonView({ViewClasses.Summary.class})
     private Set<Account> members;
     private int capacity;
@@ -39,6 +49,13 @@ public class Lobby {
         this.capacity = capacity;
     }
 
+    public List<Card> getDeck() {
+        return deck;
+    }
+
+    public void setDeck(List<Card> deck) {
+        this.deck = deck;
+    }
 
     public int getCapacity() {
         return capacity;
@@ -81,4 +98,19 @@ public class Lobby {
     }
 
 
+    public Set<Card> getDealerHand() {
+        return dealerHand;
+    }
+
+    public void setDealerHand(Set<Card> dealerHand) {
+        this.dealerHand = dealerHand;
+    }
+
+    public boolean isStand() {
+        return stand;
+    }
+
+    public void setStand(boolean stand) {
+        this.stand = stand;
+    }
 }

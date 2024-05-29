@@ -9,16 +9,13 @@
         </li>
       </ul>
     </div>
-    <button @click="readyUp" class="button">ready-up</button>
-    <button @click="leaveLobby" class="button">leave</button>
+    <button @click="readyUp" class="button">Ready Up</button>
+    <button @click="leaveLobby" class="button">Leave</button>
   </div>
 </template>
 
 <script>
-import JoinAbleLobbies from "@/components/lobbyComponents/JoinAbleLobbies.vue";
-
 export default {
-  components: {JoinAbleLobbies},
   emits: ["leave-lobby"],
   inject: ['accountAdaptor', 'lobbyAdaptor'],
   data() {
@@ -30,7 +27,7 @@ export default {
     };
   },
   beforeUnmount() {
-     this.getData();
+    this.getData();
   },
   async created() {
     const accountInfoString = sessionStorage.getItem('token_ACC');
@@ -41,28 +38,33 @@ export default {
     await this.getData();
   },
   methods: {
-    leaveLobby() {
-      this.lobbyAdaptor.asyncRemoveMember(sessionStorage.getItem("joinedLobbyId"), this.currentAccountId);
-      this.$emit("leave-lobby", false);
-
+    async leaveLobby() {
       try {
-        sessionStorage.setItem("joinedLobbyId",null)
-
-      }catch (e){
-        console.log(e)
+        await this.lobbyAdaptor.asyncRemoveMember(sessionStorage.getItem("joinedLobbyId"), this.currentAccountId);
+        this.$emit("leave-lobby", false);
+        sessionStorage.setItem("joinedLobbyId", null);
+      } catch (error) {
+        console.error('Error leaving lobby:', error);
       }
     },
     async getData() {
-      if (sessionStorage.getItem("joinedLobbyId")) {
-        this.yourLobby = await this.lobbyAdaptor.asyncFindById(sessionStorage.getItem("joinedLobbyId"));
+      try {
+        if (sessionStorage.getItem("joinedLobbyId")) {
+          this.yourLobby = await this.lobbyAdaptor.asyncFindById(sessionStorage.getItem("joinedLobbyId"));
+        }
+      } catch (error) {
+        console.error('Error fetching lobby data:', error);
       }
     },
     readyUp() {
-      alert("je bent ready");
+      alert("You are ready! getting send to the table");
+      this.$router.push("/multiplayer")
     }
+
   }
 }
 </script>
+
 <style scoped>
 .member-list {
   color: white;
@@ -77,77 +79,19 @@ export default {
   position: relative;
 }
 
-.delete-button {
-  position: absolute;
-  right: 0;
-  top: 0;
-  background-color: transparent;
-  border: none;
-  color: #fff;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-.friend-list {
-  list-style-type: none;
-  padding: 0;
-}
-
-.friend {
-  margin-bottom: 8px;
-  font-size: 18px;
-  position: relative;
-}
-
-.invite-button {
-  background-color: #f00; /* Red color */
-  color: #fff;
-  border: none;
-  border-radius: 50%;
-  width: 30px;
+.button {
+  background-color: #1a713c;
+  color: white;
+  border: 1px solid black;
+  width: 100px;
   height: 30px;
-  font-size: 20px;
-  cursor: pointer;
-  margin-left: 10px;
-}
-
-.popup-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black overlay */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.popup {
-  background-color: #000; /* Black background */
-  padding: 20px;
-  border-radius: 10px;
-}
-
-.close-button {
-  background-color: #f00; /* Red color */
-  color: #fff;
-  border: none;
   border-radius: 5px;
-  padding: 10px 20px;
-  margin-top: 20px;
   cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin: 10px;
 }
 
-.add-button {
-  background-color: #000; /* Black color */
-  color: #fff;
-  border: none;
-  border-radius: 50%;
-  width: 30px;
-  height: 30px;
-  font-size: 20px;
-  cursor: pointer;
-  margin-right: 10px;
+.button:hover {
+  background-color: #146f36;
 }
 </style>
