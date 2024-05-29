@@ -36,21 +36,21 @@ export default {
       this.currentAccountId = accountInfo.id;
     }
     await this.getData();
+    console.log(this.yourLobby)
   },
   methods: {
     async leaveLobby() {
       try {
-        await this.lobbyAdaptor.asyncRemoveMember(sessionStorage.getItem("joinedLobbyId"), this.currentAccountId);
+        await this.lobbyAdaptor.asyncRemoveMember(sessionStorage.getItem("idLobby"), this.currentAccountId);
         this.$emit("leave-lobby", false);
-        sessionStorage.setItem("joinedLobbyId", null);
       } catch (error) {
         console.error('Error leaving lobby:', error);
       }
     },
     async getData() {
       try {
-        if (sessionStorage.getItem("joinedLobbyId")) {
-          this.yourLobby = await this.lobbyAdaptor.asyncFindById(sessionStorage.getItem("joinedLobbyId"));
+        if (sessionStorage.getItem("idLobby")) {
+          this.yourLobby = await this.lobbyAdaptor.asyncFindById(sessionStorage.getItem("idLobby"));
         }
       } catch (error) {
         console.error('Error fetching lobby data:', error);

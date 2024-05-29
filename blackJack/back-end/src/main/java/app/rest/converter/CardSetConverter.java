@@ -6,15 +6,16 @@ import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
 
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
 @Converter
-public class CardSetConverter implements AttributeConverter<List<Card>, String> {
+public class CardSetConverter implements AttributeConverter<Set<Card>, String> {
 
     @Override
-    public String convertToDatabaseColumn(List<Card> cardSet) {
+    public String convertToDatabaseColumn(Set<Card> cardSet) {
         if (cardSet != null) {
             return cardSet.stream()
                     .map(Card::toString)
@@ -25,13 +26,13 @@ public class CardSetConverter implements AttributeConverter<List<Card>, String> 
     }
 
     @Override
-    public List<Card> convertToEntityAttribute(String dbData) {
+    public Set<Card> convertToEntityAttribute(String dbData) {
         if (dbData != null) {
             return Arrays.stream(dbData.split(","))
                     .map(Card::fromString)
-                    .collect(Collectors.toList());  // Convert to List<Card> instead of Set<Card>
+                    .collect(Collectors.toSet());  // Convert to Set<Card> instead of List<Card>
         } else {
-            return null;
+            return new HashSet<>();  // Return an empty set instead of null
         }
     }
 }

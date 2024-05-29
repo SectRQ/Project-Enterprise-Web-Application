@@ -47,8 +47,7 @@ export default {
   },
 
   async created() {
-    this.notificationService.subscribe("lobbies", this.getAllLobbies);
-
+    await this.getAllLobbies
     try {
       this.joinableGames = await this.lobbyAdaptor.asyncFindAll();
     } catch (error) {
@@ -82,8 +81,7 @@ export default {
 
       try {
         await this.lobbyAdaptor.asyncAddMemberToLobby(game.id, accountInfo.id);
-        sessionStorage.setItem('idLobby', null);
-        sessionStorage.setItem("joinedLobbyId", game.id);
+        sessionStorage.setItem("idLobby", game.id);
 
         this.$emit('disableTab', true);
         console.log("Joining game:", game.id);

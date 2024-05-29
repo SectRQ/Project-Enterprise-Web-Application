@@ -54,7 +54,6 @@ export default {
       this.showNewLobbyForm = false;
       sessionStorage.setItem("idLobby", this.Lobby.id);
       this.Lobby = { name: "", openOrClosed: null, capacity: null, members: [] };
-      sessionStorage.setItem('joinedLobbyId',false)
       this.$emit("disableTab",true)
 
     },changeToForm(value){

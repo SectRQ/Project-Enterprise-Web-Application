@@ -21,7 +21,7 @@
 
     <!-- Player's Hand -->
     <div v-if="gameStarted" class="container" v-for="member in lobby.members" :key="member">
-      <div class="row justify-content-center" >
+      <div class="row justify-content-center">
         <div class="col-md-6">
           <h2>{{ member.displayName }}'s Hand</h2>
           <div class="cards">
@@ -105,7 +105,7 @@
 <script>
 import Card from './PlayingCard.vue';
 import navBar from "@/components/NavBar.vue";
-import { lobbyAdaptor } from "@/services/lobbyAdaptor";
+import {lobbyAdaptor} from "@/services/lobbyAdaptor";
 
 export default {
   components: {
@@ -127,18 +127,13 @@ export default {
       userId: null,
       matchesWon: 0,
       lobby: null,
-      lobbyId: 6,
+      lobbyId: null,
       currentPlayerIndex: 0,
       turnTime: 60,
       timer: null
     };
   },
   async beforeMount() {
-    if (sessionStorage.getItem("idLobby") !== null) {
-      this.lobbyId = sessionStorage.getItem("idLobby");
-    } else {
-      this.lobbyId = sessionStorage.getItem("joinedLobbyId");
-    }
   },
   unmounted() {
     this.notificationService.unsubscribeAll();
@@ -152,8 +147,10 @@ export default {
     }
   },
   async created() {
+    this.lobbyId = sessionStorage.getItem("idLobby")
+
     try {
-      this.lobby = await this.lobbyAdaptor.asyncFindById(6);
+      this.lobby = await this.lobbyAdaptor.asyncFindById(this.lobbyId);
       if (this.lobby && this.lobby.id) {
         await this.notificationService.subscribe("lobby" + this.lobby.id, this.handleNotification);
       }
@@ -165,6 +162,7 @@ export default {
     if (accountInfoString) {
       const accountInfo = JSON.parse(accountInfoString);
       this.userId = accountInfo.id;
+      this.playerHand = accountInfo.playerHand
     } else {
       console.error("No account info found in session storage.");
     }
@@ -261,26 +259,29 @@ export default {
       this.startTimer();
       this.notificationService.notify("lobby" + this.lobby.id); // Notify other players about the turn switch
     },
-    dealCards() {
+    async dealCards() {
       if (this.currentBet === 0) {
         alert("Please place a bet before dealing cards.");
         return;
       }
       this.gameStarted = true;
-      this.initializeDeck();
+      await this.initializeDeck();
       this.shuffleDeck();
       this.playerHand = [];
       this.dealerHand = [];
       this.updateCredits();
       try {
-        for (let i = 0; i < 2; i++) {
-          this.playerHand.push(this.drawCard());
+        for (let i = 0; i < this.lobby.members.length; i++) {
+          for (let i = 0; i < 2; i++) {
+            await this.accountAdaptor.setPlayerHand(this.userId, this.drawCard());
+            console.log(this.drawCard(),this.playerHand)
+          }
         }
       } catch (e) {
         console.log(e);
       }
       this.dealerHand.push(this.drawCard());
-      this.dealerHand.push({ value: 'Hidden', suit: 'Hidden' });
+      this.dealerHand.push({value: 'Hidden', suit: 'Hidden'});
 
       this.currentPlayerIndex = 0; // Start with the first player
       this.startTimer(); // Start the turn timer
@@ -308,7 +309,8 @@ export default {
         if (this.calculateHandValue(this.playerHand) < 21) {
           const drawnCard = this.drawCard();
           if (drawnCard) {
-            this.playerHand.push(drawnCard);
+            await this.accountAdaptor.setPlayerHand(this.userId, this.playerHand)
+            this.playerHand.push();
 
             if (this.calculateHandValue(this.playerHand) > 21) {
               await this.stand();
@@ -323,7 +325,8 @@ export default {
         } else {
           console.error('Lobby ID is missing.');
         }
-        this.switchTurn(); // Switch turn after hit
+        this.switchTurn();
+        this.notificationService.notify("lobby" + this.lobby.id)// Switch turn after hit
       } catch (error) {
         console.error('Error in hit method:', error);
       }

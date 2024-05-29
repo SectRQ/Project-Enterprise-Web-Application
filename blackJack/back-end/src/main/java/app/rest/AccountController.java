@@ -7,6 +7,10 @@ import app.models.ProfileBatuhan;
 import app.repositories.EntityRepository;
 import app.rest.exceptions.PreConditionFailedException;
 import app.rest.exceptions.PreConditionNotFoundException;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.DeserializationContext;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +28,7 @@ import java.nio.file.Paths;
 import java.util.Base64;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/account")
@@ -32,6 +37,9 @@ public class AccountController {
 
     @Autowired
     private EntityRepository<Account> accountEntityRepository;
+
+    @Autowired
+    private ObjectMapper objectMapper;
 
     @PostMapping(path = "makeAccount", produces = "application/json")
     public Account addAccount(@RequestBody Account account) {
@@ -46,7 +54,30 @@ public class AccountController {
         }
 
     }
-    @PostMapping("/calculateHandValue/{id}")
+
+
+    @PostMapping("/setPlayerHand/{id}")
+    public ResponseEntity<Account> setPlayerHand(@PathVariable long id, @RequestBody Set<Card> newPlayerHand) {
+        Account account = accountEntityRepository.findById(id);
+
+        if (account != null) {
+            if (newPlayerHand!= null) {
+                try {
+                    account.setPlayerHand(newPlayerHand);
+                    accountEntityRepository.save(account);
+                    return ResponseEntity.ok().build();
+                } catch (Exception e) {
+                    return ResponseEntity.badRequest().build();
+                }
+            } else {
+                return ResponseEntity.badRequest().build();
+            }
+        } else {
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @PostMapping(path = "/calculateHandValue/{id}")
     private int calculateHandValue(@PathVariable long id) {
         Account account = accountEntityRepository.findById(id);
 
@@ -73,6 +104,7 @@ public class AccountController {
 
         return value;
     }
+
     @GetMapping(path = "/", produces = "application/json")
     public List<Account> getAccounts() {
         return accountEntityRepository.findAll();
@@ -112,8 +144,6 @@ public class AccountController {
     }
 
 
-
-
     // Insert profile image
     @PostMapping(path = "/uploadProfileImage/{id}", produces = "application/json")
     public ResponseEntity<Account> insertProfileImage(@PathVariable Long id, @RequestParam("file") MultipartFile file) {
@@ -140,10 +170,11 @@ public class AccountController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
         }
     }
+
     @PutMapping(path = "/updateDisplayName/{id}", produces = "application/json")
     public ResponseEntity<Account> updateDisplayName(@PathVariable Long id, @RequestBody ObjectNode requestBody) {
 
-    String newDisplayName = requestBody.get("displayName").asText();
+        String newDisplayName = requestBody.get("displayName").asText();
 
         Account account = accountEntityRepository.findById(id);
 
@@ -155,6 +186,7 @@ public class AccountController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
         }
     }
+
     //make for country
     @PutMapping(path = "/updateCountry/{id}", produces = "application/json")
     public ResponseEntity<Account> updateCountry(@PathVariable Long id, @RequestBody ObjectNode requestBody) {
@@ -193,7 +225,6 @@ public class AccountController {
     public ResponseEntity<Account> updateWins(@PathVariable Long id, @RequestBody Map<String, Integer> requestBody) {
 
 
-
         Integer matchesWon = requestBody.get("matchesWon");
         Account account = accountEntityRepository.findById(id);
 
@@ -207,10 +238,11 @@ public class AccountController {
         }
 
     }
+
     @DeleteMapping(path = "/{id}")
-    public ResponseEntity<Account> deleteAccount(@PathVariable Long id){
+    public ResponseEntity<Account> deleteAccount(@PathVariable Long id) {
         Account account = accountEntityRepository.findById(id);
-        if (account != null){
+        if (account != null) {
             accountEntityRepository.deleteByid(id);
             return ResponseEntity.noContent().build();
         }
@@ -220,10 +252,6 @@ public class AccountController {
 
 
 }
-
-
-
-
 
 
 //    private String sanitizeFilename(String filename) {

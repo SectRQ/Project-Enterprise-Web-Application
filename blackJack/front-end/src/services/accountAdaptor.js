@@ -147,7 +147,7 @@ export class accountAdaptor {
 
 
     async updateName(id, displayName, token) {
-        const body = JSON.stringify({displayName: displayName});
+        const body = JSON.stringify({displayName});
         let response = await fetch(`${this.resourcesUrl}/updateDisplayName/${id}`, {
             method: 'PUT',
             headers: {
@@ -167,6 +167,43 @@ export class accountAdaptor {
         } else {
             console.log(response);
             return response;
+        }
+    }
+    async setPlayerHand(id, cardList) {
+        const body = JSON.stringify({playerHand:cardList}); // Send cardList directly as an array
+        let response;
+        try {
+            response = await fetch(`${this.resourcesUrl}/setPlayerHand/${id}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: body,
+            });
+        } catch (networkError) {
+            console.error('Network error:', networkError);
+            return null;
+        }
+
+        if (!response.ok) {
+            console.error('Player hand update failed:', response.status, response.statusText);
+            try {
+                // Attempt to parse error response as JSON
+                const errorData = await response.json();
+                console.error('Error details:', errorData);
+            } catch (jsonError) {
+                // If parsing fails, log the plain text response
+                const textError = await response.text();
+                console.error('Failed to parse response as JSON. Response text:', textError);
+            }
+            return null;
+        }
+
+        try {
+            return await response.json();
+        } catch (error) {
+            console.error('Failed to parse response as JSON:', error);
+            return null;
         }
     }
 
