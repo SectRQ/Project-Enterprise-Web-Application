@@ -309,8 +309,7 @@ export default {
         if (this.calculateHandValue(this.playerHand) < 21) {
           const drawnCard = this.drawCard();
           if (drawnCard) {
-            await this.accountAdaptor.setPlayerHand(this.userId, this.playerHand)
-            this.playerHand.push();
+            this.playerHand.push(drawnCard); // Push the drawn card to playerHand
 
             if (this.calculateHandValue(this.playerHand) > 21) {
               await this.stand();
@@ -326,12 +325,16 @@ export default {
           console.error('Lobby ID is missing.');
         }
         this.switchTurn();
-        this.notificationService.notify("lobby" + this.lobby.id)// Switch turn after hit
+        this.notificationService.notify("lobby" + this.lobby.id) // Switch turn after hit
       } catch (error) {
         console.error('Error in hit method:', error);
       }
     },
     calculateHandValue(hand) {
+      if (!hand) {
+        console.error('Hand is null or undefined.');
+        return 0;
+      }
       let value = 0;
       let numAces = 0;
 
