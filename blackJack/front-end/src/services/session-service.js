@@ -155,6 +155,54 @@ export class SessionService {
         }
     }
 
+    async sendResetLink(email) {
+        const body = JSON.stringify({email: email});
+        let response = await fetch(this.RESOURCES_URL + "/requestPasswordReset", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: body,
+        });
+
+        if (!response.ok) {
+            console.error('Update failed:', response);
+            return null;
+        }
+
+        if (response.ok) {
+            return await response.json();
+        } else {
+            throw new Error('Failed to send reset link')
+        }
+    }
+
+    async updatePassword(activationCode, password, confirmPassword) {
+        const body = JSON.stringify({
+            activationCode: activationCode,
+            password: password,
+            confirmPassword: confirmPassword
+        });
+        let response = await fetch(this.RESOURCES_URL + "/resetPassword", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: body,
+        });
+
+        if (!response.ok) {
+            console.error('Update failed:', response);
+            return null;
+        }
+
+        if (response.ok) {
+            return await response.json();
+        } else {
+            throw new Error('Failed to update password')
+        }
+    }
+
     signOut() {
         console.log("Signing out...");
         this.saveTokenIntoBrowserStorage(null, null);

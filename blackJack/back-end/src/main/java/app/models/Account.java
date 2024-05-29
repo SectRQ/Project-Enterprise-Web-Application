@@ -14,6 +14,7 @@ import java.util.UUID;
 
 @NamedQueries({
         @NamedQuery(name = "find_right_email", query = "SELECT a FROM Account a WHERE a.email = ?1"),
+        @NamedQuery(name = "find_right_code", query = "SELECT b FROM Account b WHERE b.activationCode = ?1"),
 
 })
 @Entity
@@ -22,10 +23,7 @@ public class Account {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
     private Long id;
-
-    private boolean active;
     private String activationCode;
-    private LocalDateTime expiration;
     private String displayName;
     private String email;
     private String hashedPassword;
@@ -38,7 +36,7 @@ public class Account {
     @Column
     private String country;
 
-    @Column(columnDefinition="LONGTEXT")
+    @Column(columnDefinition = "LONGTEXT")
     private String profilePicture;
 
     @Column
@@ -57,6 +55,102 @@ public class Account {
         this.accountCreationDate = LocalDate.now();
     }
 
+
+    @ManyToOne
+    @JsonBackReference
+    private Lobby lobby;
+
+
+    @ManyToMany
+    @JoinTable(
+            name = "account_friends",
+            joinColumns = @JoinColumn(name = "account_id"),
+            inverseJoinColumns = @JoinColumn(name = "friend_id")
+    )
+    @JsonView({ViewClasses.Summary.class})
+    private Set<Account> friends;
+
+    public Account() {
+
+    }
+
+    // constructor for the sign-up
+    public Account(String email, String hashedPassword, String displayName) {
+        this.id = 0L;
+        this.email = email;
+        this.hashedPassword = hashedPassword;
+        this.displayName = displayName;
+        this.activationCode = generateActivationCode();
+    }
+
+    // generate unique line of numbers and letters
+    public String generateActivationCode() {
+        return UUID.randomUUID().toString();
+    }
+
+    public Set<Account> getFriends() {
+        return friends;
+    }
+
+    public void setFriends(Set<Account> friends) {
+        this.friends = friends;
+    }
+
+    public Lobby getLobby() {
+        return lobby;
+    }
+
+    public void setLobby(Lobby lobby) {
+        this.lobby = lobby;
+    }
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public String getDisplayName() {
+        return displayName;
+    }
+
+    public String getActivationCode() {
+        return activationCode;
+    }
+
+    public void setDisplayName(String displayName) {
+        this.displayName = displayName;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getHashedPassword() {
+        return hashedPassword;
+    }
+
+    public void setHashedPassword(String hashedPassword) {
+        this.hashedPassword = hashedPassword;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+
+    public void setActivationCode(String activationCode) {
+        this.activationCode = activationCode;
+    }
     public LocalDate getAccountCreationDate() {
         return accountCreationDate;
     }

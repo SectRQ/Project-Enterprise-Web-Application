@@ -3,26 +3,20 @@ package app.rest;
 import app.APIConfig;
 import app.exceptions.NotAcceptableException;
 import app.models.Account;
-//import app.notifications.emailService;
 import app.repositories.EntityRepository;
 import app.security.JWToken;
 import app.security.SecureHasher;
-import com.fasterxml.jackson.databind.JsonNode;
+import app.services.EmailService;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.dao.DataAccessException;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.util.Base64;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
 
@@ -33,8 +27,8 @@ public class AuthenticationController {
 
     @Autowired
     APIConfig apiConfig;
-//    @Autowired
-//    emailService emailService;
+    @Autowired
+    EmailService emailService;
 
     private static String UPLOADED_FOLDER = "/blackJack/backend/imageStore/";
 
@@ -96,27 +90,59 @@ public class AuthenticationController {
         String hashedPassword = SecureHasher.secureHash("Email-" + email + ":" + password);
 
         Account newAccount = new Account(email, hashedPassword, displayName);
-        newAccount.generateActivationCode();
-        newAccount.setExpiration();
-
-//        String activationLink = "http://localhost:8085/authentication/activate/" + newAccount.getActivationCode();
-//
-//        // Construct email body
-//        String emailBody = "Welcome to our platform! Please click the following link to activate your account: " + activationLink;
-//
-//        // Send email to user
-//        emailService.sendEmail(newAccount.getEmail(), "Account Activation", emailBody);
 
         this.accountEntityRepository.save(newAccount);
         return ResponseEntity.ok(newAccount);
+    }
 
 
+    @PostMapping(path = "/requestPasswordReset")
+    public ResponseEntity<Account> requestPasswordReset(@RequestBody ObjectNode requestBody) {
+        Account authenticatedAccount = null;
+        String email = requestBody.get("email").asText();
+        List<Account> accounts = this.accountEntityRepository.findByQuery("find_right_email", email);
+        for (Account account : accounts) {
+            if (account != null) {
+                String code = account.generateActivationCode();
+                account.setActivationCode(code);
+                this.accountEntityRepository.save(account);
+
+                String resetLinkLocal = "http://localhost:4909/#/passwordResetLink?token=" + code;
+                String emailBody = "To reset your password, click the following link: " + resetLinkLocal;
+                emailService.sendSimpleMessage(account.getEmail(), "Password Reset", emailBody);
+                authenticatedAccount = account;
+            }
+
+        }
+        return ResponseEntity.ok(authenticatedAccount);
+    }
+
+    @PostMapping(path = "/resetPassword")
+    public ResponseEntity<Account> resetPassword(@RequestBody ObjectNode requestBody) {
+        Account authenticatedAccount = null;
+            String code = requestBody.get("activationCode").asText();
+        String password = requestBody.get("password").asText();
+        String confirmPassword = requestBody.get("confirmPassword").asText();
+        if (!password.equals(confirmPassword)) {
+            throw new NotAcceptableException("Passwords do not match!");
+        }
+
+        List<Account> accounts = this.accountEntityRepository.findByQuery("find_right_code", code);
+        for (Account account : accounts) {
+            if (account != null) {
+                String hashedPassword = SecureHasher.secureHash("Email-" + account.getEmail() + ":" + password);
+                account.setHashedPassword(hashedPassword);
+                account.setActivationCode(null);
+                this.accountEntityRepository.save(account);
+                authenticatedAccount = account;
+            }
+        }
+        return ResponseEntity.ok(authenticatedAccount);
     }
 
     /**
-     * @Author Ali
-     *
      * @return
+     * @Author Ali
      */
     @GetMapping(path = "/account/all", produces = "application/json")
     public List<Account> getAccounts() {

@@ -796,7 +796,6 @@ export default {
   .country {
     font-size: 48px;
   }
-
   .info {
     font-size: 48px;
   }
