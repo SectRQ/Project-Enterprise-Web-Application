@@ -66,7 +66,7 @@ import navBar from "@/components/NavBar.vue";
 
 export default {
   components: {navBar},
-  inject: ['sessionService'],
+  inject: ['sessionService','notificationService'],
   name: "StatsProfile",
   data() {
     return {
