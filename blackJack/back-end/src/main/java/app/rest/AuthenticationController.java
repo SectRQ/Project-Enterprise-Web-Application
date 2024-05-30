@@ -56,7 +56,7 @@ public class AuthenticationController {
         }
 
         if (authenticatedAccount != null) {
-            JWToken jwToken = new JWToken(authenticatedAccount.getDisplayName(), authenticatedAccount.getId(), authenticatedAccount.getRole());
+            JWToken jwToken = new JWToken(authenticatedAccount.getDisplayName(), authenticatedAccount.getId());
             String tokenString = jwToken.encode(
                     apiConfig.getIssuer(),
                     apiConfig.getPassphrase(),

@@ -24,8 +24,14 @@ public class Account {
     private String displayName;
     private String email;
     private String hashedPassword;
-    private String role;
+
+    private boolean claimedThousand = false;
+    private boolean claimedTwoThousand = false;
+
     private static Random randomizer = new Random();
+
+    @Column
+    private int streak = 0;
 
     @Column
     private LocalDate accountCreationDate;
@@ -117,6 +123,21 @@ public class Account {
     public String getDisplayName() {
         return displayName;
     }
+    public boolean isClaimedThousand() {
+        return claimedThousand;
+    }
+
+    public void setClaimedThousand(boolean claimedThousand) {
+        this.claimedThousand = claimedThousand;
+    }
+
+    public boolean isClaimedTwoThousand() {
+        return claimedTwoThousand;
+    }
+
+    public void setClaimedTwoThousand(boolean claimedTwoThousand) {
+        this.claimedTwoThousand = claimedTwoThousand;
+    }
 
     public String getActivationCode() {
         return activationCode;
@@ -140,14 +161,6 @@ public class Account {
 
     public void setHashedPassword(String hashedPassword) {
         this.hashedPassword = hashedPassword;
-    }
-
-    public String getRole() {
-        return role;
-    }
-
-    public void setRole(String role) {
-        this.role = role;
     }
 
     public void setActivationCode(String activationCode) {
@@ -186,6 +199,14 @@ public class Account {
         this.matchesWon = matchesWon;
     }
 
+    public int getStreak() {
+        return streak;
+    }
+
+    public void setStreak(int streak) {
+        this.streak = streak;
+    }
+
     public double getCredits() {
         return credits;
     }
@@ -201,14 +222,6 @@ public class Account {
 
     public void setTotalGamesPlayed(int totalGamesPlayed) {
         this.totalGamesPlayed = totalGamesPlayed;
-    }
-
-    // constructor for the login
-    public Account(Long id, String email, String hashedPassword, String role) {
-        this.id = id;
-        this.email = email;
-        this.hashedPassword = hashedPassword;
-        this.role = role;
     }
 
 

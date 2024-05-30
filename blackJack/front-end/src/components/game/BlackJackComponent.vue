@@ -120,12 +120,16 @@ export default {
       playerCredits: 0,
       deck: [],
       userId: null,
-      matchesWon: 0
+      matchesWon: 0,
+
+      // streak variabele en win boolean - added
+      streak: 0,
+      won: false
     }
   },
 
   mounted() {
-    this.fetchUserProfile();
+    this.fetchUserProfilee();
 
   },
   created() {
@@ -147,18 +151,8 @@ export default {
       }
     },
 
-    updateCredits (){
-      this.accountAdaptor.updateCredits(this.userId, this.playerCredits)
-    },
 
-    updateWins() {
-      this.matchesWon++;
-      this.accountAdaptor.updateWins(this.userId, this.matchesWon)
-    },
-
-
-
-    async fetchUserProfile(){
+    async fetchUserProfilee(){
       const accountInfoString = sessionStorage.getItem('token_ACC');
 
       // Parse the JSON string into a JavaScript object to use the info
@@ -171,8 +165,29 @@ export default {
       this.playerCredits = account.credits
       this.matchesWon = account.matchesWon
 
+      // fetch de streak van de bijbehorende account - added
+      this.streak = account.streak
     },
 
+    async updateWins() {
+      this.matchesWon++;
+      await this.accountAdaptor.updateWins(this.userId, this.matchesWon);
+    },
+
+    // als "won" true is dan streak +1, als "won" false is dan streak reset - added
+    async updateTheStreak() {
+      if (this.won) {
+        this.streak++;
+      } else {
+        this.streak = 0;
+      }
+      // update streak request sturen naar backend na elke potje
+      await this.accountAdaptor.updateStreak(this.userId, this.streak);
+    },
+
+    async updateCredits() {
+      await this.accountAdaptor.updateCredits(this.userId, this.playerCredits);
+    },
 
 
 
@@ -259,43 +274,66 @@ export default {
       return value;
     },
 
-    determineWinner() {
+    async determineWinner() {
       const playerValue = this.calculateHandValue(this.playerHand);
       const dealerValue = this.calculateHandValue(this.dealerHand);
 
+      // als de streak >= 5 dan reset de streak - added
+      if (this.streak >= 5) {
+        this.streak = 0;
+
+        // zet de claimed credits naar false (want nieuwe streak = niks geclaimed in shop) - added
+        this.claimedThousand = false;
+        this.claimedTwoThousand = false;
+        await this.accountAdaptor.updateClaimed(this.userId, this.claimedThousand, this.claimedTwoThousand);
+        await this.accountAdaptor.updateStreak(this.userId, this.streak)
+      }
+
       if (playerValue > 21) {
         this.result = 'Player Busts! Dealer wins.';
-        this.updateCredits()
+        // als dealer wint dan word "won" false, en await voor UpdateStreak, credits en wins
+        this.won = false
+        await this.updateCredits()
+        await this.updateTheStreak()
 
       } else if (dealerValue > 21) {
         this.result = 'Dealer Busts! Player wins.';
         this.playerCredits += this.currentBet * 2;
-        this.updateCredits()
+        await this.updateCredits()
 
-        this.updateWins()
+        await this.updateWins()
+        this.won = true
+        await this.updateTheStreak()
 
       } else if (playerValue === 21 && this.playerHand.length === 2) { // Check for blackjack
         this.result = 'Blackjack! Player wins!';
         this.playerCredits += this.currentBet * 2.5; // Blackjack pays 3:2
-        this.updateCredits()
+        await this.updateCredits()
 
-        this.updateWins()
+        await this.updateWins()
+        this.won = true
+        await this.updateTheStreak()
+
       } else if (playerValue === dealerValue) {
         this.result = 'It\'s a tie!';
         this.playerCredits += this.currentBet;
-        this.updateCredits()
+        await this.updateCredits()
       } else if (playerValue > dealerValue) {
         this.result = 'Player wins!';
         this.playerCredits += this.currentBet * 2;
-        this.updateCredits()
+        await this.updateCredits()
 
-        this.updateWins()
+        await this.updateWins()
+        this.won = true
+        await this.updateTheStreak()
+
       } else {
         this.result = 'Dealer wins!';
-        this.updateCredits()
+        await this.updateCredits()
+        this.won = false
+        await this.updateTheStreak()
 
       }
-
       this.gameOver = true;
     },
     playAgain() {

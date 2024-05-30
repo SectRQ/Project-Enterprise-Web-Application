@@ -77,6 +77,24 @@ export class accountAdaptor {
 
         return await response.json();
     }
+    async updateStreak(id, streak) {
+        const body = JSON.stringify({streak: streak});
+
+        let response = await fetch(this.resourcesUrl + "/updateStreak/" + id, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: body,
+        });
+
+        if (!response.ok) {
+            console.error('Update failed session service:', response);
+            return null;
+        }
+
+        return await response.json();
+    }
 
 
     async asyncSave(lobby) {
@@ -139,11 +157,21 @@ export class accountAdaptor {
             throw e; // Make sure to rethrow the error
         }
     }
+    async updateClaimed(id, claimedThousand, claimedTwoThousand) {
+        const body = JSON.stringify({claimedThousand: claimedThousand, claimedTwoThousand: claimedTwoThousand});
+        let response = await fetch(this.resourcesUrl + "/updateClaimedChips/" + id, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: body,
+        });
 
-
-
-
-
+        if (!response.ok) {
+            console.error('Update failed session service:', response);
+            return null;
+        }
+    }
 
 
     async updateName(id, displayName, token) {

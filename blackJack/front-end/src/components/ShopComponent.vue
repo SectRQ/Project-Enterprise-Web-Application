@@ -2,12 +2,19 @@
   <div class="container">
     <img class="text-border" src="../assets/small_border.png" alt="border">
     <pre class="total-text">Total:        <span class="total-credits">{{ this.totalCreditsBefore }}</span><span v-if="chipClicked" class="total-credits"><i class="bi bi-arrow-right-short"></i>{{ this.totalCredits }}</span></pre>
-    <img class="outline" src="../assets/outline_shop.png" alt="shop">
+    <img class="outline" src="../assets/outline_shop_2.png" alt="shop">
     <div class="btn-chip-container">
       <div class="chips">
-        <img @click="addTwoHundred()" class="fifty" src="../assets/200.png" alt="shop">
-        <img @click="addThousand()" class="five_hundred" src="../assets/1000_new.png" alt="shop">
-        <img @click="addTwoThousand()" class="thousand" src="../assets/2000.png" alt="shop">
+        <span class="time">{{formattedTime}} {{this.streak}}</span>
+        <img v-if="timerCount === 0" @click="addTwoHundred()" class="two-hundred" id="twoHundred" src="../assets/200.png" alt="shop">
+        <img v-else class="two-hundred-off" id="twoHundred" src="../assets/200.png" alt="shop">
+
+        <img v-if="this.streak >= 3 && !this.claimedThousand" @click="addThousand()" class="thousand" src="../assets/1000_new.png" alt="shop">
+        <img v-else class="thousand-off" src="../assets/1000_new.png" alt="shop">
+
+        <img v-if="this.streak === 5 && !this.claimedTwoThousand" @click="addTwoThousand()" class="two-thousand" src="../assets/2000.png" alt="shop">
+        <img v-else class="two-thousand-off" src="../assets/2000.png" alt="shop">
+
       </div>
       <div class="buttons">
         <button v-if="chipClicked" @click="saveCredits()" class="btn btn-primary rounded-circle">save</button>
@@ -29,34 +36,59 @@ export default {
       totalCredits: 0,
       totalCreditsBefore: 0,
       userId: 0,
-      chipClicked: false
+      chipClicked: false,
+      timerCount: 60,
+      streak: 0,
+      claimedThousand: null,
+      claimedTwoThousand: null,
     }
   },
   created() {
-    this.fetchCredits()
+    this.countDownTimer();
+    this.fetchCredits();
+    this.timerCount = localStorage.getItem('timerCount') ? parseInt(localStorage.getItem('timerCount')) : 15;
+
   },
   methods: {
     async fetchCredits() {
-      const currentAccountInJson = sessionStorage.getItem("token_ACC")
-      const currentAccount = JSON.parse(currentAccountInJson)
-      this.userId = currentAccount.id
-      const fetchedAccount = await this.accountAdaptor.asyncFindById(this.userId)
+      const currentAccountInJson = sessionStorage.getItem("token_ACC");
+      const currentAccount = JSON.parse(currentAccountInJson);
 
-      this.totalCredits = fetchedAccount.credits
-      this.totalCreditsBefore = fetchedAccount.credits
+      this.userId = currentAccount.id;
+      const fetchedAccount = await this.accountAdaptor.asyncFindById(this.userId);
+
+      this.totalCredits = fetchedAccount.credits;
+      this.totalCreditsBefore = fetchedAccount.credits;
+      this.streak = fetchedAccount.streak;
+      this.claimedThousand = fetchedAccount.claimedThousand;
+      this.claimedTwoThousand = fetchedAccount.claimedTwoThousand;
     },
+
+    // Claim 200 after timer runs out
     addTwoHundred() {
       this.totalCredits = this.totalCredits + 200
       this.chipClicked = true
     },
-    addThousand() {
-      this.totalCredits = this.totalCredits + 1000
-      this.chipClicked = true
 
+    // Claim 1000 after a streak of three
+    async addThousand() {
+      if (this.streak >= 3 && !this.claimedThousand){
+        this.totalCredits = this.totalCredits + 1000
+        this.chipClicked = true
+        this.claimedThousand = true;
+        await this.accountAdaptor.updateClaimed(this.userId, this.claimedThousand, this.claimedTwoThousand)
+      }
     },
-    addTwoThousand() {
-      this.totalCredits = this.totalCredits + 2000
-      this.chipClicked = true
+
+    // Claim 2000 after a streak of five
+    async addTwoThousand() {
+     if (this.streak === 5 && !this.claimedTwoThousand){
+       this.totalCredits = this.totalCredits + 2000
+       this.chipClicked = true
+       this.claimedTwoThousand = true
+       await this.accountAdaptor.updateClaimed(this.userId, this.claimedThousand, this.claimedTwoThousand)
+
+     }
     },
     saveCredits() {
       this.totalCreditsBefore = this.totalCredits
@@ -65,6 +97,38 @@ export default {
     },
     cancelCredits(){
       this.chipClicked = false
+    },
+
+    // Methode telt af van de timerCount variabele en slaat de timerCount op in localStorage
+    countDownTimer(){
+      if (this.timerCount > 0){
+        setTimeout(()=>{
+          this.timerCount -= 1
+          localStorage.setItem('timerCount', this.timerCount);
+          this.countDownTimer()
+        }, 1000)
+      } else{
+        localStorage.removeItem('timerCount');
+      }
+    },
+  },
+  // Formatteer de secondes naar minuten formaat
+  computed: {
+    formattedTime() {
+      const minutes = Math.floor(this.timerCount / 60);
+      const remainingSeconds = this.timerCount % 60;
+      return `${String(minutes).padStart(2, '0')}:${String(remainingSeconds).padStart(2, '0')}`;
+    }
+  },
+
+  // houd in de gaten of er 200 credits worden geclaimd wanneer de timer op 0 is, en reset deze
+  watch: {
+    totalCredits(newCredits, oldCredits) {
+      if (newCredits - oldCredits === 200 && this.timerCount === 0) {
+        this.timerCount = 60
+        this.countDownTimer()
+        // start timer again
+      }
     }
   }
 }
@@ -79,10 +143,15 @@ export default {
 
 .total-text {
   position: absolute;
-  top: 35%;
+  top: 320px;
   left: 6%;
-  font-size: 1.6em;
+  font-size: 1.5em;
   font-family: 'Playfair Display', serif;
+}
+.text-border {
+  width: 20%;
+  margin-bottom: -50%;
+  margin-left: 3%;
 }
 
 .total-credits {
@@ -96,13 +165,15 @@ img {
 
 .outline {
   margin-left: 3%;
-  margin-top: -6%;
 }
 .btn-chip-container{
   display: flex;
   flex-direction: column;
   align-items: center;
 
+}
+.time{
+  position: fixed;
 }
 .chips {
   display: flex;
@@ -112,7 +183,7 @@ img {
   left: 13%;
 }
 .buttons{
-  margin-top: -5%;
+  margin-top: -6%;
   margin-left: 10%;
 }
 button{
@@ -121,29 +192,37 @@ button{
   margin: 5px;
 }
 
-.fifty:hover, .five_hundred:hover, .thousand:hover {
+.two-hundred:hover, .thousand:hover, .two-thousand:hover{
   cursor: pointer;
   transform: translateY(-30px);
   transition: transform 0.3s ease-in-out;
 
 }
 
-.fifty {
+.two-hundred-off {
+  padding: 10px 30px;
+  opacity: 0.5;
+}
+.two-hundred{
   padding: 10px 30px;
 }
 
-.five_hundred {
+.thousand-off{
+  padding: 10px 30px;
+  opacity: 0.5;
+}
+.thousand{
   padding: 10px 30px;
 }
 
-.thousand {
+.two-thousand-off{
   padding: 10px 30px;
-}
+  opacity: 0.5;
 
-.text-border {
-  width: 20%;
-  margin-bottom: -50%;
-  margin-left: 3%;
+}
+.two-thousand{
+  padding: 10px 30px;
+
 }
 
 </style>

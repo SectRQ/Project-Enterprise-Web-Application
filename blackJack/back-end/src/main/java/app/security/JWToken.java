@@ -10,17 +10,14 @@ import java.util.Date;
 public class JWToken {
     private static final String JWT_CALLNAME_CLAIM = "sub";
     private static final String JWT_USERID_CLAIM = "id";
-    private static final String JWT_ROLE_CLAIM = "role";
     public static final String JWT_ATTRIBUTE_NAME = "tokenInfo";
 
     private final String callName;
     private final Long userid;
-    private final String role;
 
-    public JWToken(String callName, Long userId, String role) {
+    public JWToken(String callName, Long userId) {
         this.callName = callName;
         this.userid = userId;
-        this.role = role;
     }
 
     public String encode(String issuer, String passphrase, int expiration) {
@@ -29,7 +26,6 @@ public class JWToken {
         return Jwts.builder()
                 .claim(JWT_CALLNAME_CLAIM, this.callName)
                 .claim(JWT_USERID_CLAIM, this.userid)
-                .claim(JWT_ROLE_CLAIM, this.role)
                 .setIssuer(issuer)
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + expiration * 1000L))
@@ -47,8 +43,8 @@ public class JWToken {
 
         return new JWToken(
                 claims.get(JWT_CALLNAME_CLAIM).toString(),
-                Long.valueOf(claims.get(JWT_USERID_CLAIM).toString()),
-                claims.get(JWT_ROLE_CLAIM).toString()
+                Long.valueOf(claims.get(JWT_USERID_CLAIM).toString())
+
         );
     }
 

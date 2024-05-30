@@ -238,6 +238,23 @@ public class AccountController {
         }
 
     }
+    @PostMapping(path = "/updateStreak/{id}")
+    public ResponseEntity<Account> updateStreak(@PathVariable Long id, @RequestBody Map<String, Integer> requestBody) {
+
+
+        Integer streak = requestBody.get("streak");
+        Account account = accountEntityRepository.findById(id);
+
+
+        if (account != null) {
+            account.setStreak(streak);
+            accountEntityRepository.save(account);
+            return ResponseEntity.ok(account);
+        } else {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
+        }
+
+    }
 
     @DeleteMapping(path = "/{id}")
     public ResponseEntity<Account> deleteAccount(@PathVariable Long id) {
@@ -247,6 +264,26 @@ public class AccountController {
             return ResponseEntity.noContent().build();
         }
         throw new PreConditionNotFoundException("sorry but account with id:" + id + "is not found");
+
+    }
+    @PostMapping(path = "/updateClaimedChips/{id}")
+    public ResponseEntity<Account> updateClaimedChips(@PathVariable Long id, @RequestBody Map<String, Boolean> requestBody) {
+
+
+        boolean claimedThousand = requestBody.get("claimedThousand");
+        boolean claimedTwoThousand = requestBody.get("claimedTwoThousand");
+
+        Account account = this.accountEntityRepository.findById(id);
+
+
+        if (account != null) {
+            account.setClaimedThousand(claimedThousand);
+            account.setClaimedTwoThousand(claimedTwoThousand);
+            this.accountEntityRepository.save(account);
+            return ResponseEntity.ok(account);
+        } else {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
+        }
 
     }
 

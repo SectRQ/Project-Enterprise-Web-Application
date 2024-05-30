@@ -16,6 +16,8 @@ import StatsProfile from "@/components/profile/StatsProfile.vue";
 import shopComponent from "@/components/ShopComponent";
 import statisticsComponent from "@/components/StatisticsComponent.vue";
 import blackJackComponentMultiplayer from "@/components/game/BlackJackComponentMultiplayer.vue";
+import passwordResetComponent from "@/components/PasswordResetComponent";
+import ResetLinkComponent from "@/components/ResetLinkComponent";
 
 
 const routes = [
@@ -35,7 +37,10 @@ const routes = [
     {name: 'rules', path: '/rules', component: rules},
     {name: 'StatsProfile', path: '/statsProfile/:id', component: StatsProfile},
     {name: 'shop', path: '/shop', component: shopComponent},
-    {name: 'blackJackComponentMultiplayer',path: '/multiplayer',component: blackJackComponentMultiplayer}
+    {name: 'blackJackComponentMultiplayer',path: '/multiplayer',component: blackJackComponentMultiplayer},
+    {name: 'password-reset', path: '/passwordReset', component: passwordResetComponent},
+    {name: 'password-reset-link', path: '/passwordResetLink', component: ResetLinkComponent}
+
 
 ];
 
