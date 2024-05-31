@@ -132,14 +132,15 @@ export class NotificationAdaptor {
         console.log(`Disconnected from ${this.socketUrl}`);
         this.socket = null;
     }
-    async sendFriendRequest(toUsername) {
+    async sendFriendRequest(fromUsername, toUsername) {
         if (this.socket && this.socket.readyState === WebSocket.OPEN) {
             let friendRequest = {
                 action: "friendRequest",
+                from: fromUsername,
                 to: toUsername
             };
             await this.socket.asyncSend(JSON.stringify(friendRequest));
-            console.log('WebSocket friend request sent to:', toUsername);
+            console.log('WebSocket friend request sent from:', fromUsername, ' to:', toUsername);
         } else {
             console.error('WebSocket is not connected or not open.');
         }

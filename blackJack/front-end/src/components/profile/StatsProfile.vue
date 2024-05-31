@@ -77,7 +77,6 @@ export default {
   data() {
     return {
       userId: this.$route.params.id,
-      authenticatedUser: null,
       email: null,
       displayName: null,
       matchesWon: 0,
@@ -102,17 +101,21 @@ export default {
     this.setAccount()
    },
   methods: {
-   async friendRequest() {
+    async friendRequest() {
       console.log("friendRequest function is called");
       if(this.authenticatedUser) {
         console.log("Authenticated user exists: ", this.authenticatedUser);
-      await  this.notificationService.sendFriendRequest(this.authenticatedUser.id)
-       await this.accountAdaptor.addFriend(this.authenticatedUser.id, this.userId);
-        console.log("Friend request is sent for user id: ", this.authenticatedUser.id);
+        let fromUserId = this.authenticatedUser.id; // ID of the authenticated user
+        let ToUserId = this.userId; // ID of the user being viewed
+        console.log('fromUserId:', fromUserId);
+        console.log('ToUserId:', ToUserId);
+        await this.notificationService.sendFriendRequest(fromUserId, ToUserId);
+        console.log("Friend request is sent for user id: ", ToUserId);
       } else {
         console.log("No authenticated user found");
       }
     },
+
     triggerFileInput() {
       this.$refs.fileInput.click();
     },
