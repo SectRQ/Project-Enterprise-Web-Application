@@ -143,7 +143,6 @@ public class AccountController {
         return ResponseEntity.ok().body(account);
     }
 
-
     // Insert profile image
     @PostMapping(path = "/uploadProfileImage/{id}", produces = "application/json")
     public ResponseEntity<Account> insertProfileImage(@PathVariable Long id, @RequestParam("file") MultipartFile file) {
@@ -285,6 +284,26 @@ public class AccountController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
         }
 
+    }
+
+    @PostMapping("/{accountId}/addFriend/{friendId}")
+    public ResponseEntity<Account> addFriend(@PathVariable Long accountId, @PathVariable Long friendId) {
+        // Retrieve the accounts from the repository
+        Account account = accountEntityRepository.findById(accountId);
+        Account friend = accountEntityRepository.findById(friendId);
+
+        if (account != null && friend != null) {
+            // Add the friend to the account's list of friends
+            account.getFriends().add(friend);
+
+            // Update the account in the repository
+            accountEntityRepository.save(account);
+
+            return ResponseEntity.ok(account);
+        } else {
+            // Account or friend not found
+            return ResponseEntity.notFound().build();
+        }
     }
 
 

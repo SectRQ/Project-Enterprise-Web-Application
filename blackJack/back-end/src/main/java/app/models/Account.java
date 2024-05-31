@@ -76,6 +76,13 @@ public class Account {
     @JsonView({ViewClasses.Summary.class})
     private Set<Account> friends;
 
+
+
+    public void addFriend(Account friend) {
+        this.friends.add(friend);
+        friend.getFriends().add(this);
+    }
+
     public Account() {
 
     }

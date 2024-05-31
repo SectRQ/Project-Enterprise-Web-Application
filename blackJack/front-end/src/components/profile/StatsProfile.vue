@@ -8,9 +8,14 @@
       <!--      <input type="file" @change="onFileChange" ref="fileInput" style="display: none">-->
 
     </div>
+<!--Friend request add    -->
+
     <div class="profile-container">
       <div class="profile-header">
+        <div class="Friend-request">
+          <img src="../../assets/add_friend.png" class="add-friend-btn" @click="friendRequest">
 
+        </div>
       </div>
       <div class="profile-information">
         <h2 class="username">
@@ -66,7 +71,8 @@ import navBar from "@/components/NavBar.vue";
 
 export default {
   components: {navBar},
-  inject: ['sessionService','notificationService'],
+
+  inject: ['sessionService','notificationService','accountAdaptor' ],
   name: "StatsProfile",
   data() {
     return {
@@ -96,21 +102,22 @@ export default {
     this.setAccount()
    },
   methods: {
-    friendRequest() {
-      this.notificationService.notify("invite-" + this.userId)
+   async friendRequest() {
+      console.log("friendRequest function is called");
+      if(this.authenticatedUser) {
+        console.log("Authenticated user exists: ", this.authenticatedUser);
+      await  this.notificationService.sendFriendRequest(this.authenticatedUser.id)
+       await this.accountAdaptor.addFriend(this.authenticatedUser.id, this.userId);
+        console.log("Friend request is sent for user id: ", this.authenticatedUser.id);
+      } else {
+        console.log("No authenticated user found");
+      }
     },
     triggerFileInput() {
       this.$refs.fileInput.click();
     },
     async fetchUserProfile() {
       try {
-        // const accountInfoString = sessionStorage.getItem('token_ACC');
-
-        // Parse the JSON string into a JavaScript object to use the info
-        // const accountInfo = JSON.parse(accountInfoString);
-
-        // const account = await this.ProfileBatuhanAdaptor.asyncFindById(this.userId);
-
         const account = await this.sessionService.fetchUserProfile(this.userId);
 
         // Access the id property of the account information object
@@ -148,36 +155,17 @@ export default {
       return `data:image/png;base64,${this.profilePicture}`;
     }
   }
-
-
-
-  // onFileChange(e) {
-  //   const file = e.target.files[0];
-  //   this.profilePicture = URL.createObjectURL(file);
-  // },
-
-
-  // async updateEmail() {
-  //   try {
-  //     const response = await axios.put(`http://localhost:8085/authentication/updateEmail/${this.userId}`, {
-  //       email: this.newEmail
-  //     });
-  //
-  //     // Update the email in the frontend
-  //     this.email = this.newEmail;
-  //
-  //     // Clear the newEmail field
-  //     this.newEmail = '';
-  //   } catch (error) {
-  //     console.error('Error updating email:', error);
-  //   }
-  // }
-
 }
 </script>
 
 
 <style scoped>
+.add-friend-btn {
+  width: 20%;
+  height: 30%;
+  margin-left: 10%;
+margin-bottom: 10%;
+}
 
 .selected {
   width: 27em;
@@ -213,7 +201,7 @@ export default {
   font-size: 25px;
   color: white;
   margin-left: 25em;
-  margin-top: 14em;
+  margin-top: 4em;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
 }
@@ -283,7 +271,7 @@ export default {
 @media screen and (min-width: 1600px) {
   .profile-information {
     margin-left: 15em;
-    margin-top: 22em;
+    margin-top: 8em;
     grid-gap: 20px;
     grid-template-columns: repeat(2, 1fr);
   }
@@ -317,7 +305,7 @@ export default {
 @media screen and (max-width: 1400px) {
   .profile-information {
     margin-left: 15em;
-    margin-top: 25em;
+    margin-top: 10em;
     grid-gap: 20px;
     grid-template-columns: repeat(2, 1fr);
   }
