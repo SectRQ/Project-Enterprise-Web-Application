@@ -117,17 +117,22 @@ public class AccountController {
         Account account = accountEntityRepository.findById(accountId);
         Account friend = accountEntityRepository.findById(friendId);
 
-        if (account != null) {
+        if (account != null && friend != null) {
 
-            // Add the account to the friend list of the lobby
-            account.getFriends().add(friend);
+            if (account.getFriends().contains(friend)) {
+                return null;
+            } else {
+                // Add the account to the friend list of the lobby
+                account.getFriends().add(friend);
+                friend.getFriends().add(account);
 
-            // Update the lobby in the repository
-            accountEntityRepository.save(account);
+                // Save both friend and account in DB
+                accountEntityRepository.save(account);
+                accountEntityRepository.save(friend);
 
-            return ResponseEntity.ok(account);
+                return ResponseEntity.ok(account);
+            }
         } else {
-            // Lobby not found
             return ResponseEntity.notFound().build();
         }
     }
