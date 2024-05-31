@@ -175,6 +175,7 @@ public class AccountController {
         }
     }
 
+
     @PutMapping(path = "/updateDisplayName/{id}", produces = "application/json")
     public ResponseEntity<Account> updateDisplayName(@PathVariable Long id, @RequestBody ObjectNode requestBody) {
 
