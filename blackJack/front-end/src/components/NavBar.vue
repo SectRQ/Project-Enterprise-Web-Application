@@ -28,6 +28,11 @@
             </router-link>
           </li>
           <li>
+            <router-link to="/rules">
+              <i :class="{ 'bi bi-question-circle': true, active: $route.path === '/rules' }"></i>
+            </router-link>
+          </li>
+          <li>
             <router-link to="/shop">
               <i :class="{ 'bi bi-shop': true, active: $route.path === '/shop' }"></i>
             </router-link>

@@ -112,6 +112,7 @@ export class NotificationAdaptor {
         let handlers = this.handlersByTopic.get(topic.toString());
         if (handlers != null) {
             for (let handlerCB of handlers) {
+
                 handlerCB(topic);
             }
         } else {
