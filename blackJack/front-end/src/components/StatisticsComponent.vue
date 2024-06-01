@@ -204,7 +204,6 @@ export default {
 }
 
 
-
 .flag {
   width: 70%;
   height: 30%;
@@ -245,10 +244,12 @@ export default {
   font-weight: bold;
   text-shadow: 2px 2px 4px #000000;
 }
+
 .flag {
   display: flex;
   flex-direction: column;
 }
+
 .test {
   display: flex;
   justify-content: center;
