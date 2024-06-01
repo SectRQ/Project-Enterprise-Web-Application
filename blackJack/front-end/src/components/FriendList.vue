@@ -10,30 +10,13 @@
   </div>
   <div class="card mb-3" v-for="friend in filteredFriends" :key="friend.id">
     <div class="row g-0 cardInfo">
-      <div class="col">
-        <!--        <div class="testAndImage">-->
-        <!--          <div class="test">{{ statistic.rank }}</div>-->
-        <!--          <img :src="statistic.profilePicture" class="img-fluid profileImg" alt="...">-->
-        <!--        </div>-->
-      </div>
       <div class="col-md-8">
-        <div class="bodyAndFlag">
-          <div class="card-body">
             <p class="card-text name">Display name: {{ friend.displayName }}</p>
             <hr class="line">
-            <div class="stats">
-              <p class="card-text wins">friends {{ 5 }}</p>
-              <p class="card-text credits">Role: {{ friend.role }}$</p>
-            </div>
           </div>
-          <!--          <div class="flag">-->
-          <!--            <p class="nameCountry">Country:</p>-->
-          <!--            <img :src="statistic.flag" class="flag" alt="">-->
-          <!--          </div>-->
         </div>
       </div>
-    </div>
-  </div>
+
 
   <div class="buttonGroep">
     <button class="previous" @click="prevPage">Previous</button>
@@ -55,8 +38,7 @@ export default {
       currentAccount: null,
       currentPage: 1,
       perPage: 10,
-    }
-        ;
+    };
   },
   async created() {
     const accountInfoString = sessionStorage.getItem('token_ACC');
@@ -95,6 +77,13 @@ export default {
 };
 </script>
 <style scoped>
+.name{
+ padding-top: 10px;
+  padding-bottom: 10px;
+  padding-right: 200px;
+  width: 22em;
+  margin-left: 140px;
+}
 .buttonGroep {
   display: flex;
   justify-content: center;
@@ -135,31 +124,6 @@ export default {
   color: white;
 }
 
-.filterInhoud {
-  margin-left: 65%;
-  margin-top: 30%;
-  margin-right: 10%;
-  font-size: 35px;
-  text-align: center;
-}
-
-.filter {
-  float: right;
-  margin-top: 3%;
-  margin-left: 10%;
-  margin-right: 10%;
-}
-
-.select {
-  background-color: #f8f9fa;
-  border-color: #f8f9fa;
-  color: black;
-  font-weight: bold;
-  border-radius: 100px;
-  width: 13rem;
-  height: 3rem;
-}
-
 .inputContainer {
   width: 30%;
   height: 30%;
@@ -169,21 +133,6 @@ export default {
 
 .input-group {
   height: 50px;
-}
-
-#button {
-  color: white;
-  background-color: green;
-  border-color: blue;
-}
-
-.flag {
-  width: 70%;
-  height: 30%;
-  margin-bottom: 2%;
-  margin-top: 3%;
-  margin-left: 2%;
-  border-radius: 15px;
 }
 
 .bodyAndFlag {
@@ -198,59 +147,21 @@ export default {
 }
 .card {
   background-image: url('../assets/achtergrond.jpg');
-  margin-top: 2%;
-  margin-left: 20%;
-  width: 60%;
+  width: 40%;
   height: 50%;
+  margin-top: 5em;
+  margin-left: 30%;
+  display: flex;
   border-radius: 25px;
   box-shadow: 2px 2px 4px #000000;
   border-style: solid;
   border-color: black;
   border-width: 3px;
   transition: transform 0.8s ease-in-out;
-
 }
 
 .card:hover {
   transform: scale(1.009);
-}
-
-.nameCountry {
-  color: white;
-  font-size: 1.5em;
-  margin-left: 15%;
-  font-weight: bold;
-  text-shadow: 2px 2px 4px #000000;
-}
-
-.test {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 20%;
-  height: 10%;
-  border-radius: 25px;
-  background-color: limegreen;
-  color: white;
-  padding: 5%;
-  margin-top: 5%;
-  margin-left: 5%;
-  font-size: 1.5em;
-  font-weight: bold;
-}
-
-.testAndImage {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.profileImg {
-  width: 50%;
-  margin-left: 1%;
-  margin-right: 8%;
-  margin-top: 3%;
-  border-radius: 25px;
 }
 
 .name {
@@ -261,22 +172,6 @@ export default {
   text-shadow: 2px 2px 4px #000000;
 }
 
-.wins {
-  color: white;
-  font-size: 1.5em;
-  margin-top: 1%;
-  font-weight: bold;
-  text-shadow: 2px 2px 4px #000000;
-}
-
-.credits {
-  font-size: 1.5em;
-  margin-top: 1%;
-  font-weight: bold;
-  color: white;
-  text-shadow: 2px 2px 4px #000000;
-}
-
 .line {
   width: 97%;
   border-top: 2px solid white;
@@ -284,26 +179,40 @@ export default {
   box-shadow: 2px 2px 4px ghostwhite;
 }
 
-.stats {
-  display: flex;
-  gap: 10%;
-}
-
 .card-body {
   margin-left: 2%;
   width: 140%;
 }
 
-.img-fluid {
-  width: 48%;
-  height: 40%;
-  justify-content: center;
-}
-
 @media (max-width: 530px) {
   .card {
-    margin-left: 28%;
+    width: 75%;
+    margin-left: 13%;
   }
+  .buttonGroep{
+    margin-right: 200px;
+  }
+  .name {
+    font-size: 52px;
+    margin-left: 100px;
+  }
+  .buttonGroep {
+    margin-top: 30%;
+
+  }
+}
+@media (max-width: 390px) {
+  .card {
+    width: 85%;
+    margin-left: 8%;
+  }
+  .buttonGroep{
+    margin-right: 140px;
+  }
+  .name {
+    font-size: 82px;
+    margin-left: 140px;
+    }
 }
 
 @media (max-width: 760px) {
@@ -319,83 +228,50 @@ export default {
 
 
 @media (max-width: 930px) {
-  .nameCountry {
-    margin-right: 100px;
-  }
-
-
-  .test {
-    margin-left: 5%;
-  }
-
-  .credits {
-    margin-left: 5%;
-  }
-
   .line {
     width: 97%;
-  }
-
-  .flag {
-    width: 50%;
-  }
-
-  .nameCountry {
-    margin-left: 5%;
-  }
-
-  .stats {
-    margin-left: 5%;
-  }
-
-  .nameCountry {
-    font-size: 12px;
-    width: 50%;
   }
 
   .name {
     margin-left: 5%;
   }
-
-  .wins {
-    margin-left: 5%;
-  }
-
-  .profileImg {
-    width: 50%;
-    margin-left: 5%;
-  }
-
-
-}
-
-@media (max-width: 848px) {
-  .flag {
-    width: 40%;
-    height: 30%;
-    margin-bottom: 2%;
-    margin-left: 2%;
-    border-radius: 15px;
-  }
 }
 
 @media (max-width: 1150px) {
-  .profileImg {
-    margin-top: 50px;
-    margin-right: 150px;
-    width: 10rem;
-    height: 10rem;
-  }
-
   .card-body {
     margin-left: 8%;
     width: 140%;
   }
-}
+  .line {
+    width: 80%;
+    display: flex;
+    margin-right: 15em;
 
-@media (max-width: 1350px) {
-  .select {
-    margin-right: 100px;
   }
 }
+@media (max-width: 1250px) {
+  .name{
+    font-size: 20px;
+  }
+}
+@media (max-width: 800px) {
+  .name{
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 990px) {
+  .card-body {
+    margin-left: 8%;
+    width: 140%;
+  }
+  .line {
+    width: 50%;
+    display: flex;
+    margin-right: 15em;
+
+  }
+}
+
+
 </style>
