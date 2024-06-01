@@ -16,7 +16,7 @@
       </div>
     </div>
     <div class="card-container">
-      <div class="card mb-3" v-for="user in paginatedData" :key="user.id">
+      <div class="card mb-3" v-for="user in filteredPaginatedData" :key="user.id">
         <div @click="showAccount(user.id)" class="row g-0 cardInfo">
           <div class="col">
             <div class="testAndImage">
@@ -74,7 +74,9 @@ export default {
     this.users = await this.sessionService.fetchAllUsers();
   },
   computed: {
-
+    filteredPaginatedData() {
+      return this.paginatedData.filter(user => user.displayName);
+    },
     paginatedData() {
       const start = (this.currentPage - 1) * this.perPage;
       const end = start + this.perPage;

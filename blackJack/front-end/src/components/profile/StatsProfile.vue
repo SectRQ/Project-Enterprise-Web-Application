@@ -12,10 +12,6 @@
 
     <div class="profile-container">
       <div class="profile-header">
-        <div class="Friend-request">
-          <img src="../../assets/add_friend.png" class="add-friend-btn" @click="friendRequest">
-
-        </div>
       </div>
       <div class="profile-information">
         <h2 class="username">
