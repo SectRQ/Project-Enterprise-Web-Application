@@ -126,6 +126,7 @@ export class accountAdaptor {
             throw e; // Make sure to rethrow the error
         }
     }
+
     async asyncFriendRequest(id,friendId){
         try {
             let url;
@@ -156,6 +157,35 @@ export class accountAdaptor {
             console.error(e);
             throw e; // Make sure to rethrow the error
         }
+
+    }
+    async asyncHasFriend(accountId, friendId) {
+        try {
+            let url = this.resourcesUrl + "/" + accountId + "/hasFriend/" + friendId;
+
+            const response = await fetch(url, {
+                method: 'get',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`Failed to check friend status. Status: ${response.status}`);
+            }
+
+            // Check if response body is not empty before parsing as JSON
+            const responseBody = await response.text();
+            if (!responseBody.trim()) {
+                return null; // Return null if the response body is empty
+            }
+
+            // Parse the response as JSON
+            return JSON.parse(responseBody);
+        } catch (e) {
+            console.error(e);
+            throw e; // Make sure to rethrow the error
+        }
     }
     async updateClaimed(id, claimedThousand, claimedTwoThousand) {
         const body = JSON.stringify({claimedThousand: claimedThousand, claimedTwoThousand: claimedTwoThousand});
@@ -167,11 +197,38 @@ export class accountAdaptor {
             body: body,
         });
 
-        if (!response.ok) {
-            console.error('Update failed session service:', response);
-            return null;
+    async asyncRemoveFriend(accountId, friendId) {
+        try {
+            let url = this.resourcesUrl + "/" + accountId + "/removeFriend/" + friendId;
+
+            const response = await fetch(url, {
+                method: 'delete',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`Failed to remove friend. Status: ${response.status}`);
+            }
+
+            // Check if response body is not empty before parsing as JSON
+            const responseBody = await response.text();
+            if (!responseBody.trim()) {
+                return null; // Return null if the response body is empty
+            }
+
+            // Parse the response as JSON
+            return JSON.parse(responseBody);
+        } catch (e) {
+            console.error(e);
+            throw e; // Make sure to rethrow the error
         }
     }
+
+
+
+
 
 
     async updateName(id, displayName, token) {

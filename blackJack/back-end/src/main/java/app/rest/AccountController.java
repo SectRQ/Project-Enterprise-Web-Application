@@ -271,27 +271,40 @@ public class AccountController {
         throw new PreConditionNotFoundException("sorry but account with id:" + id + "is not found");
 
     }
-    @PostMapping(path = "/updateClaimedChips/{id}")
-    public ResponseEntity<Account> updateClaimedChips(@PathVariable Long id, @RequestBody Map<String, Boolean> requestBody) {
-
-
-        boolean claimedThousand = requestBody.get("claimedThousand");
-        boolean claimedTwoThousand = requestBody.get("claimedTwoThousand");
-
-        Account account = this.accountEntityRepository.findById(id);
-
+    @Transactional
+    @DeleteMapping("/{accountId}/removeFriend/{friendId}")
+    public ResponseEntity<Account> friendDelete(@PathVariable Long accountId, @PathVariable Long friendId) {
+        // Retrieve the lobby from the repository
+        Account account = accountEntityRepository.findById(accountId);
+        Account friend = accountEntityRepository.findById(friendId);
 
         if (account != null) {
-            account.setClaimedThousand(claimedThousand);
-            account.setClaimedTwoThousand(claimedTwoThousand);
-            this.accountEntityRepository.save(account);
+
+            // Add the account to the friend list of the lobby
+            account.getFriends().remove(friend);
+
+            // Update the lobby in the repository
+//            accountEntityRepository.deleteByid(account.getId());
+
             return ResponseEntity.ok(account);
         } else {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
+            // Lobby not found
+            return ResponseEntity.notFound().build();
         }
-
     }
 
+    @RequestMapping(value = "/{accountId}/hasFriend/{friendId}", method = RequestMethod.GET)
+    public ResponseEntity<Boolean> hasFriend(@PathVariable Long accountId, @PathVariable Long friendId) {
+        Account account = accountEntityRepository.findById(accountId);
+        Account friend = accountEntityRepository.findById(friendId);
+
+        if (account != null && friend != null) {
+            boolean isFriend = account.getFriends().contains(friend);
+            return ResponseEntity.ok(isFriend);
+        } else {
+            return ResponseEntity.notFound().build();
+        }
+    }
 
 
 

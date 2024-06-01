@@ -34,9 +34,12 @@
           <!--          </select>-->
           <span class="selected"> {{ this.selectedCountry }} </span>
         </div>
+<!--        <button class="add-friend-btn" @click="friendRequest">-->
+<!--          Voeg toe als vriend-->
+<!--        </button>-->
         <div>
-          <button class="add-friend-btn">
-          </button>
+          <button v-if="!areFriends && ownProfile == false" class="add-friend-btn" @click="addFriend">Add Friend</button>
+          <button v-else-if="areFriends && ownProfile == false" class="remove-friend-btn" @click="removeFriend">Remove Friend</button>
         </div>
       </div>
       <div class="profile-stats">
@@ -71,8 +74,7 @@ import navBar from "@/components/NavBar.vue";
 
 export default {
   components: {navBar},
-
-  inject: ['sessionService','notificationService','accountAdaptor' ],
+  inject: ['sessionService','notificationService','accountAdaptor'],
   name: "StatsProfile",
   data() {
     return {
@@ -91,29 +93,74 @@ export default {
       selectedCountry: null,
       countries: null,
       accountCreationDate: null,
+      areFriends: false,
+      ownProfile: false,
     };
   },
 
   mounted() {
     this.fetchUserProfile();
   },
-   created() {
-    this.setAccount()
+  async created() {
+     await this.checkFriendship();
+    // this.setAccount()
    },
   methods: {
-    async friendRequest() {
-      console.log("friendRequest function is called");
-      if(this.authenticatedUser) {
-        console.log("Authenticated user exists: ", this.authenticatedUser);
-        let fromUserId = this.authenticatedUser.id; // ID of the authenticated user
-        let ToUserId = this.userId; // ID of the user being viewed
-        console.log('fromUserId:', fromUserId);
-        console.log('ToUserId:', ToUserId);
-        await this.notificationService.sendFriendRequest(fromUserId, ToUserId);
-        console.log("Friend request is sent for user id: ", ToUserId);
+    async checkFriendship() {
+
+      const accountInfoString = sessionStorage.getItem('token_ACC');
+
+      // Parse the JSON string into a JavaScript object to use the info
+      const accountInfo = JSON.parse(accountInfoString);
+
+      // Access the id property of the account information object
+      this.accountId = accountInfo.id;
+
+      const friendId = this.userId; // define your friend ID
+
+      if (this.accountId == friendId){
+        this.ownProfile = true;
       } else {
-        console.log("No authenticated user found");
+        this.ownProfile = false;
       }
+
+      const result = await this.accountAdaptor.asyncHasFriend(this.accountId, friendId);
+      if (result === true) {
+        console.log("Zijn vrienden");
+        this.areFriends = true
+      } else {
+        console.log("Zijn geen vrienden");
+        this.areFriends = false
+      }
+    },
+    async removeFriend(){
+      const accountInfoString = sessionStorage.getItem('token_ACC');
+
+      // Parse the JSON string into a JavaScript object to use the info
+      const accountInfo = JSON.parse(accountInfoString);
+
+      // Access the id property of the account information object
+      this.accountId = accountInfo.id;
+
+      const friendId = this.userId; // define your friend ID
+      await this.accountAdaptor.asyncRemoveFriend(this.accountId, friendId);
+      this.areFriends = false;
+    },
+    async addFriend(){
+      const accountInfoString = sessionStorage.getItem('token_ACC');
+
+      // Parse the JSON string into a JavaScript object to use the info
+      const accountInfo = JSON.parse(accountInfoString);
+
+      // Access the id property of the account information object
+      this.accountId = accountInfo.id;
+
+      const friendId = this.userId; // define your friend ID
+      await this.accountAdaptor.asyncFriendRequest(this.accountId, friendId);
+      this.areFriends = true;
+    },
+    friendRequest() {
+      this.notificationService.notify("invite-" + this.userId)
     },
 
     triggerFileInput() {
@@ -148,10 +195,10 @@ export default {
         console.error('Error fetching user profile:', error);
       }
     },
-    setAccount() {
-      this.notificationService.unsubscribe("invite")
-      this.notificationService.subscribe("invite-" + this.userId)
-    }
+    // setAccount() {
+    //   this.notificationService.unsubscribe("invite")
+    //   this.notificationService.subscribe("invite-" + this.userId)
+    // }
   },
   computed: {
     profilePictureUrl() {
