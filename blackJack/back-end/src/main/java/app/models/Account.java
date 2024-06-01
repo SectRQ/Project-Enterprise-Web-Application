@@ -1,8 +1,7 @@
 package app.models;
 
 import app.rest.converter.CardSetConverter;
-import com.fasterxml.jackson.annotation.JsonBackReference;
-import com.fasterxml.jackson.annotation.JsonView;
+import com.fasterxml.jackson.annotation.*;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
@@ -14,6 +13,9 @@ import java.util.*;
         @NamedQuery(name = "find_right_code", query = "SELECT b FROM Account b WHERE b.activationCode = ?1"),
 
 })
+@JsonIdentityInfo(
+        generator = ObjectIdGenerators.PropertyGenerator.class,
+        property = "id")
 @Entity
 public class Account {
     @JsonView({ViewClasses.Summary.class})
