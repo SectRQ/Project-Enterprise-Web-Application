@@ -42,7 +42,18 @@
               <i class="bi bi-box-arrow-right"></i>
             </router-link>
           </li>
+          <li>
+            <i v-if="hasInvite" @click="showTheModal" class="bi bi-envelope-exclamation-fill"></i>
+          </li>
         </ul>
+        <div v-if="showModal" class="modal">
+          <div class="modal-content">
+            <span class="close" @click="hideTheModal">&times;</span>
+            <p>You have been invited to join a lobby. Do you want to join?</p>
+            <button class="btn btn-primary">Join</button>
+            <button class="btn btn-primary">Ignore</button>
+          </div>
+        </div>
       </div>
     </div>
   </nav>
@@ -51,17 +62,83 @@
 <script>
 export default {
   name: "NavBar",
-  inject: ['sessionService'],
+  inject: ['sessionService', 'notificationService', 'accountAdaptor'],
+  data(){
+    return{
+      showModal: false,
+      hasInvite: false,
+
+
+    }
+  },
+  async created(){
+    const accountInfoString = sessionStorage.getItem('token_ACC');
+    const accountInfo = JSON.parse(accountInfoString);
+    const accountId = accountInfo.id;
+
+    const account = await this.accountAdaptor.asyncFindById(accountId)
+
+    console.log('Subscribing to notifications for account:', account.id); // Debug line
+    this.notificationService.subscribe(account.id.toString(), this.handleInvite)
+
+  },
   methods:{
     signingOut() {
       this.sessionService.signOut();
       this.$router.push("/login");
+    },
+    handleInvite(message){
+      console.log('Received message: ', message);
+      // if (message === 'notify'){
+      //   this.hasInvite = true;
+      //   console.log('hasInvite set to:', this.hasInvite); // Debugging line
+      // }
+    },
+    showTheModal() {
+      this.showModal = true;
+    },
+    hideTheModal() {
+      this.showModal = false;
     }
   }
 }
 </script>
 
 <style scoped>
+.modal {
+  display: block;
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black overlay */
+}
+.modal-content {
+  background-color: black;
+  color: white;
+  margin: 15% auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%;
+  border-radius: 5px;
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+
 .bi.active {
   color: white;
 }.bi {

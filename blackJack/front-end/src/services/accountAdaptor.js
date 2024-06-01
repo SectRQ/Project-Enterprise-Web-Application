@@ -368,6 +368,29 @@ export class accountAdaptor {
         }
     }
 
+    async asyncInvite(accountId,friendId, lobbyId) {
+        try {
+            const url = this.resourcesUrl +"/"+ accountId +"/sendInvitation/"+ friendId +"/"+ lobbyId;
+
+            const response = await fetch(url, {
+                method: 'POST', // Use POST method for creating a new lobby
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`Failed to save. Status: ${response.status}`);
+            }
+
+            // Parse response body to extract the ID of the newly created lobby
+            return await response.json(); // Return the updated lobby object
+        } catch (e) {
+            console.error(e);
+            throw e; // Make sure to rethrow the error
+        }
+    }
+
 
 
 

@@ -3,9 +3,12 @@ package app.rest;
 import app.models.Account;
 import app.models.Card;
 import app.models.Lobby;
+import app.notifications.NotificationDistributor;
 import app.repositories.EntityRepository;
 import app.rest.exceptions.PreConditionFailedException;
 import app.rest.exceptions.PreConditionNotFoundException;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -27,6 +30,10 @@ public class LobbyController {
     @Autowired
     private EntityRepository<Account> accountEntityRepository;
 
+    @Autowired
+    private NotificationDistributor notificationDistributor;
+
+
     @GetMapping(path = "/{id}", produces = "application/json")
     public ResponseEntity<Lobby> getOneLobby(@PathVariable() long id) {
         Lobby lobby = this.lobbyRepository.findById(id);
@@ -37,9 +44,10 @@ public class LobbyController {
 
         return ResponseEntity.ok().body(lobby);
     }
+    // rachid edited
     @Transactional
     @PostMapping("/{lobbyId}/addMember/{accountId}")
-    public ResponseEntity<Lobby> addMemberToLobby(@PathVariable Long lobbyId, @PathVariable Long accountId) {
+    public ResponseEntity<Lobby> addMemberToLobby(@PathVariable Long lobbyId, @PathVariable Long accountId)  {
         Lobby existingLobby = lobbyRepository.findById(lobbyId);
         Account account=accountEntityRepository.findById(accountId);
 
@@ -48,9 +56,12 @@ public class LobbyController {
             // Add the account to the member list of the lobby
             existingLobby.getMembers().add(account);
             account.setLobby(existingLobby);
+
             // Update the lobby in the repository
             lobbyRepository.save(existingLobby);
             accountEntityRepository.save(account);
+
+//            notificationDistributor.notify("lobby");
             return ResponseEntity.ok(existingLobby);
         } else {
             // Lobby not found
@@ -64,12 +75,17 @@ public class LobbyController {
         return lobbyRepository.findAll();
     }
 
-    @PostMapping(path = "", produces = "application/json")
-    public Lobby addLobby(@RequestBody Lobby lobby) {
+    // edited rachid
+    @PostMapping(path = "/createdLobbyBy/{accountId}", produces = "application/json")
+    public Lobby addLobby(@PathVariable Long accountId, @RequestBody Lobby lobby) {
         if (lobby != null) {
-
-            return lobbyRepository.save(lobby);
-
+            Account lobbyMaker = this.accountEntityRepository.findById(accountId);
+            if (lobbyMaker != null){
+                lobby.setLobbyMaker(lobbyMaker);
+                return lobbyRepository.save(lobby);
+            } else {
+                throw new PreConditionNotFoundException("Cannot find account with id=" + accountId);
+            }
 
         } else {
             throw new PreConditionFailedException("Request body is null or empty");
@@ -86,8 +102,7 @@ public class LobbyController {
         if (existingLobby == null) {
             throw new PreConditionNotFoundException("sorry but lobby with id:" + id + "is not found");
         }
-        List<Account> lobbyMembers = new ArrayList<Account>();
-        lobbyMembers.addAll(existingLobby.getMembers());
+        List<Account> lobbyMembers = new ArrayList<>(existingLobby.getMembers());
         for (int i = 0; i < lobbyMembers.size(); i++) {
             Account member = lobbyMembers.get(i);
             member.setLobby(null);

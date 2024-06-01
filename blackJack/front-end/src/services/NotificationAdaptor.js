@@ -34,7 +34,7 @@ export class NotificationAdaptor {
 
         this.socket.onmessage = function (e) {
             try {
-                let msg = JSON.parse(e.data);
+                let msg = e.data.split(' ');
                 if (msg.action === "notify") {
                     console.log(`Received notification for ${msg.topic}`);
                     thisAdaptor.distributeNotification(msg.topic);

@@ -17,7 +17,7 @@
 <script>
 export default {
   emits: ["leave-lobby"],
-  inject: ['accountAdaptor', 'lobbyAdaptor'],
+  inject: ['accountAdaptor', 'lobbyAdaptor', 'notificationService'],
   data() {
     return {
       yourLobby: null,
@@ -37,6 +37,9 @@ export default {
     }
     await this.getData();
     console.log(this.yourLobby)
+
+    // added rachid
+    // this.notificationService.subscribe("lobby", this.updateLobby);
   },
   methods: {
     async leaveLobby() {
@@ -59,7 +62,14 @@ export default {
     readyUp() {
       alert("You are ready! getting send to the table");
       this.$router.push("/multiplayer")
-    }
+    },
+    // added rachid
+    // async updateLobby() {
+    //   // Fetch the updated lobby data from the server
+    //   const updatedLobby = await this.lobbyAdaptor.asyncFindById(this.lobbyId);
+    //   // Update the lobby state
+    //   this.yourLobby.members = updatedLobby.members;
+    // }
 
   }
 }

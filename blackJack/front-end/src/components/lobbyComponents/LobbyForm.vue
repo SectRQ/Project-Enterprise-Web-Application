@@ -2,7 +2,9 @@
   <div>
     <div class="new-lobby-form" v-if="showNewLobbyForm">
       <h5>Add New Lobby:</h5>
-      <form>
+
+<!--   prevent reload after submitting-->
+      <form @submit.prevent="addNewLobby">
         <label for="lobbyName">Lobby Name:</label>
         <input type="text" id="lobbyName" v-model="Lobby.name" required>
 
@@ -12,11 +14,11 @@
         <label for="lobbySize">Lobby Size (2, 3, or 4):</label>
         <input type="number" id="lobbySize" v-model="Lobby.capacity" min="2" max="4" step="1" required>
 
-        <button @click="addNewLobby">Create Lobby</button>
+        <button type="submit">Create Lobby</button>
       </form>
     </div>
     <div v-if=!showNewLobbyForm>
-    <MadeLobby  :yourLobby="Lobby" @update-lobby="updateLobby" @delete-Lobby="changeToForm"></MadeLobby>
+    <MadeLobby  :yourLobby="Lobby" @update-lobby="updateLobby(this.Lobby)" @delete-Lobby="changeToForm"></MadeLobby>
     </div>
   </div>
 </template>
@@ -32,10 +34,11 @@ export default {
     return {
       showNewLobbyForm: true,
       Lobby: {name:"", openOrClosed: null, capacity: null, members: []},
-      newLobby: null,
+      LobbyId: 0,
       currentAccount:null
     };
   },
+  // rachid edited
   async created() {
     const accountInfoString = sessionStorage.getItem('token_ACC');
 
@@ -44,16 +47,24 @@ export default {
 
     // Access the id property of the account information object
     this.currentAccount = await this.accountAdaptor.asyncFindById(accountInfo.id);
+    this.sessionWork()
   },
 
   methods: {
     async addNewLobby() {
+
       // Save the new lobby
-      await this.lobbyAdaptor.asyncSave(this.Lobby);
-      await this.lobbyAdaptor.asyncAddMemberToLobby(this.Lobby.id,this.currentAccount.id)
+      // save the lobby maker in the members list -rachid
+      this.Lobby.members.push(this.currentAccount);
+
+      await this.lobbyAdaptor.asyncSave(this.currentAccount.id, this.Lobby);
+      await this.lobbyAdaptor.asyncAddMemberToLobby(this.Lobby.id, this.currentAccount.id)
+
       this.showNewLobbyForm = false;
       sessionStorage.setItem("idLobby", this.Lobby.id);
-      this.Lobby = { name: "", openOrClosed: null, capacity: null, members: [] };
+      // this.Lobby = { name: "", openOrClosed: null, capacity: null, members: [] };
+
+
       this.$emit("disableTab",true)
 
     },changeToForm(value){
@@ -71,6 +82,28 @@ export default {
 
       }}catch (e){
         console.log(e)
+      }
+    },
+
+    // rachid added
+    async sessionWork(){
+
+      // Load lobby state from sessionStorage when the application is created
+      const lobbyCreatedId = sessionStorage.getItem('idLobby');
+
+      if (lobbyCreatedId) {
+        this.LobbyId = JSON.parse(lobbyCreatedId);
+        const foundLobbyInSession = await this.lobbyAdaptor.asyncFindById(this.LobbyId)
+
+        // If the lobby was created by the current user, show the lobby edit menu
+        if (foundLobbyInSession && foundLobbyInSession.lobbyMaker === this.currentAccount.id) {
+          this.showNewLobbyForm = false;
+        }
+        console.log("FOUND lobby maker IN SESSION: ", foundLobbyInSession ? foundLobbyInSession.lobbyMaker : 'No lobby found')
+        console.log("SESSION ACCOUNT: ", this.currentAccount.id)
+        console.log("SHOW FORM TRUE OR NOT: ", this.showNewLobbyForm)
+      } else {
+        this.showNewLobbyForm = true;
       }
     }
   }

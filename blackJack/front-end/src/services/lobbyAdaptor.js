@@ -52,13 +52,13 @@ export class lobbyAdaptor {
     async asyncAddMemberToLobby(lobbyId, accountId) {
         try {
             // Fetch the lobby by its ID
-            const lobby = await this.asyncFindById(lobbyId);
+            // const lobby = await this.asyncFindById(lobbyId);
 
-            if (!lobby) {
-                console.error(`No lobby found with ID ${lobbyId}`);
-                return null;
-            }
-           const url=this.resourcesUrl+"/"+lobbyId+"/addMember/"+accountId
+            // if (!lobby) {
+            //     console.error(`No lobby found with ID ${lobbyId}`);
+            //     return null;
+            // }
+           const url = this.resourcesUrl + "/" + lobbyId + "/addMember/" + accountId
             // Make a POST request to the endpoint to add the member to the lobby
             const response = await fetch(url, {
                 method: 'POST',
@@ -82,10 +82,9 @@ export class lobbyAdaptor {
         }
     }
 
-
-    async asyncSave(lobby) {
+    async asyncSave(accountId, lobby) {
         try {
-            const url = this.resourcesUrl + "";
+            const url = this.resourcesUrl + "/createdLobbyBy/" + accountId;
 
             const response = await fetch(url, {
                 method: 'POST', // Use POST method for creating a new lobby
@@ -103,6 +102,7 @@ export class lobbyAdaptor {
             const responseBody = await response.json();
             // Update the lobby object with the returned ID
             lobby.id = responseBody.id;
+            lobby.lobbyMaker = responseBody.lobbyMaker.id
 
             return lobby; // Return the updated lobby object
         } catch (e) {

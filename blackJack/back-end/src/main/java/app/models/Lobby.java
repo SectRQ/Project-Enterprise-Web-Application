@@ -39,6 +39,11 @@ public class Lobby {
     private Set<Account> members;
     private int capacity;
 
+    // rachid added
+    @ManyToOne
+    @JoinColumn(name = "lobby_maker_id")
+    private Account lobbyMaker;
+
     public Lobby() {
     }
 
@@ -112,5 +117,14 @@ public class Lobby {
 
     public void setStand(boolean stand) {
         this.stand = stand;
+    }
+
+    //r racchid added
+    public Account getLobbyMaker() {
+        return lobbyMaker;
+    }
+
+    public void setLobbyMaker(Account lobbyMaker) {
+        this.lobbyMaker = lobbyMaker;
     }
 }

@@ -1,13 +1,12 @@
 <template>
   <div v-if="lobbyMade === true">
     <div class="member-section">
-      <h1>Lobby name: {{ yourLobby.name }}</h1>
+      <h1>Lobby name: {{ this.yourLobby.name }}</h1>
       <h5>Members:</h5>
       <ul class="member-list">
         <li>
-          <div v-for="member in yourLobby.members" :key="member" class="member">
-
-            {{ member.displayName }}
+          <div v-for="member in this.yourLobby.members" :key="member.id" class="member">
+            {{ member.displayName }}<span v-if="member === this.yourLobby.lobbyMaker">(host)</span>
             <button @click="removeMember(member.id)" class="delete-button">❌</button>
           </div>
         </li>
@@ -25,7 +24,7 @@
       <ul class="friend-list">
         <li v-for="friend in friends" :key="friend.id" class="friend">
           {{ friend.displayName }}
-          <button @click="inviteFriend(friend.id)" class="invite-button">Invite</button>
+          <button @click="inviteFriend(friend)" class="invite-button">Invite</button>
         </li>
       </ul>
       <button @click="selectedSlot = null" class="close-button">Close</button>
@@ -40,7 +39,7 @@ import BlackJackComponentMultiplayer from "@/components/game/BlackJackComponentM
 
 export default {
   components: {BlackJackComponentMultiplayer},
-  inject: ['accountAdaptor', 'lobbyAdaptor'],
+  inject: ['accountAdaptor', 'lobbyAdaptor', 'notificationService'],
   emits: ['update-lobby','delete-Lobby'],
   props: {yourLobby: Object},
   data() {
@@ -50,7 +49,7 @@ export default {
       friends: [],
       members: [],
       gameStarted: null,
-      lobbyMade:true
+      lobbyMade:true,
     };
   },
   async created() {
@@ -64,7 +63,11 @@ export default {
     // Access the id property of the account information object
     this.currentAccount = await this.accountAdaptor.asyncFindById(accountInfo.id);
     this.friends = this.currentAccount.friends;
-    },
+    // this.notificationService.subscribe("lobby", this.updateLobby);
+    console.log("MEMBERS: ", this.yourLobby.members)
+    console.log("LOBBY MAKER: ", this.yourLobby.lobbyMaker)
+
+  },
   methods: {
 
     startTable(){
@@ -74,17 +77,20 @@ export default {
     openFriendsPopup(slot) {
       this.selectedSlot = slot;
     },
-    async inviteFriend(friendId) {
+    // rachid edited
+    async inviteFriend(friend) {
       try {
-        let updatedLobby = await this.lobbyAdaptor.asyncAddMemberToLobby(sessionStorage.getItem('idLobby'), friendId);
+        let updatedLobby = await this.accountAdaptor.asyncInvite(this.currentAccount.id, friend.id, this.lobbyId);
+
+        this.notificationService.notify(friend.id.toString);
+        // this.notificationService.sendLobbyInvite(this.lobbyId, this.currentAccount.displayName, friend.id)
+
         if (!updatedLobby || typeof updatedLobby !== 'object') {
           throw new Error('Invalid lobby data returned');
         }
-        console.log(updatedLobby.members);
 
         this.$emit('update-lobby', updatedLobby.members);
         this.selectedSlot = null;
-
       } catch (error) {
         console.error('Error inviting friend:', error);
       }
@@ -98,7 +104,16 @@ export default {
     removeMember(index) {
       this.lobbyAdaptor.asyncRemoveMember(sessionStorage.getItem("idLobby"), index);
       this.yourLobby.members.splice(index, 1);
-    }
+    },
+    // rachid added
+    // async updateLobby() {
+    //   // Fetch the updated lobby data from the server
+    //   const updatedLobby = await this.lobbyAdaptor.asyncFindById(this.lobbyId);
+    //   // Update the lobby state
+    //   this.yourLobby.members = updatedLobby.members;
+    //   this.$emit('update-lobby', updatedLobby);
+    //
+    // }
   }
 };
 </script>
