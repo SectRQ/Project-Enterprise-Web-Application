@@ -85,8 +85,6 @@
       </div>
     </div>
 
-
-
     <!-- Result Display -->
     <div class="row" v-if="gameOver">
       <div class="col-md-12">
@@ -164,6 +162,7 @@ export default {
       const account = await this.sessionService.fetchUserProfile(this.userId);
       this.playerCredits = account.credits
       this.matchesWon = account.matchesWon
+      this.totalGamesPlayed = account.totalGamesPlayed
 
       // fetch de streak van de bijbehorende account - added
       this.streak = account.streak
