@@ -1,6 +1,5 @@
 <template>
   <div>
-    <nav-bar></nav-bar>
     <div class="lobby-container">
       <div class="header">
         <h1 v-if="selectedTab === 'lobby'" class="lobby-title">Your Lobby</h1>
@@ -32,10 +31,9 @@
 <script>
 import LobbyForm from "@/components/lobbyComponents/LobbyForm.vue";
 import JoinAbleLobbies from "@/components/lobbyComponents/JoinAbleLobbies.vue";
-import NavBar from "@/components/NavBar.vue";
 
 export default {
-  components: { NavBar, JoinAbleLobbies, LobbyForm },
+  components: {JoinAbleLobbies, LobbyForm },
   data() {
     return {
       selectedTab: 'lobby',

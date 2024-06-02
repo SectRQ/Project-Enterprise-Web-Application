@@ -135,6 +135,23 @@ export class accountAdaptor {
         return await response.json();
     }
 
+    async updateInvitedToLobby(id, invitedTo){
+        const body = JSON.stringify({invitedTo: invitedTo});
+        let response = await fetch(this.resourcesUrl + "/updateInvitedTo/" + id, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: body,
+        });
+
+        if (!response.ok) {
+            console.error('Update failed session service:', response);
+            return null;
+        }
+        return await response.json();
+    }
+
 
     async asyncSave(lobby) {
         try {

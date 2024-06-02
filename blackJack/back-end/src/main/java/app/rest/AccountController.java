@@ -177,12 +177,11 @@ public class AccountController {
         Lobby lobby = lobbyEntityRepository.findById(lobbyId);
 
         if (account != null && friend != null && lobby != null) {
-//            String invitation = String.format("You have been invited by %s to join lobby %s", account.getDisplayName(), lobby.getId());
-            logger.info("sendInvitation method called"); // Add this line
+
+            friend.setInvitedTo(lobby);
+            accountEntityRepository.save(friend);
 
             notificationDistributor.notify(friendId.toString(), null);
-//            notificationDistributor.handleLobbyInvite(friendId.toString(), invitation);
-
             return ResponseEntity.ok(account);
         } else {
             return ResponseEntity.notFound().build();
@@ -295,6 +294,21 @@ public class AccountController {
         }
 
     }
+    @PostMapping(path = "/updateInvitedTo/{id}")
+    public ResponseEntity<Account> updateInvitedToLobby(@PathVariable Long id, @RequestBody Map<String, Lobby> requestBody) {
+
+        Lobby invitedTo = requestBody.get("invitedTo");
+        Account account = accountEntityRepository.findById(id);
+
+        if (account != null) {
+            account.setInvitedTo(invitedTo);
+            accountEntityRepository.save(account);
+            return ResponseEntity.ok(account);
+        } else {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
+        }
+
+    }
 
     @PostMapping(path = "/updateGamesPlayed/{id}")
     public ResponseEntity<Account> updateGamesPlayed(@PathVariable Long id, @RequestBody Map<String, Integer> requestBody) {
@@ -331,6 +345,7 @@ public class AccountController {
         }
 
     }
+
 
     @DeleteMapping(path = "/{id}")
     public ResponseEntity<Account> deleteAccount(@PathVariable Long id) {

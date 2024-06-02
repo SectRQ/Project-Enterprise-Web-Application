@@ -6,15 +6,15 @@
       <ul class="member-list">
         <li>
           <div v-for="member in this.yourLobby.members" :key="member.id" class="member">
-            {{ member.displayName }}<span v-if="member === this.yourLobby.lobbyMaker">(host)</span>
-            <button @click="removeMember(member.id)" class="delete-button">❌</button>
+            {{ member.displayName }}<span v-if="member.id === this.lobbyMaker"> (host)</span>
+            <button v-if="member.id !== this.lobbyMaker" @click="removeMember(member.id)" class="delete-button">❌</button>
           </div>
         </li>
       </ul>
       <button @click="openFriendsPopup(true)" class="add-button">+</button>
     </div>
     <button @click="deleteLobby(true)" class="delete-lobby-button">Delete Lobby</button>
-    <button @click="startTable" class="add-button">start game</button>
+    <button @click="startTable" class="green-button">start game</button>
 
   </div>
   <!-- Popup for inviting friends -->
@@ -50,11 +50,12 @@ export default {
       members: [],
       gameStarted: null,
       lobbyMade:true,
+      currentAccount: null,
+      lobbyMaker: this.yourLobby ? this.yourLobby.lobbyMaker : null
     };
   },
   async created() {
 
-    console.log(this.yourLobby);
     const accountInfoString = sessionStorage.getItem('token_ACC');
 
     // Parse the JSON string into a JavaScript object to use the info
@@ -63,7 +64,8 @@ export default {
     // Access the id property of the account information object
     this.currentAccount = await this.accountAdaptor.asyncFindById(accountInfo.id);
     this.friends = this.currentAccount.friends;
-    // this.notificationService.subscribe("lobby", this.updateLobby);
+
+    // this.yourLobby = JSON.parse(this.lobbyData)
     console.log("MEMBERS: ", this.yourLobby.members)
     console.log("LOBBY MAKER: ", this.yourLobby.lobbyMaker)
 
@@ -82,8 +84,6 @@ export default {
       try {
         let updatedLobby = await this.accountAdaptor.asyncInvite(this.currentAccount.id, friend.id, this.lobbyId);
 
-        this.notificationService.notify(friend.id.toString);
-        // this.notificationService.sendLobbyInvite(this.lobbyId, this.currentAccount.displayName, friend.id)
 
         if (!updatedLobby || typeof updatedLobby !== 'object') {
           throw new Error('Invalid lobby data returned');
@@ -98,7 +98,9 @@ export default {
       this.$emit('delete-Lobby',newValue);
       this.lobbyAdaptor.asyncDeleteById(this.lobbyId);
       sessionStorage.setItem('idLobby',null);
-      console.log("hooiii child")
+      sessionStorage.setItem('LobbyData',null);
+
+
 
     },
     removeMember(index) {
@@ -133,12 +135,23 @@ export default {
 
 .delete-button {
   position: absolute;
-  right: 0;
+  /*right: 0;*/
   top: 0;
   background-color: transparent;
   border: none;
   color: #fff;
   font-size: 16px;
+  cursor: pointer;
+}
+.delete-lobby-button{
+  color: white;
+  font-size: 15px;
+  margin: 10px;
+  background-color: darkred;
+  border: 1px solid black;
+  width: 100px;
+  height: 30px;
+  border-radius: 5px;
   cursor: pointer;
 }
 
@@ -163,6 +176,18 @@ export default {
   font-size: 20px;
   cursor: pointer;
   margin-left: 10px;
+}
+
+.green-button {
+  color: white;
+  font-size: 15px;
+  margin: 10px;
+  background-color: #1a713c;
+  border: 1px solid black;
+  width: 100px;
+  height: 30px;
+  border-radius: 5px;
+  cursor: pointer;
 }
 
 .popup-overlay {

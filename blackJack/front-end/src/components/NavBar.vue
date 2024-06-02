@@ -42,16 +42,18 @@
               <i class="bi bi-box-arrow-right"></i>
             </router-link>
           </li>
-          <li>
-            <i v-if="hasInvite" @click="showTheModal" class="bi bi-envelope-exclamation-fill"></i>
+          <li v-if="hasInvite">
+            <i @click="showTheModal" class="bi bi-envelope-exclamation-fill"></i>
           </li>
         </ul>
         <div v-if="showModal" class="modal">
           <div class="modal-content">
-            <span class="close" @click="hideTheModal">&times;</span>
+            <span class="close" @click="hideTheModal"><i class="bi bi-x-square-fill"></i></span>
             <p>You have been invited to join a lobby. Do you want to join?</p>
-            <button class="btn btn-primary">Join</button>
-            <button class="btn btn-primary">Ignore</button>
+            <div class="btn-holders">
+              <button @click="joinLobbyBtn" class="btn btn-primary rounded-circle">Join</button>
+              <button @click="ignoreInviteBtn" class="btn btn-primary rounded-circle">Ignore</button>
+            </div>
           </div>
         </div>
       </div>
@@ -62,44 +64,62 @@
 <script>
 export default {
   name: "NavBar",
-  inject: ['sessionService', 'notificationService', 'accountAdaptor'],
+  inject: ['sessionService', 'notificationService', 'accountAdaptor', 'lobbyAdaptor'],
   data(){
     return{
       showModal: false,
       hasInvite: false,
-
+      invitedToLobby: null,
+      userId: null,
 
     }
   },
   async created(){
     const accountInfoString = sessionStorage.getItem('token_ACC');
     const accountInfo = JSON.parse(accountInfoString);
-    const accountId = accountInfo.id;
+    this.userId = accountInfo.id;
 
-    const account = await this.accountAdaptor.asyncFindById(accountId)
+    const account = await this.accountAdaptor.asyncFindById(this.userId)
+    await this.notificationService.subscribe(account.id, this.handleInvite)
 
-    console.log('Subscribing to notifications for account:', account.id); // Debug line
-    this.notificationService.subscribe(account.id.toString(), this.handleInvite)
-
+    this.invitedToLobby = account.invitedTo
   },
   methods:{
     signingOut() {
       this.sessionService.signOut();
       this.$router.push("/login");
     },
-    handleInvite(message){
-      console.log('Received message: ', message);
-      // if (message === 'notify'){
-      //   this.hasInvite = true;
-      //   console.log('hasInvite set to:', this.hasInvite); // Debugging line
-      // }
+    handleInvite(){
+      this.hasInvite = true;
+    },
+    async joinLobbyBtn(){
+      if (this.invitedToLobby !== null) {
+        console.log("INVITED LOBBY: "+this.invitedToLobby.id)
+        sessionStorage.setItem('idLobby', this.invitedToLobby.id)
+        this.hideTheModal();
+        this.$router.push("/lobby");
+        this.hasInvite = false
+        await this.lobbyAdaptor.asyncAddMemberToLobby(this.invitedToLobby.id, this.userId)
+      } else {
+        console.log("No lobby invitation found");
+        console.log(this.invitedToLobby)
+      }
+
+
+    },
+    async ignoreInviteBtn(){
+      // set the invitedToLobby to null
+      this.invitedToLobby = null
+      await this.accountAdaptor.updateInvitedToLobby(this.userId, this.invitedToLobby)
+      this.hideTheModal()
+      this.hasInvite = false
     },
     showTheModal() {
       this.showModal = true;
     },
     hideTheModal() {
       this.showModal = false;
-    }
+    },
   }
 }
 </script>
@@ -119,10 +139,21 @@ export default {
   background-color: black;
   color: white;
   margin: 15% auto;
-  padding: 20px;
+  padding: 30px;
   border: 1px solid #888;
-  width: 80%;
+  width: 30%;
   border-radius: 5px;
+  align-items: center;
+}
+.btn-holders{
+  display: flex;
+  flex-direction: row;
+  margin-top: 5%;
+}
+button{
+  background: rgba(0,0,0,0);
+  border: 3px solid white;
+  margin: 5px;
 }
 
 .close {
@@ -130,6 +161,7 @@ export default {
   float: right;
   font-size: 28px;
   font-weight: bold;
+  margin-bottom: 10%;
 }
 
 .close:hover,
@@ -192,6 +224,18 @@ ul {
   width: 120px;
   border-bottom: 1px solid darkgreen;
   border-radius: 30%;
+}
+.modal-btn {
+  color: white;
+  font-size: 15px;
+  margin: 10px;
+  background-color: #1a713c;
+  border: 1px solid black;
+  width: 100px;
+  height: 30px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
 }
 
 @media only screen and (max-width: 990px) {

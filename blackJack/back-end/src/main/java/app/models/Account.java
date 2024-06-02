@@ -68,6 +68,9 @@ public class Account {
     @JsonBackReference
     private Lobby lobby;
 
+    @OneToOne
+    private Lobby invitedTo;
+
 
     @ManyToMany
     @JoinTable(
@@ -244,7 +247,13 @@ public class Account {
         PlayerHand = playerHand;
     }
 
+    public Lobby getInvitedTo() {
+        return invitedTo;
+    }
 
+    public void setInvitedTo(Lobby invitedTo) {
+        this.invitedTo = invitedTo;
+    }
 }
 
 

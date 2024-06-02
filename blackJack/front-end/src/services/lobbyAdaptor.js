@@ -34,6 +34,14 @@ export class lobbyAdaptor {
         console.log('found (' + id + ')...');
         console.log('resourcesUrl:', this.resourcesUrl);
 
+        // Fetch the lobby by its ID
+
+
+        if (id === null) {
+            console.error(`No lobby found with ID ${id}`);
+            return;
+        }
+
         try {
             const offerData = await this.fetchJson(this.resourcesUrl+"/"+id);
 
@@ -51,13 +59,6 @@ export class lobbyAdaptor {
 
     async asyncAddMemberToLobby(lobbyId, accountId) {
         try {
-            // Fetch the lobby by its ID
-            // const lobby = await this.asyncFindById(lobbyId);
-
-            // if (!lobby) {
-            //     console.error(`No lobby found with ID ${lobbyId}`);
-            //     return null;
-            // }
            const url = this.resourcesUrl + "/" + lobbyId + "/addMember/" + accountId
             // Make a POST request to the endpoint to add the member to the lobby
             const response = await fetch(url, {
@@ -71,11 +72,10 @@ export class lobbyAdaptor {
                 throw new Error(`Failed to add member to lobby. Status: ${response.status}`);
             }
 
-            // Update the lobby in the local state if needed
-            const updatedLobby = await response.json();
-            // Handle the response as needed
 
-            return updatedLobby;
+            // Update the lobby in the local state if needed
+            // Handle the response as needed
+            return await response.json();
         } catch (error) {
             console.error(`Error adding member to lobby with ID ${lobbyId}:`, error);
             throw error;
@@ -102,7 +102,7 @@ export class lobbyAdaptor {
             const responseBody = await response.json();
             // Update the lobby object with the returned ID
             lobby.id = responseBody.id;
-            lobby.lobbyMaker = responseBody.lobbyMaker.id
+            lobby.lobbyMaker = responseBody.lobbyMaker
 
             return lobby; // Return the updated lobby object
         } catch (e) {

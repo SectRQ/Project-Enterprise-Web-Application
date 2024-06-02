@@ -33,11 +33,19 @@ export class NotificationAdaptor {
         };
 
         this.socket.onmessage = function (e) {
+            console.log('Received message:', e.data);  // Add this line for logging the message
             try {
                 let msg = e.data.split(' ');
-                if (msg.action === "notify") {
-                    console.log(`Received notification for ${msg.topic}`);
-                    thisAdaptor.distributeNotification(msg.topic);
+                let action = msg[0];
+                let topic = msg[1];
+                console.log('Received msg:', msg);  // Add this line for logging the message
+                console.log('Received msg action:', action);  // Add this line for logging the message
+
+                if (action === "notify") {
+                    console.log(`Received notification for ${topic}`);
+                    thisAdaptor.distributeNotification(topic);
+                } else {
+                    console.log("no action")
                 }
             } catch (error) {
                 console.error('Failed to parse message:', e.data);
@@ -146,4 +154,12 @@ export class NotificationAdaptor {
             console.error('WebSocket is not connected or not open.');
         }
     }
+    // async sendLobbyInvite(lobbyId, fromUsername, toUsername) {
+    //     if (this.socket && this.socket.readyState === WebSocket.OPEN) {
+    //         await this.notify(toUsername);
+    //         console.log('WebSocket lobby invite sent from:', fromUsername, ' to:', toUsername);
+    //     } else {
+    //         console.error('WebSocket is not connected or not open.');
+    //     }
+    // }
 }

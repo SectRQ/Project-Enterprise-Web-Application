@@ -33,9 +33,9 @@ export default {
   data() {
     return {
       showNewLobbyForm: true,
-      Lobby: {name:"", openOrClosed: null, capacity: null, members: []},
+      Lobby: {name:"", openOrClosed: null, capacity: null, members: [], lobbyMaker: null},
       LobbyId: 0,
-      currentAccount:null
+      currentAccount:null,
     };
   },
   // rachid edited
@@ -47,33 +47,37 @@ export default {
 
     // Access the id property of the account information object
     this.currentAccount = await this.accountAdaptor.asyncFindById(accountInfo.id);
-    this.sessionWork()
+
+
+    await this.sessionWork()
   },
 
   methods: {
     async addNewLobby() {
 
-      // Save the new lobby
-      // save the lobby maker in the members list -rachid
+      // save the lobbymaker in the members of the new lobby list -rachid
       this.Lobby.members.push(this.currentAccount);
 
+      // Save the new lobby
       await this.lobbyAdaptor.asyncSave(this.currentAccount.id, this.Lobby);
       await this.lobbyAdaptor.asyncAddMemberToLobby(this.Lobby.id, this.currentAccount.id)
 
+      // set the lobbymaker -rachid
+      this.lobbyMaker = this.Lobby.lobbyMaker
+
       this.showNewLobbyForm = false;
       sessionStorage.setItem("idLobby", this.Lobby.id);
-      // this.Lobby = { name: "", openOrClosed: null, capacity: null, members: [] };
+      sessionStorage.setItem("LobbyData", JSON.stringify(this.Lobby));
 
-
+      // this.Lobby = { name: "", openOrClosed: null, capacity: null, members: [] }; - commented by rachid
       this.$emit("disableTab",true)
-
-    },changeToForm(value){
+    },
+    changeToForm(value){
       //changing to LobbyForm component
       this.showNewLobbyForm=value
-    }, updateLobby(updatedLobby) {
+    },
+    updateLobby(updatedLobby) {
       try {
-
-
         // Handle the updated lobby here
         console.log('Received updated lobby:', updatedLobby);
         // Optionally, you can update any local state related to the lobby
@@ -95,11 +99,13 @@ export default {
         this.LobbyId = JSON.parse(lobbyCreatedId);
         const foundLobbyInSession = await this.lobbyAdaptor.asyncFindById(this.LobbyId)
 
-        // If the lobby was created by the current user, show the lobby edit menu
-        if (foundLobbyInSession && foundLobbyInSession.lobbyMaker === this.currentAccount.id) {
+        // If the lobby was found in the session, show the lobby edit menu
+        if (foundLobbyInSession) {
+          const lobbyData = sessionStorage.getItem('LobbyData')
+          this.Lobby = JSON.parse(lobbyData);
           this.showNewLobbyForm = false;
         }
-        console.log("FOUND lobby maker IN SESSION: ", foundLobbyInSession ? foundLobbyInSession.lobbyMaker : 'No lobby found')
+        console.log("FOUND lobby maker IN SESSION: ", foundLobbyInSession ? foundLobbyInSession.lobbyMaker: 'No lobby found')
         console.log("SESSION ACCOUNT: ", this.currentAccount.id)
         console.log("SHOW FORM TRUE OR NOT: ", this.showNewLobbyForm)
       } else {
