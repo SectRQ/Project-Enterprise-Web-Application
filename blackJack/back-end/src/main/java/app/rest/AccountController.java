@@ -67,6 +67,25 @@ public class AccountController {
 
     }
 
+    @PostMapping(path = "/updateGames/{id}")
+    public ResponseEntity<Account> updateGames(@PathVariable Long id, @RequestBody Map<String, Integer> requestBody) {
+
+
+
+        Integer totalGamesPlayed = requestBody.get("totalGamesPlayed");
+        Account account = accountEntityRepository.findById(id);
+
+
+        if (account != null) {
+            account.setTotalGamesPlayed(totalGamesPlayed);
+            accountEntityRepository.save(account);
+            return ResponseEntity.ok(account);
+        } else {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
+        }
+
+    }
+
 
     @PostMapping("/setPlayerHand/{id}")
     public ResponseEntity<Account> setPlayerHand(@PathVariable long id, @RequestBody List<Card> newPlayerHand) {
@@ -276,6 +295,25 @@ public class AccountController {
         }
 
     }
+
+    @PostMapping(path = "/updateGamesPlayed/{id}")
+    public ResponseEntity<Account> updateGamesPlayed(@PathVariable Long id, @RequestBody Map<String, Integer> requestBody) {
+
+
+        Integer totalGamesPlayed = requestBody.get("totalGamesPlayed");
+        Account account = accountEntityRepository.findById(id);
+
+
+        if (account != null) {
+            account.setTotalGamesPlayed(totalGamesPlayed);
+            accountEntityRepository.save(account);
+            return ResponseEntity.ok(account);
+        } else {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
+        }
+
+    }
+
     @PostMapping(path = "/updateStreak/{id}")
     public ResponseEntity<Account> updateStreak(@PathVariable Long id, @RequestBody Map<String, Integer> requestBody) {
 

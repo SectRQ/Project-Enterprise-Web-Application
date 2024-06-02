@@ -77,10 +77,49 @@ export class accountAdaptor {
 
         return await response.json();
     }
+
+    async updateGamesPlayed(id, totalGamesPlayed) {
+        const body = JSON.stringify({totalGamesPlayed: totalGamesPlayed});
+
+        let response = await fetch(this.resourcesUrl + "/updateGamesPlayed/" + id, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: body,
+        });
+
+        if (!response.ok) {
+            console.error('Update failed session service:', response);
+            return null;
+        }
+
+        return await response.json();
+    }
+
     async updateStreak(id, streak) {
         const body = JSON.stringify({streak: streak});
 
         let response = await fetch(this.resourcesUrl + "/updateStreak/" + id, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: body,
+        });
+
+        if (!response.ok) {
+            console.error('Update failed session service:', response);
+            return null;
+        }
+
+        return await response.json();
+    }
+
+    async updateGames(id, totalGamesPlayed) {
+        const body = JSON.stringify({totalGamesPlayed: totalGamesPlayed});
+
+        let response = await fetch(this.resourcesUrl + "/updateGames/" + id, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

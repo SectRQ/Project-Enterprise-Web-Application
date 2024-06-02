@@ -51,7 +51,7 @@ public class Account {
     private double credits = 100000; // Credits user starts with
 
     @Column
-    private int totalGamesPlayed;
+    private int totalGamesPlayed = 0;
 
 
     @Column(length = 1000) // Adjust the length as needed
