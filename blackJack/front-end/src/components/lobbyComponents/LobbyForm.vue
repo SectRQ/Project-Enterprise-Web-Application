@@ -18,7 +18,7 @@
       </form>
     </div>
     <div v-if=!showNewLobbyForm>
-    <MadeLobby  :yourLobby="Lobby" @update-lobby="updateLobby(this.Lobby)" @delete-Lobby="changeToForm"></MadeLobby>
+    <MadeLobby  :yourLobby="Lobby" @update-lobby="updateLobby" @delete-Lobby="changeToForm"></MadeLobby>
     </div>
   </div>
 </template>
@@ -49,6 +49,7 @@ export default {
     this.currentAccount = await this.accountAdaptor.asyncFindById(accountInfo.id);
 
 
+    this.navigateNormalPlayerToLobby();
     await this.sessionWork()
   },
 
@@ -56,7 +57,6 @@ export default {
     async addNewLobby() {
 
       // save the lobbymaker in the members of the new lobby list -rachid
-      this.Lobby.members.push(this.currentAccount);
 
       // Save the new lobby
       await this.lobbyAdaptor.asyncSave(this.currentAccount.id, this.Lobby);
@@ -75,17 +75,27 @@ export default {
     changeToForm(value){
       //changing to LobbyForm component
       this.showNewLobbyForm=value
+
+      // set the Lobby values to null after deleting it - rachid
+      this.Lobby = {name:"", openOrClosed: null, capacity: null, members: [], lobbyMaker: null}
     },
     updateLobby(updatedLobby) {
       try {
-        // Handle the updated lobby here
-        console.log('Received updated lobby:', updatedLobby);
-        // Optionally, you can update any local state related to the lobby
-        for (let i = 0; i < updatedLobby.length; i++) {
-        this.Lobby.members[i] = updatedLobby[i];
 
-      }}catch (e){
+        console.log('Received updated lobby:', updatedLobby);
+
+        // Replace the members list with the updated members
+        this.Lobby = updatedLobby;
+
+      }catch (e){
         console.log(e)
+      }
+    },
+
+    // send a normal player to the normal lobby instead of edit/invite lobby - rachid
+    navigateNormalPlayerToLobby(){
+      if (this.Lobby && this.currentAccount.id !== this.Lobby.lobbyMaker){
+        this.$emit('navigateToJoinedLobby')
       }
     },
 

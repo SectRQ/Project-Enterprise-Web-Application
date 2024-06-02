@@ -28,14 +28,14 @@
     </div>
   </div>
 
-  <joined-lobby v-else @leaveLobby="leaveLobby"></joined-lobby>
+<!--  <joined-lobby v-else @leaveLobby="leaveLobby"></joined-lobby>-->
 </template>
 
 <script>
 import JoinedLobby from "@/components/lobbyComponents/joinedLobby.vue";
 
 export default {
-  components: { JoinedLobby },
+  // components: { JoinedLobby },
   inject: ['lobbyAdaptor', 'notificationService'],
   emits: ['disableTab'],
   data() {

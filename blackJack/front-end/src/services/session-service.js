@@ -206,6 +206,7 @@ export class SessionService {
     signOut() {
         console.log("Signing out...");
         this.saveTokenIntoBrowserStorage(null, null);
+        sessionStorage.clear()
         console.log("Signed out. token:", this._token);
     }
 

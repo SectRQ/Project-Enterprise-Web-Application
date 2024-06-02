@@ -9,11 +9,13 @@ import app.rest.exceptions.PreConditionFailedException;
 import app.rest.exceptions.PreConditionNotFoundException;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.persistence.Lob;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
@@ -44,6 +46,26 @@ public class LobbyController {
 
         return ResponseEntity.ok().body(lobby);
     }
+
+    // get the invitedTo lobby id
+    @GetMapping(path = "/invitedTo/{accountId}")
+    public ResponseEntity<Lobby> getInvitedToLobby(@PathVariable Long accountId) {
+
+        Account account = accountEntityRepository.findById(accountId);
+        Lobby invitedToLobby = lobbyRepository.findById(account.getInvitedTo().getId());
+        return ResponseEntity.ok().body(invitedToLobby);
+    }
+
+    // rachid added
+    @GetMapping(path = "/getMembers/{lobbyId}")
+    public ResponseEntity<Set<Account>> getMembers(@PathVariable Long lobbyId) {
+
+        Lobby lobby = lobbyRepository.findById(lobbyId);
+        Set <Account> members = lobby.getMembers();
+
+        return ResponseEntity.ok().body(members);
+    }
+
     // rachid edited
     @Transactional
     @PostMapping("/{lobbyId}/addMember/{accountId}")
@@ -54,14 +76,18 @@ public class LobbyController {
         if (existingLobby != null) {
 
             // Add the account to the member list of the lobby
-            existingLobby.getMembers().add(account);
+            Set<Account> members = existingLobby.getMembers();
+            members.add(account);
+            existingLobby.setMembers(members);
             account.setLobby(existingLobby);
 
             // Update the lobby in the repository
             lobbyRepository.save(existingLobby);
             accountEntityRepository.save(account);
 
-//            notificationDistributor.notify("lobby");
+            // notify all sessions subscribed to addedMembers about a new member added to lobby
+            notificationDistributor.notify("addedMembers", null);
+
             return ResponseEntity.ok(existingLobby);
         } else {
             // Lobby not found

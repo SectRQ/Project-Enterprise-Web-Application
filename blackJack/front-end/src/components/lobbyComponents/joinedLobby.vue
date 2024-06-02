@@ -4,8 +4,11 @@
       <h1>Lobby name: {{ yourLobby.name }}</h1>
       <h5>Members:</h5>
       <ul class="member-list">
-        <li v-for="member in yourLobby.members" :key="member.id" class="member">
+        <li v-for="member in this.members"
+            :key="member.id"
+            class="member">
           {{ member.displayName }}
+
         </li>
       </ul>
     </div>
@@ -23,7 +26,9 @@ export default {
       yourLobby: null,
       selectedSlot: null,
       currentAccountId: null,
-      leavedLobby: false
+      leavedLobby: false,
+      lobbyId: null,
+      members: null,
     };
   },
   beforeUnmount() {
@@ -36,7 +41,7 @@ export default {
       this.currentAccountId = accountInfo.id;
     }
     await this.getData();
-    console.log(this.yourLobby)
+    console.log("MEMBERS in joind: ", this.yourLobby.members)
 
     // added rachid
     // this.notificationService.subscribe("lobby", this.updateLobby);
@@ -44,7 +49,10 @@ export default {
   methods: {
     async leaveLobby() {
       try {
-        await this.lobbyAdaptor.asyncRemoveMember(sessionStorage.getItem("idLobby"), this.currentAccountId);
+        await this.lobbyAdaptor.asyncRemoveMember(this.yourLobby.id, this.currentAccountId);
+        sessionStorage.setItem('idLobby', null)
+        sessionStorage.setItem('LobbyData', null)
+
         this.$emit("leave-lobby", false);
       } catch (error) {
         console.error('Error leaving lobby:', error);
@@ -54,6 +62,7 @@ export default {
       try {
         if (sessionStorage.getItem("idLobby")) {
           this.yourLobby = await this.lobbyAdaptor.asyncFindById(sessionStorage.getItem("idLobby"));
+          this.members = await this.lobbyAdaptor.getLobbyMembers(sessionStorage.getItem('idLobby'))
         }
       } catch (error) {
         console.error('Error fetching lobby data:', error);
@@ -64,13 +73,12 @@ export default {
       this.$router.push("/multiplayer")
     },
     // added rachid
-    // async updateLobby() {
-    //   // Fetch the updated lobby data from the server
-    //   const updatedLobby = await this.lobbyAdaptor.asyncFindById(this.lobbyId);
-    //   // Update the lobby state
-    //   this.yourLobby.members = updatedLobby.members;
-    // }
-
+    async updateLobby() {
+      // Fetch the updated lobby data from the server
+      const updatedLobby = await this.lobbyAdaptor.asyncFindById(this.lobbyId);
+      // Update the lobby state
+      this.yourLobby.members.push(updatedLobby.members)
+    }
   }
 }
 </script>
@@ -80,6 +88,7 @@ export default {
   color: white;
   list-style-type: none;
   padding: 0;
+  margin-bottom: 10%;
 }
 
 .member {
@@ -98,7 +107,7 @@ export default {
   border-radius: 5px;
   cursor: pointer;
   transition: background-color 0.3s ease;
-  margin: 10px;
+  margin-right: 10px;
 }
 
 .button:hover {

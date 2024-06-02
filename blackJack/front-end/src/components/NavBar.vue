@@ -80,9 +80,11 @@ export default {
     this.userId = accountInfo.id;
 
     const account = await this.accountAdaptor.asyncFindById(this.userId)
-    await this.notificationService.subscribe(account.id, this.handleInvite)
 
-    this.invitedToLobby = account.invitedTo
+    console.log(this.invitedToLobby)
+
+    // listen to changes for a specific id
+    await this.notificationService.subscribe(account.id, this.handleInvite)
   },
   methods:{
     signingOut() {
@@ -93,16 +95,18 @@ export default {
       this.hasInvite = true;
     },
     async joinLobbyBtn(){
-      if (this.invitedToLobby !== null) {
+      this.invitedToLobby = await this.lobbyAdaptor.findInvitedTo(this.userId)
+      if (this.invitedToLobby) {
         console.log("INVITED LOBBY: "+this.invitedToLobby.id)
         sessionStorage.setItem('idLobby', this.invitedToLobby.id)
         this.hideTheModal();
         this.$router.push("/lobby");
         this.hasInvite = false
         await this.lobbyAdaptor.asyncAddMemberToLobby(this.invitedToLobby.id, this.userId)
+        const lobbySentTo = await this.lobbyAdaptor.asyncFindById(this.invitedToLobby.id)
+        sessionStorage.setItem("LobbyData", JSON.stringify(lobbySentTo));
       } else {
         console.log("No lobby invitation found");
-        console.log(this.invitedToLobby)
       }
 
 

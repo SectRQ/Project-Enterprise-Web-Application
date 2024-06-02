@@ -224,4 +224,26 @@ export class lobbyAdaptor {
             throw error;
         }
     }
+    async findInvitedTo(accountId) {
+        const response = await fetch(this.resourcesUrl + "/invitedTo/" + accountId, {
+            method: 'GET',
+        });
+
+        if (response.ok) {
+            return await response.json();
+        } else {
+            throw new Error('Failed to fetch user profile');
+        }
+    }
+    async getLobbyMembers(lobbyId) {
+        const response = await fetch(this.resourcesUrl + "/getMembers/" + lobbyId, {
+            method: 'GET',
+        });
+
+        if (response.ok) {
+            return await response.json();
+        } else {
+            throw new Error('Failed to fetch user profile');
+        }
+    }
 }

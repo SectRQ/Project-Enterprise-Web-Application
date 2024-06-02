@@ -4,14 +4,12 @@
       <h1>Lobby name: {{ this.yourLobby.name }}</h1>
       <h5>Members:</h5>
       <ul class="member-list">
-        <li>
-          <div v-for="member in this.yourLobby.members" :key="member.id" class="member">
-            {{ member.displayName }}<span v-if="member.id === this.lobbyMaker"> (host)</span>
-            <button v-if="member.id !== this.lobbyMaker" @click="removeMember(member.id)" class="delete-button">❌</button>
-          </div>
+        <li v-for="member in this.members" :key="member.id" class="member">
+          {{ member.displayName }}<span v-if="member.id === this.lobbyMaker.id"> (host)</span>
+          <button v-if="member.id !== this.lobbyMaker.id" @click="removeMember(member.id)" class="delete-button">❌</button>
         </li>
       </ul>
-      <button @click="openFriendsPopup(true)" class="add-button">+</button>
+      <i @click="openFriendsPopup(true)" class="bi bi-plus-square"></i>
     </div>
     <button @click="deleteLobby(true)" class="delete-lobby-button">Delete Lobby</button>
     <button @click="startTable" class="green-button">start game</button>
@@ -51,24 +49,25 @@ export default {
       gameStarted: null,
       lobbyMade:true,
       currentAccount: null,
-      lobbyMaker: this.yourLobby ? this.yourLobby.lobbyMaker : null
+      lobbyMaker: this.yourLobby ? this.yourLobby.lobbyMaker : null,
     };
   },
   async created() {
 
+    // const lobbyInfoString = sessionStorage.getItem('LobbyData')
+    // const lobbyInfo = JSON.parse(lobbyInfoString)
+    // this.members = lobbyInfo.members
+    this.members = await this.lobbyAdaptor.getLobbyMembers(this.yourLobby.id)
+
     const accountInfoString = sessionStorage.getItem('token_ACC');
-
-    // Parse the JSON string into a JavaScript object to use the info
     const accountInfo = JSON.parse(accountInfoString);
-
-    // Access the id property of the account information object
     this.currentAccount = await this.accountAdaptor.asyncFindById(accountInfo.id);
     this.friends = this.currentAccount.friends;
 
-    // this.yourLobby = JSON.parse(this.lobbyData)
-    console.log("MEMBERS: ", this.yourLobby.members)
-    console.log("LOBBY MAKER: ", this.yourLobby.lobbyMaker)
+    this.notificationService.subscribe("addedMembers", this.listenToMemberChange)
 
+    console.log("MEMBERS: ", this.members)
+    console.log("LOBBY MAKER: ", this.yourLobby.lobbyMaker)
   },
   methods: {
 
@@ -82,19 +81,24 @@ export default {
     // rachid edited
     async inviteFriend(friend) {
       try {
-        let updatedLobby = await this.accountAdaptor.asyncInvite(this.currentAccount.id, friend.id, this.lobbyId);
+        await this.accountAdaptor.asyncInvite(this.currentAccount.id, friend.id, this.lobbyId);
 
-
-        if (!updatedLobby || typeof updatedLobby !== 'object') {
-          throw new Error('Invalid lobby data returned');
-        }
-
-        this.$emit('update-lobby', updatedLobby.members);
         this.selectedSlot = null;
       } catch (error) {
         console.error('Error inviting friend:', error);
       }
-    }, deleteLobby(newValue) {
+    },
+    // listen to addMembers change
+    async listenToMemberChange(){
+      const updatedLobby = await this.lobbyAdaptor.asyncFindById(this.yourLobby.id);
+      this.members = updatedLobby.members;  // Update the members array
+      sessionStorage.setItem('LobbyData', JSON.stringify(updatedLobby))
+      this.$emit('update-lobby', updatedLobby);
+
+      console.log("UPDATED LOBBY MEMBER CHANGE: ", updatedLobby.members)
+    },
+
+    deleteLobby(newValue) {
       this.$emit('delete-Lobby',newValue);
       this.lobbyAdaptor.asyncDeleteById(this.lobbyId);
       sessionStorage.setItem('idLobby',null);
@@ -124,6 +128,7 @@ export default {
   color: white;
   list-style-type: none;
   padding: 0;
+  margin-bottom: 5%;
 }
 
 .member {
@@ -146,7 +151,6 @@ export default {
 .delete-lobby-button{
   color: white;
   font-size: 15px;
-  margin: 10px;
   background-color: darkred;
   border: 1px solid black;
   width: 100px;
@@ -170,8 +174,7 @@ export default {
   background-color: #f00; /* Red color */
   color: #fff;
   border: none;
-  border-radius: 50%;
-  width: 30px;
+  width: 50px;
   height: 30px;
   font-size: 20px;
   cursor: pointer;
@@ -218,15 +221,8 @@ export default {
   cursor: pointer;
 }
 
-.add-button {
-  background-color: #000; /* Black color */
-  color: #fff;
-  border: none;
-  border-radius: 50%;
-  width: 30px;
-  height: 30px;
-  font-size: 20px;
+.bi-plus-square{
   cursor: pointer;
-  margin-right: 10px;
+  font-size: 25px;
 }
 </style>

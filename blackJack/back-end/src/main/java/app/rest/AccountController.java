@@ -188,6 +188,7 @@ public class AccountController {
         }
     }
 
+
     @GetMapping(path = "{id}", produces = "application/json")
     public ResponseEntity<Account> getSessionAccount(@PathVariable() long id) {
         Account account = this.accountEntityRepository.findById(id);
@@ -345,7 +346,6 @@ public class AccountController {
         }
 
     }
-
 
     @DeleteMapping(path = "/{id}")
     public ResponseEntity<Account> deleteAccount(@PathVariable Long id) {

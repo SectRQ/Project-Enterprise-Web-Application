@@ -50,9 +50,9 @@ export default {
 
   }, computed: {
     filteredFriends() {
-      const lowerCaseSearch = this.search.toLowerCase();
-      return this.friends.filter((friend) => {
-        return friend.displayName.toLowerCase().includes(lowerCaseSearch);
+      return this.friends.filter(friend => {
+        // Ensure the property exists before calling toLowerCase
+        return friend.name && friend.name.toLowerCase().includes(this.search.toLowerCase());
       });
     }
 

@@ -2,27 +2,26 @@
   <div>
     <div class="lobby-container">
       <div class="header">
-        <h1 v-if="selectedTab === 'lobby'" class="lobby-title">Your Lobby</h1>
-        <h1 v-else class="lobby-title">Joinable Lobbies</h1>
+        <h1 v-if="selectedTab === 'lobbyForm'" class="lobby-title">Your Lobby</h1>
+        <h1 v-else class="lobby-title">Joined Lobby</h1>
 
         <div class="tab-container">
           <button class="tab" id="createdLobby"
-                  :class="{ 'active-tab': selectedTab === 'lobby', 'tab-disabled': isLobbyJoined }"
-                  @click="selectedTab = 'lobby'">Your Lobby
+                  :class="{ 'active-tab': selectedTab === 'lobbyForm'}">Your Lobby
           </button>
 
           <button class="tab" id="joinAbleLobbies"
-                  :class="{ 'active-tab': selectedTab === 'joinableGames', 'tab-disabled': isLobbyCreated }"
-                  @click="selectedTab = 'joinableGames'">Joinable Games
+                  :class="{ 'active-tab': selectedTab === 'joinedLobby'}">Joined Lobby
           </button>
         </div>
       </div>
 
-      <div v-if="selectedTab === 'lobby'">
+      <div v-if="selectedTab === 'lobbyForm'">
         <LobbyForm @disableTab="tabDisabledLobbyCreated"></LobbyForm>
       </div>
-      <div v-if="selectedTab === 'joinableGames'">
-        <JoinAbleLobbies @disableTab="tabDisabledLobbyJoined"></JoinAbleLobbies>
+      <div v-if="selectedTab === 'joinedLobby'">
+<!--        <joined-lobby></joined-lobby>-->
+        <joined-lobby @disableTab="tabDisabledLobbyJoined" @leaveLobby="leaveLobby"></joined-lobby>
       </div>
     </div>
   </div>
@@ -30,20 +29,48 @@
 
 <script>
 import LobbyForm from "@/components/lobbyComponents/LobbyForm.vue";
-import JoinAbleLobbies from "@/components/lobbyComponents/JoinAbleLobbies.vue";
+import JoinedLobby from "@/components/lobbyComponents/joinedLobby.vue";
+import MadeLobby from "@/components/lobbyComponents/MadeLobby";
 
 export default {
-  components: {JoinAbleLobbies, LobbyForm },
+  components: {JoinedLobby, LobbyForm},
+  inject: ['accountAdaptor', 'lobbyAdaptor'],
   data() {
     return {
-      selectedTab: 'lobby',
+      selectedTab: 'lobbyForm',
       lobbyCreated: null,
       lobbyJoined: null,
+      currentAccount: null,
+      sessionLobby: null,
+      joinedLobby: false,
+
     };
+  },
+  async created() {
+
+    const accountInfoString = sessionStorage.getItem('token_ACC');
+
+    // Parse the JSON string into a JavaScript object to use the info
+    const accountInfo = JSON.parse(accountInfoString);
+
+    // Access the id property of the account information object
+    this.currentAccount = await this.accountAdaptor.asyncFindById(accountInfo.id);
+
+    const lobbyId = sessionStorage.getItem('idLobby');
+    if (lobbyId) {
+      const lobby = await this.lobbyAdaptor.asyncFindById(lobbyId);
+      this.sessionLobby = lobby
+      if (lobby && lobby.lobbyMaker !== this.currentAccount.id) {
+        this.selectedTab = 'joinedLobby';
+      } else {
+        this.selectedTab = 'lobbyForm'
+      }
+    }
+    console.log("SELECTED TAB: ", this.selectedTab)
   },
   computed: {
     isLobbyCreated() {
-      return this.lobbyCreated !== null;
+      return sessionStorage.getItem('idLobby') !== null;
     },
     isLobbyJoined() {
       return this.lobbyJoined !== null;
@@ -58,6 +85,10 @@ export default {
       this.lobbyJoined = value;
       sessionStorage.setItem('lobbyJoined', JSON.stringify(value)); // Save state to sessionStorage
       console.log("Joinable lobby status:", value);
+    },
+    // where to be when lobby leaved
+    leaveLobby() {
+      this.selectedTab = 'lobbyForm';
     },
   },
 };
@@ -99,9 +130,6 @@ export default {
   cursor: pointer;
   transition: background-color 0.3s ease;
   border-radius: 20px;
-}
-
-.tab-disabled {
   pointer-events: none;
   opacity: 0.5;
 }

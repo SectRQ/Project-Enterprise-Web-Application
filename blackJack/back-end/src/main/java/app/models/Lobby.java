@@ -4,6 +4,7 @@ import app.rest.converter.CardSetConverter;
 import com.fasterxml.jackson.annotation.JsonView;
 import jakarta.persistence.*;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -36,7 +37,7 @@ public class Lobby {
     private Set<Card> dealerHand;
     @OneToMany(mappedBy = "lobby", fetch = FetchType.LAZY)
     @JsonView({ViewClasses.Summary.class})
-    private Set<Account> members;
+    private Set<Account> members = new HashSet<>();
     private int capacity;
 
     // rachid added
