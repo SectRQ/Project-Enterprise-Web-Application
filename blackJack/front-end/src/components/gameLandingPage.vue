@@ -1,5 +1,4 @@
 <template>
-  <nav-bar></nav-bar>
   <div class="landing-page">
     <h1>what mode do you want to play</h1>
     <router-link to="/play" class="ssss">
@@ -12,11 +11,8 @@
 </template>
 
 <script>
-import NavBar from "@/components/NavBar.vue";
-
 export default {
-  components: {NavBar}
-
+  name: "gameLandingPage"
 }
 </script>
 
