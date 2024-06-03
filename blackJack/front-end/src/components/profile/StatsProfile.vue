@@ -8,7 +8,7 @@
       <!--      <input type="file" @change="onFileChange" ref="fileInput" style="display: none">-->
 
     </div>
-<!--Friend request add    -->
+    <!--Friend request add    -->
 
     <div class="profile-container">
       <div class="profile-header">
@@ -30,12 +30,15 @@
           <!--          </select>-->
           <span class="selected"> {{ this.selectedCountry }} </span>
         </div>
-<!--        <button class="add-friend-btn" @click="friendRequest">-->
-<!--          Voeg toe als vriend-->
-<!--        </button>-->
+        <!--        <button class="add-friend-btn" @click="friendRequest">-->
+        <!--          Voeg toe als vriend-->
+        <!--        </button>-->
         <div>
-          <button v-if="!areFriends && ownProfile == false" class="add-friend-btn" @click="addFriend">Add Friend</button>
-          <button v-else-if="areFriends && ownProfile == false" class="remove-friend-btn" @click="removeFriend">Remove Friend</button>
+          <button v-if="!areFriends && ownProfile == false" class="add-friend-btn" @click="addFriend">Add Friend
+          </button>
+          <button v-else-if="areFriends && ownProfile == false" class="remove-friend-btn" @click="removeFriend">Remove
+            Friend
+          </button>
         </div>
       </div>
       <div class="profile-stats">
@@ -70,7 +73,7 @@ import navBar from "@/components/NavBar.vue";
 
 export default {
   components: {navBar},
-  inject: ['sessionService','notificationService','accountAdaptor'],
+  inject: ['sessionService', 'notificationService', 'accountAdaptor'],
   name: "StatsProfile",
   data() {
     return {
@@ -98,9 +101,9 @@ export default {
     this.fetchUserProfile();
   },
   async created() {
-     await this.checkFriendship();
+    await this.checkFriendship();
     // this.setAccount()
-   },
+  },
   methods: {
     async checkFriendship() {
 
@@ -114,7 +117,7 @@ export default {
 
       const friendId = this.userId; // define your friend ID
 
-      if (this.accountId == friendId){
+      if (this.accountId == friendId) {
         this.ownProfile = true;
       } else {
         this.ownProfile = false;
@@ -129,7 +132,7 @@ export default {
         this.areFriends = false
       }
     },
-    async removeFriend(){
+    async removeFriend() {
       const accountInfoString = sessionStorage.getItem('token_ACC');
 
       // Parse the JSON string into a JavaScript object to use the info
@@ -142,7 +145,7 @@ export default {
       await this.accountAdaptor.asyncRemoveFriend(this.accountId, friendId);
       this.areFriends = false;
     },
-    async addFriend(){
+    async addFriend() {
       const accountInfoString = sessionStorage.getItem('token_ACC');
 
       // Parse the JSON string into a JavaScript object to use the info
@@ -206,11 +209,15 @@ export default {
 
 
 <style scoped>
+
 .add-friend-btn {
-  width: 20%;
-  height: 30%;
+  width: 25%;
+  height: 35%;
   margin-left: 10%;
-margin-bottom: 10%;
+  margin-bottom: 10%;
+  background-color: darkolivegreen;
+  color: white;
+
 }
 
 .selected {
@@ -240,7 +247,7 @@ margin-bottom: 10%;
   font-size: 25px;
   color: white;
   margin-left: 30em;
-  margin-top: 10em;
+  margin-top: 22em;
 }
 
 .profile-information {
@@ -304,6 +311,14 @@ margin-bottom: 10%;
   background-position: center;
   z-index: -1;
 }
+.remove-friend-btn {
+  width: 35%;
+  height: 45%;
+  margin-left: 10%;
+  margin-bottom: 10%;
+  background-color: darkred;
+  color: white;
+}
 
 @media screen and (max-width: 1600px) {
   .profile-information {
@@ -314,6 +329,8 @@ margin-bottom: 10%;
 
   }
 }
+
+
 @media screen and (min-width: 1600px) {
   .profile-information {
     margin-left: 15em;
@@ -336,6 +353,21 @@ margin-bottom: 10%;
   .profile-information {
     margin-left: 7em;
     margin-top: 20em;
+    grid-gap: 20px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .profile-stats {
+    margin-top: 6em;
+    margin-bottom: 4em;
+    grid-gap: 2px;
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media screen and (min-width: 2000px) {
+  .profile-information{
+    margin-left: 20em;
+    margin-top: 28em;
     grid-gap: 20px;
     grid-template-columns: repeat(2, 1fr);
   }

@@ -61,7 +61,7 @@ export default {
       selectedOption: 'Wins',
       selectedStatistic: null,
       currentPage: 1,
-      perPage: 3,
+      perPage: 6,
       search: '',
       showingAccount: false,
       selectedFile: null,
@@ -99,7 +99,6 @@ export default {
         return filteredStatistics.sort((a, b) => b.credits - a.credits);
       }
     },
-
     rankedStatistics() {
       let ranking = [];
       for (let i = 0; i < this.filteredCards.length; i++) {
@@ -110,7 +109,6 @@ export default {
       return ranking;
     }
   },
-
   methods: {
     async showAccount(id) {
       this.$router.push(`/statsProfile/${id}`);

@@ -269,30 +269,6 @@ export default {
         return `data:image/png;base64,${this.profilePicture}`;
       }
     }
-
-
-
-    // onFileChange(e) {
-    //   const file = e.target.files[0];
-    //   this.profilePicture = URL.createObjectURL(file);
-    // },
-
-
-    // async updateEmail() {
-    //   try {
-    //     const response = await axios.put(`http://localhost:8085/authentication/updateEmail/${this.userId}`, {
-    //       email: this.newEmail
-    //     });
-    //
-    //     // Update the email in the frontend
-    //     this.email = this.newEmail;
-    //
-    //     // Clear the newEmail field
-    //     this.newEmail = '';
-    //   } catch (error) {
-    //     console.error('Error updating email:', error);
-    //   }
-    // }
   },
 }
 </script>
