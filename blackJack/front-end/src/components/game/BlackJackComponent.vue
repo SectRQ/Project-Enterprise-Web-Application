@@ -1,5 +1,4 @@
 <template>
-  <navBar></navBar>
   <router-link to="/rules">
     <img src="../../assets/rules.png" alt="Rules" class="rules-icon">
   </router-link>
@@ -102,7 +101,6 @@ import navBar from "@/components/NavBar.vue";
 
 export default {
   components: {
-    navBar,
     Card
   },
   inject: ['sessionService', "accountAdaptor","lobbyAdaptor"],

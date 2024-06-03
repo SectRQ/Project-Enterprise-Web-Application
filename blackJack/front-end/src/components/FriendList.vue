@@ -1,5 +1,4 @@
 <template>
-  <NavBar></NavBar>
   <h2 class="title">Your Friends</h2>
   <div class="inputContainer">
 
@@ -25,10 +24,8 @@
 </template>
 
 <script>
-import NavBar from "@/components/NavBar.vue";
 
 export default {
-  components: {NavBar},
   inject: ['accountAdaptor'],
 
   data() {

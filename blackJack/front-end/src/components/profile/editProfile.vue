@@ -1,6 +1,5 @@
 <template>
   <div>
-    <navBar></navBar>
     <div class="profile-page">
       <div class="profile-container">
         <div class="profile-houder ">
@@ -37,10 +36,8 @@
 </template>
 
 <script>
-import navBar from "@/components/NavBar.vue";
 
 export default {
-  components: { navBar },
   name: "editProfile",
   data() {
     return {

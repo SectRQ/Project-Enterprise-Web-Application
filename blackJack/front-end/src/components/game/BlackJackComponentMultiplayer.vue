@@ -1,5 +1,4 @@
 <template>
-  <navBar></navBar>
   <router-link to="/rules">
     <img src="../../assets/rules.png" alt="Rules" class="rules-icon">
   </router-link>

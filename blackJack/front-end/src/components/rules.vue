@@ -1,5 +1,4 @@
 <template>
-  <navBar></navBar>
   <div class="container rules-page-style">
     <div class="row justify-content-center">
       <div class="col-12">
@@ -29,11 +28,9 @@
 </template>
 
 <script>
-import navBar from "@/components/NavBar.vue";
 
 export default {
-  components: { navBar },
-  name: "rules",
+  name: "rulesComponent",
   data() {
     return {
       rules: [

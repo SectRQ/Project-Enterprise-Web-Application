@@ -1,5 +1,4 @@
 <template>
-  <navBar></navBar>
   <article class="total">
     <div class="profile-page">
 
@@ -68,11 +67,9 @@
 </template>
 
 <script>
-import navBar from "@/components/NavBar.vue";
 
 
 export default {
-  components: {navBar},
   inject: ['sessionService', 'notificationService', 'accountAdaptor'],
   name: "StatsProfile",
   data() {
