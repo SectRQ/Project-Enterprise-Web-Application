@@ -9,37 +9,37 @@
         <ul>
           <li>
             <router-link to="/gamelandingpage">
-              <i :class="{ 'bi bi-play-fill': true, active: $route.path === '/gamelandingpage' }"></i>
+              <i :class="{ 'i bi bi-play-fill': true, active: $route.path === '/gamelandingpage' }"></i>
             </router-link>
           </li>
           <li>
             <router-link to="/profile">
-              <i :class="{ 'bi bi-person-fill': true, active: $route.path === '/profile' }"></i>
+              <i :class="{ ' i bi bi-person-fill': true, active: $route.path === '/profile' }"></i>
             </router-link>
           </li>
           <li>
             <router-link to="/friendList">
-              <i :class="{ 'bi bi-people-fill': true, active: $route.path === '/friendList' }"></i>
+              <i :class="{ 'i bi bi-people-fill': true, active: $route.path === '/friendList' }"></i>
             </router-link>
           </li>
           <li>
             <router-link to="/statistics">
-              <i :class="{ 'bi bi-bar-chart-fill': true, active: $route.path === '/statistics' }"></i>
+              <i :class="{ 'i bi bi-bar-chart-fill': true, active: $route.path === '/statistics' }"></i>
             </router-link>
           </li>
           <li>
             <router-link to="/rules">
-              <i :class="{ 'bi bi-question-circle': true, active: $route.path === '/rules' }"></i>
+              <i :class="{ 'i bi bi-question-circle': true, active: $route.path === '/rules' }"></i>
             </router-link>
           </li>
           <li>
             <router-link to="/shop">
-              <i :class="{ 'bi bi-shop': true, active: $route.path === '/shop' }"></i>
+              <i :class="{ 'i bi bi-shop': true, active: $route.path === '/shop' }"></i>
             </router-link>
           </li>
           <li class="login-holder">
             <router-link to="/login" @click="signingOut">
-              <i class="bi bi-box-arrow-right"></i>
+              <i class="i bi bi-box-arrow-right"></i>
             </router-link>
           </li>
           <li v-if="hasInvite">
@@ -174,10 +174,13 @@ button{
   text-decoration: none;
   cursor: pointer;
 }
-
-.bi.active {
-  color: white;
-}.bi {
+.bi-envelope-exclamation-fill{
+  color: cadetblue;
+  font-size: 30px;
+}
+.i.active {
+  color: green;
+}.i {
   font-size: 30px;
   color: #777777;
 }
@@ -196,7 +199,7 @@ button{
 }
 
 .sidebar .bi:hover {
-  color: white;
+  color: green;
 }
 
 li {
@@ -229,18 +232,7 @@ ul {
   border-bottom: 1px solid darkgreen;
   border-radius: 30%;
 }
-.modal-btn {
-  color: white;
-  font-size: 15px;
-  margin: 10px;
-  background-color: #1a713c;
-  border: 1px solid black;
-  width: 100px;
-  height: 30px;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
+
 
 @media only screen and (max-width: 990px) {
   .sidebar {
