@@ -1,19 +1,15 @@
 <template>
   <article class="total">
     <div class="profile-page">
-
       <img :src="profilePicture ? `data:image/png;base64,${profilePicture}` : require('@/assets/defaultNPC.png')"
            alt="Profile image" class="round-image" @click="triggerFileInput">
       <input type="file" @change="onFileChange" ref="fileInput" style="display: none">
-
     </div>
     <div class="profile-container">
       <div class="profile-header">
-
       </div>
       <div class="delete-container">
         <button @click="deleteProfile(true)" class="delete-profile-btn">Delete profile</button>
-
         <!--         Popup for Deleting profile -->
         <div class="popup-overlay" v-if="showDeleteModal !== false">
           <div class="popup">
@@ -24,16 +20,11 @@
             </div>
           </div>
         </div>
-
-
         <article class="verwijderd-popup">
-          <!-- andere template code -->
           <div v-if="profileDeleted" class="success-message">
             Your profile has been successfully deleted
           </div>
-          <!-- andere template code -->
         </article>
-
       </div>
       <div class="profile-information">
         <h2 class="username">
@@ -42,30 +33,13 @@
           <input v-else type="text" v-model="displayName" @blur="editingName = false; updateName()"/>
         </h2>
         <h2 class="email user-detail">Mail: {{ this.email }}</h2>
-
         <div class="optionBar" style="display: flex; align-items: center;">
           <h3 class="country">Country</h3>
-
           <select v-model="selectedCountry" @change="updateCountry" class="selected">
             <option v-for="country in countries">{{ country.code }}</option>
           </select>
-
         </div>
-
       </div>
-
-
-      <!--      <div class="delete-container">-->
-      <!--        <button @click="showDeleteModal = true" class="delete-profile-btn">Je profiel verwijderen</button>-->
-      <!--      </div>-->
-      <!--      <div v-if="showDeleteModal" class="modal-overlay">-->
-      <!--        <div class="modal">-->
-      <!--          <h3>Weet je zeker dat je je profiel wilt verwijderen?</h3>-->
-      <!--          <button @click="confirmDelete" class="confirm-delete-btn">Ja, verwijder</button>-->
-      <!--          <button @click="showDeleteModal = false" class="cancel-btn">Annuleren</button>-->
-      <!--        </div>-->
-      <!--      </div>-->
-
       <div class="profile-stats">
         <div class="stat">
           <p class="info">Matches won</p>
@@ -85,15 +59,10 @@
         </div>
       </div>
     </div>
-
-
   </article>
-
-
 </template>
 
 <script>
-// import axios from "axios";
 import {router} from "@/router";
 
 export default {
@@ -143,8 +112,6 @@ export default {
         {code: 'SE'},
         {code: 'CH'},
       ],
-
-
     };
   },
   mounted() {

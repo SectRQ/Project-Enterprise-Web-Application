@@ -34,10 +34,6 @@
                   <p class="card-text credits">Total credits : ${{ user.credits ? user.credits : 0 }}</p>
                 </div>
               </div>
-              <div class="flag">
-                <p class="nameCountry">Country:</p>
-                <p  class="nameCountry">{{ user.country }}</p>
-              </div>
             </div>
           </div>
         </div>
