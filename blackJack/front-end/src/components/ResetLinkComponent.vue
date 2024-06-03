@@ -1,4 +1,7 @@
 <template>
+  <div class="alert alert-danger" role="alert" v-if="!isPasswordValid">
+    Password must contain at least one lowercase letter, one uppercase letter and one special character
+  </div>
   <div class="container-fluid">
     <h2>Password reset</h2>
     <span>{{ passwordMatch }}</span>
@@ -24,15 +27,32 @@ export default {
       confirmPassword: "",
       activationCode: "",
       passwordMatch: "Enter your new password below",
+      isPasswordValid: true,
     }
   },
   created() {
     this.activationCode = this.$route.query.token
   },
   methods: {
+    validatePassword(password) {
+      // Require at least one lowercase letter, one uppercase letter, and one special character
+      const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*]).+$/;
+      return regex.test(password);
+    },
     async resetPassword() {
       if (this.password !== this.confirmPassword) {
         this.passwordMatch = "Passwords do not match!"
+        return;
+      }
+      if (!this.validatePassword(this.password)) {
+        console.log("Password must contain at least one lowercase letter, one uppercase letter and one special character");
+        this.isPasswordValid = false; // Set isPasswordValid to false if the password is invalid
+
+        // Set isPasswordValid to true after 5 seconds
+        setTimeout(() => {
+          this.isPasswordValid = true;
+        }, 5000);
+
         return;
       }
       const updatePassword = await this.sessionService.updatePassword(this.activationCode, this.password, this.confirmPassword);
@@ -46,6 +66,11 @@ export default {
 </script>
 
 <style scoped>
+.alert-danger {
+  margin-top: 40px;
+  text-align: center;
+  font-size: 30px;
+}
 h2 {
   margin-top: 40px;
   text-align: center;
@@ -68,6 +93,7 @@ a {
 }
 
 .container-fluid {
+  z-index:-1;
   text-align: center;
   background-image: url('../assets/cardss.png'), url('../assets/green-casino.jpg');
   background-blend-mode: darken;
