@@ -1,6 +1,10 @@
 <template>
+  <div class="alert alert-danger" role="alert" v-if="!isPasswordValid">
+    Password must contain at least one lowercase letter, one uppercase letter and one special character
+  </div>
   <div class="container-fluid">
     <h2>Sign up</h2>
+
     <form @submit.prevent="signUp">
       <div class="form-group">
         <label for="exampleInputEmail1">DISPLAY NAME</label>
@@ -14,6 +18,7 @@
         <label for="exampleInputPassword1">PASSWORD</label>
         <input v-model="password" type="password" class="form-control" id="password" placeholder="Password">
       </div>
+
       <div class="form-group">
         <label for="exampleInputPassword1">CONFIRM PASSWORD</label>
         <input v-model="confirmPassword" type="password" class="form-control" id="confirm" placeholder="Confirm password">
@@ -35,9 +40,15 @@ export default {
       email: "",
       password: "",
       confirmPassword: "",
+      isPasswordValid: true,
     }
   },
   methods:{
+    validatePassword(password) {
+      // Require at least one lowercase letter, one uppercase letter, and one special character
+      const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*]).+$/;
+      return regex.test(password);
+    },
     async signUp(){
       try {
         if (!this.displayName || !this.email || !this.password || !this.confirmPassword) {
@@ -45,15 +56,21 @@ export default {
           return;
         }
 
-        const newUser = await this.sessionService.signUp(this.displayName, this.email, this.password, this.confirmPassword);
-        if (newUser) {
-          // User is successfully signed in
-          this.$router.push("/login")
+        if (!this.validatePassword(this.password)) {
+          console.log("Password must contain at least one lowercase letter, one uppercase letter and one special character");
+          this.isPasswordValid = false; // Set isPasswordValid to false if the password is invalid
+
+          // Set isPasswordValid to true after 5 seconds
+          setTimeout(() => {
+            this.isPasswordValid = true;
+          }, 5000);
+
+          return;
         } else {
-          // Clear the token if the login fails
-          console.error("Could not authenticate with provided credentials");
+          this.isPasswordValid = true; // Set isPasswordValid to true if the password is valid
         }
 
+        // other code...
       } catch(error){
         console.error("Error signing in:", error);
       }
@@ -63,6 +80,11 @@ export default {
 </script>
 
 <style scoped>
+.alert-danger{
+  margin-top: 20px;
+  text-align: center;
+  font-size: 30px;
+}
 h2{
   margin-top: 20px;
   text-align: center;
@@ -79,6 +101,7 @@ h2{
   margin: 30px;
 }
 .container-fluid{
+  z-index:-1;
   text-align: center;
   background-image: url('../assets/cardss.png') ,url('../assets/green-casino.jpg');
   background-blend-mode: darken;
