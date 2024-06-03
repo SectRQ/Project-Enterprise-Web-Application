@@ -65,9 +65,8 @@ export default {
     this.friends = this.currentAccount.friends;
 
 
-    this.notificationService.subscribe("addedMembers", this.listenToMemberChange)
-    this.memberDisplay()
-    console.log("MEMBERS: ", this.members)
+    await this.notificationService.subscribe("addedMembers", this.listenToMemberChange)
+    await this.memberDisplay()
     console.log("LOBBY MAKER: ", this.yourLobby.lobbyMaker)
   },
   methods: {
@@ -94,7 +93,6 @@ export default {
       const updatedLobby = await this.lobbyAdaptor.asyncFindById(this.yourLobby.id);
       this.$emit('update-lobby', updatedLobby);
       console.log("NOTI LOBBY: ", updatedLobby)
-      console.log("UPDATED LOBBY MEMBER CHANGE: ", updatedLobby.members)
     },
 
     deleteLobby(newValue) {

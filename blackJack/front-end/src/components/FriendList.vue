@@ -7,7 +7,7 @@
              aria-describedby="button-addon2" v-model="search">
     </div>
   </div>
-  <div class="card mb-3" v-for="friend in filteredFriends" :key="friend.id">
+  <div class="card mb-3" v-for="friend in friends" :key="friend.id">
     <div class="row g-0 cardInfo">
       <div class="col-md-8">
             <p class="card-text name">Display name: {{ friend.displayName }}</p>
@@ -38,12 +38,16 @@ export default {
     };
   },
   async created() {
-    const accountInfoString = sessionStorage.getItem('token_ACC');
-    // Parse the JSON string into a JavaScript object to use the info
-    const accountInfo = JSON.parse(accountInfoString);
+    try {
 
-    this.currentAccount = await this.accountAdaptor.asyncFindById(accountInfo.id);
-    this.friends = this.currentAccount.friends;
+      const accountInfoString = sessionStorage.getItem('token_ACC');
+      // Parse the JSON string into a JavaScript object to use the info
+      const accountInfo = JSON.parse(accountInfoString);
+
+      this.currentAccount = await this.accountAdaptor.asyncFindById(accountInfo.id);
+      this.friends = this.currentAccount.friends;
+
+    }catch (e){console.log(e)}
 
   }, computed: {
     filteredFriends() {
