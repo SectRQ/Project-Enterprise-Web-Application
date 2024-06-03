@@ -1,12 +1,14 @@
 <template>
   <div class="container-fluid">
     <h2>Password reset</h2>
-    <span>Enter your email below to receive your reset link</span>
+    <span v-if="!send">Enter your email below to receive your reset link</span>
+    <span v-else>E-mail sent!</span>
     <form @submit.prevent="sendResetLink()">
       <div class="form-group">
-        <input v-model="email" type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp"
-               placeholder="Enter email">
-        <button type="submit" class="btn btn-primary">Send</button>
+        <input v-if="!send" v-model="email" type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter email">
+        <i v-else class="bi bi-check2"></i>
+        <button v-if="send" disabled type="submit" class="btn btn-primary">Send</button>
+        <button v-else type="submit" class="btn btn-primary">Send</button>
       </div>
     </form>
   </div>
@@ -19,11 +21,14 @@ export default {
   data() {
     return {
       email: "",
+      message: "",
+      send: false,
     }
   },
   methods: {
     async sendResetLink() {
       await this.sessionService.sendResetLink(this.email)
+      this.send = true
     }
   }
 }
@@ -37,6 +42,9 @@ h2 {
 
 a {
   color: white;
+}
+.bi{
+  font-size: 30px;
 }
 
 .btn {

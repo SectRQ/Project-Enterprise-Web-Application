@@ -47,41 +47,4 @@ public class Statistic implements Identifiable {
     public String getName() {
         return name;
     }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public int getWins() {
-        return wins;
-    }
-
-    public void setWins(int wins) {
-        this.wins = wins;
-    }
-
-    public int getTotalCredits() {
-        return totalCredits;
-    }
-
-    public void setTotalCredits(int totalCredits) {
-        this.totalCredits = totalCredits;
-    }
-
-    public String getProfilePicturePath() {
-        return profilePicturePath;
-    }
-
-    public void setProfilePicturePath(String profilePicturePath) {
-        this.profilePicturePath = profilePicturePath;
-    }
-
-    public String getFlagImagePath() {
-        return flagImagePath;
-    }
-
-    public void setFlagImagePath(String flagImagePath) {
-        this.flagImagePath = flagImagePath;
-    }
-
 }

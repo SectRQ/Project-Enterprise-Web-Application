@@ -75,7 +75,7 @@ export default {
     },
     readyUp() {
       alert("You are ready! getting send to the table");
-      this.$router.push("/multiplayer")
+      this.$router.push("/play")
     },
     // added rachid
     async updateLobby() {

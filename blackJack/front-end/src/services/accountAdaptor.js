@@ -406,8 +406,8 @@ export class accountAdaptor {
             });
 
             if (!response.ok) {
-                console.error("Error deleting offer:", response.status, response.statusText);
-                return {success: false, message: `Failed to delete lobby. Status: ${response.status}`};
+                console.error("Error deleting account:", response.status, response.statusText);
+                return {success: false, message: `Failed to delete account. Status: ${response.status}`};
             }
 
             // Check if response body is not empty before parsing as JSON
@@ -417,9 +417,9 @@ export class accountAdaptor {
             }
 
             // If response body is empty, return a success message or another appropriate value
-            return {success: true, message: "lobby deleted successfully."};
+            return {success: true, message: "Account deleted successfully."};
         } catch (error) {
-            console.error("Error deleting offer:", error);
+            console.error("Error deleting account:", error);
             throw error;
         }
     }

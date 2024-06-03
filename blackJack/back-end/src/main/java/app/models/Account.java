@@ -30,7 +30,6 @@ public class Account {
     private boolean claimedThousand = false;
     private boolean claimedTwoThousand = false;
 
-    private static Random randomizer = new Random();
 
     @Column
     private int streak = 0;
@@ -83,11 +82,6 @@ public class Account {
     private Set<Account> friends;
 
 
-
-    public void addFriend(Account friend) {
-        this.friends.add(friend);
-        friend.getFriends().add(this);
-    }
 
     public Account() {
 

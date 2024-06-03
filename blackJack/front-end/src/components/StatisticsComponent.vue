@@ -88,7 +88,7 @@ export default {
 
       if (this.search) {
         filteredStatistics = this.users.filter((user) => {
-          return user.displayName.toLowerCase().includes(lowerCaseSearch);
+          return user.displayName && user.displayName.toLowerCase().includes(lowerCaseSearch);
         });
       } else {
         filteredStatistics = this.users;
