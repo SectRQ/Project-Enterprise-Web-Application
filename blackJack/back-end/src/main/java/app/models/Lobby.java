@@ -1,12 +1,16 @@
 package app.models;
 
 import app.rest.converter.CardSetConverter;
+import com.fasterxml.jackson.annotation.JsonIdentityInfo;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.fasterxml.jackson.annotation.JsonView;
+import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import jakarta.persistence.*;
 
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+
 
 @NamedQueries({
 
@@ -17,6 +21,9 @@ import java.util.Set;
         @NamedQuery(name = "Offer_find_by_status_and_minBidValue",
                 query = "SELECT o FROM Lobby o WHERE o.openOrClosed = TRUE AND o.id = ?1")
 })
+@JsonIdentityInfo(
+        generator = ObjectIdGenerators.PropertyGenerator.class,
+        property = "id")
 @Entity
 public class Lobby {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -35,6 +42,9 @@ public class Lobby {
     @Column(length = 10000) // Adjust the length as needed
     @Convert(converter = CardSetConverter.class)
     private Set<Card> dealerHand;
+
+
+    @JsonManagedReference
     @OneToMany(mappedBy = "lobby", fetch = FetchType.LAZY)
     @JsonView({ViewClasses.Summary.class})
     private Set<Account> members = new HashSet<>();

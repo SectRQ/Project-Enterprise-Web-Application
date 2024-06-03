@@ -76,9 +76,7 @@ public class LobbyController {
         if (existingLobby != null) {
 
             // Add the account to the member list of the lobby
-            Set<Account> members = existingLobby.getMembers();
-            members.add(account);
-            existingLobby.setMembers(members);
+            existingLobby.getMembers().add(account);
             account.setLobby(existingLobby);
 
             // Update the lobby in the repository
@@ -94,6 +92,7 @@ public class LobbyController {
             return ResponseEntity.notFound().build();
         }
     }
+
 
 
     @GetMapping(path = "", produces = "application/json")

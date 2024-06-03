@@ -6,8 +6,9 @@
       <ul class="member-list">
         <li v-for="member in this.members" :key="member.id" class="member">
           {{ member.displayName }}<span v-if="member.id === this.lobbyMaker.id"> (host)</span>
-          <button v-if="member.id !== this.lobbyMaker.id" @click="removeMember(member.id)" class="delete-button">❌</button>
+<!--          <button v-if="member.id !== this.lobbyMaker.id" @click="removeMember(member.id)" class="delete-button">❌</button>-->
         </li>
+        <li v-if="friendAccount">{{this.friendAccount.displayName }}<span v-if="this.friendAccount === this.lobbyMaker"> (host)</span></li>
       </ul>
       <i @click="openFriendsPopup(true)" class="bi bi-plus-square"></i>
     </div>
@@ -46,33 +47,33 @@ export default {
       selectedSlot: null,
       friends: [],
       members: [],
+      newMembers: [],
       gameStarted: null,
       lobbyMade:true,
       currentAccount: null,
+      friendAccount: null,
       lobbyMaker: this.yourLobby ? this.yourLobby.lobbyMaker : null,
     };
   },
   async created() {
-
-    // const lobbyInfoString = sessionStorage.getItem('LobbyData')
-    // const lobbyInfo = JSON.parse(lobbyInfoString)
-    // this.members = lobbyInfo.members
     this.members = await this.lobbyAdaptor.getLobbyMembers(this.yourLobby.id)
+
 
     const accountInfoString = sessionStorage.getItem('token_ACC');
     const accountInfo = JSON.parse(accountInfoString);
     this.currentAccount = await this.accountAdaptor.asyncFindById(accountInfo.id);
     this.friends = this.currentAccount.friends;
 
-    this.notificationService.subscribe("addedMembers", this.listenToMemberChange)
 
+    this.notificationService.subscribe("addedMembers", this.listenToMemberChange)
+    this.memberDisplay()
     console.log("MEMBERS: ", this.members)
     console.log("LOBBY MAKER: ", this.yourLobby.lobbyMaker)
   },
   methods: {
 
     startTable(){
-      this.$router.push("/multiplayer")
+      this.$router.push("/play")
 
     },
     openFriendsPopup(slot) {
@@ -91,10 +92,8 @@ export default {
     // listen to addMembers change
     async listenToMemberChange(){
       const updatedLobby = await this.lobbyAdaptor.asyncFindById(this.yourLobby.id);
-      this.members = updatedLobby.members;  // Update the members array
-      sessionStorage.setItem('LobbyData', JSON.stringify(updatedLobby))
       this.$emit('update-lobby', updatedLobby);
-
+      console.log("NOTI LOBBY: ", updatedLobby)
       console.log("UPDATED LOBBY MEMBER CHANGE: ", updatedLobby.members)
     },
 
@@ -111,6 +110,18 @@ export default {
       this.lobbyAdaptor.asyncRemoveMember(sessionStorage.getItem("idLobby"), index);
       this.yourLobby.members.splice(index, 1);
     },
+
+    // rachid added
+    async memberDisplay(){
+      // rachid - temporary fix for lobby members
+      const friendAccountId = this.members[1]
+      if (friendAccountId){
+        this.friendAccount = await this.accountAdaptor.asyncFindById(friendAccountId)
+
+        this.newMembers.push(this.friendAccount)
+      }
+      console.log("FRINED ACCOUNT: ", this.friendAccount)
+    }
     // rachid added
     // async updateLobby() {
     //   // Fetch the updated lobby data from the server

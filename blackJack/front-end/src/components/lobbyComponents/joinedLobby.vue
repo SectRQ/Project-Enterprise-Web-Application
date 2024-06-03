@@ -8,7 +8,9 @@
             :key="member.id"
             class="member">
           {{ member.displayName }}
-
+        </li>
+        <li v-if="friendAccount">
+          {{this.friendAccount.displayName}}
         </li>
       </ul>
     </div>
@@ -26,9 +28,11 @@ export default {
       yourLobby: null,
       selectedSlot: null,
       currentAccountId: null,
+      friendAccount: null,
       leavedLobby: false,
       lobbyId: null,
-      members: null,
+      members: [],
+      newMembers: []
     };
   },
   beforeUnmount() {
@@ -41,6 +45,7 @@ export default {
       this.currentAccountId = accountInfo.id;
     }
     await this.getData();
+    this.memberDisplay()
     console.log("MEMBERS in joind: ", this.yourLobby.members)
 
     // added rachid
@@ -62,7 +67,7 @@ export default {
       try {
         if (sessionStorage.getItem("idLobby")) {
           this.yourLobby = await this.lobbyAdaptor.asyncFindById(sessionStorage.getItem("idLobby"));
-          this.members = await this.lobbyAdaptor.getLobbyMembers(sessionStorage.getItem('idLobby'))
+          this.members = await this.lobbyAdaptor.getLobbyMembers(this.yourLobby.id)
         }
       } catch (error) {
         console.error('Error fetching lobby data:', error);
@@ -78,6 +83,17 @@ export default {
       const updatedLobby = await this.lobbyAdaptor.asyncFindById(this.lobbyId);
       // Update the lobby state
       this.yourLobby.members.push(updatedLobby.members)
+    },
+    // rachid added
+    async memberDisplay(){
+      // rachid - temporary fix for lobby members
+      const friendAccountId = this.members[1]
+      if (friendAccountId){
+        this.friendAccount = await this.accountAdaptor.asyncFindById(friendAccountId)
+
+        this.newMembers.push(this.friendAccount)
+      }
+      console.log("FRINED ACCOUNT: ", this.friendAccount)
     }
   }
 }

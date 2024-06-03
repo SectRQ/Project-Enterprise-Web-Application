@@ -85,6 +85,8 @@ export default {
 
     // listen to changes for a specific id
     await this.notificationService.subscribe(account.id, this.handleInvite)
+
+
   },
   methods:{
     signingOut() {
@@ -103,8 +105,6 @@ export default {
         this.$router.push("/lobby");
         this.hasInvite = false
         await this.lobbyAdaptor.asyncAddMemberToLobby(this.invitedToLobby.id, this.userId)
-        const lobbySentTo = await this.lobbyAdaptor.asyncFindById(this.invitedToLobby.id)
-        sessionStorage.setItem("LobbyData", JSON.stringify(lobbySentTo));
       } else {
         console.log("No lobby invitation found");
       }

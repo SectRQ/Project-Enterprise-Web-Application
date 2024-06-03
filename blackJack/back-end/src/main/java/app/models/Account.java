@@ -68,6 +68,7 @@ public class Account {
     @JsonBackReference
     private Lobby lobby;
 
+
     @OneToOne
     private Lobby invitedTo;
 

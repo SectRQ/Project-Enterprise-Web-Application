@@ -11,8 +11,8 @@
         <label for="openLobby">Open Lobby:</label>
         <input type="checkbox" id="openLobby" v-model="Lobby.openOrClosed">
 
-        <label for="lobbySize">Lobby Size (2, 3, or 4):</label>
-        <input type="number" id="lobbySize" v-model="Lobby.capacity" min="2" max="4" step="1" required>
+        <label for="lobbySize">Lobby Size (2):</label>
+        <input type="number" id="lobbySize" v-model="Lobby.capacity" min="1" max="2" step="1" required>
 
         <button type="submit">Create Lobby</button>
       </form>
