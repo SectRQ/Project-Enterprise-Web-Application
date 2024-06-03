@@ -107,42 +107,6 @@ export default {
         this.isPasswordValid = true;
       }, 5000)
     },
-    validateActualPassword() {
-      if (this.password.length < 8 || !this.validatePassword(this.password)) {
-        this.message =
-            "Password must be at least 8 characters long and contain at least one lowercase letter," +
-            " one uppercase letter and one special character"
-
-        // Set isPasswordValid to false if the password is invalid
-        this.isPasswordValid = false;
-
-        // Set isPasswordValid to true after 5 seconds
-        this.setTimeOut()
-      } else {
-        this.isPasswordValid = true; // Set isPasswordValid to true if the password is valid
-      }
-    },
-    validateForms() {
-      if (!this.displayName || !this.email || !this.password || !this.confirmPassword) {
-        this.message = "Please fill in the sign-up form"
-        this.isPasswordValid = false
-
-        // Set isPasswordValid to true after 5 seconds
-        this.setTimeOut()
-      } else {
-        this.isPasswordValid = true; // Set isPasswordValid to true if the password is valid
-      }
-    },
-    validateConfirmIsPassword() {
-      if (this.password !== this.confirmPassword) {
-        this.message = "Password and confirm password are not the same"
-        this.isPasswordValid = false
-
-        this.setTimeOut()
-      } else {
-        this.isPasswordValid = true; // Set isPasswordValid to true if the password is valid
-      }
-    }
   }
 }
 </script>

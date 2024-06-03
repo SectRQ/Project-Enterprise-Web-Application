@@ -44,9 +44,12 @@ export default {
         this.passwordMatch = "Passwords do not match!"
         return;
       }
-      if (!this.validatePassword(this.password)) {
-        console.log("Password must contain at least one lowercase letter, one uppercase letter and one special character");
-        this.isPasswordValid = false; // Set isPasswordValid to false if the password is invalid
+      if (this.password.length > 8 && !this.validatePassword(this.password)) {
+        this.isPasswordValid = false;
+        this.passwordMatch =
+            "Password must be at least 8 characters long and contain at least one lowercase letter," +
+            " one uppercase letter and one special character"
+        // Set isPasswordValid to false if the password is invalid
 
         // Set isPasswordValid to true after 5 seconds
         setTimeout(() => {
@@ -55,9 +58,11 @@ export default {
 
         return;
       }
-      const updatePassword = await this.sessionService.updatePassword(this.activationCode, this.password, this.confirmPassword);
-      if (updatePassword) {
-        this.$router.replace("/login")
+      if (this.isPasswordValid){
+        const updatePassword = await this.sessionService.updatePassword(this.activationCode, this.password, this.confirmPassword);
+        if (updatePassword) {
+          this.$router.replace("/login")
+        }
       }
 
     }
