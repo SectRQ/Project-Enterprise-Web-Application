@@ -49,7 +49,6 @@ export default {
         this.passwordMatch =
             "Password must be at least 8 characters long and contain at least one lowercase letter," +
             " one uppercase letter and one special character"
-        // Set isPasswordValid to false if the password is invalid
 
         // Set isPasswordValid to true after 5 seconds
         setTimeout(() => {
@@ -100,7 +99,7 @@ a {
 .container-fluid {
   z-index:-1;
   text-align: center;
-  background-image: url('../assets/cardss.png'), url('../assets/green-casino.jpg');
+  background-image: url('../../assets/cardss.png'), url('../../assets/green-casino.jpg');
   background-blend-mode: darken;
   position: fixed;
   top: 50%;

@@ -3,7 +3,7 @@ import StatisticsComponent from "@/components/StatisticsComponent";
 import ProfilePage from "@/components/ProfilePage";
 import WelcomeComponent from "@/components/WelcomeComponent";
 import LoginComponent from "@/components/authentication/LoginComponent.vue";
-import SignupComponent from "@/components/SignupComponent";
+import SignupComponent from "@/components/authentication/SignupComponent";
 import UnkownRoute from "@/components/pathNotFound.vue"
 import GameLandingPage from "@/components/gameLandingPage.vue";
 import BlackJackComponent from "@/components/game/BlackJackComponent.vue";
@@ -16,8 +16,8 @@ import StatsProfile from "@/components/profile/StatsProfile.vue";
 import shopComponent from "@/components/ShopComponent";
 import statisticsComponent from "@/components/StatisticsComponent.vue";
 import blackJackComponentMultiplayer from "@/components/game/BlackJackComponentMultiplayer.vue";
-import passwordResetComponent from "@/components/PasswordResetComponent";
-import ResetLinkComponent from "@/components/ResetLinkComponent";
+import passwordResetComponent from "@/components/authentication/PasswordResetComponent";
+import ResetLinkComponent from "@/components/authentication/ResetLinkComponent";
 
 
 const routes = [

@@ -7,15 +7,11 @@ import app.notifications.NotificationDistributor;
 import app.repositories.EntityRepository;
 import app.rest.exceptions.PreConditionFailedException;
 import app.rest.exceptions.PreConditionNotFoundException;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import jakarta.persistence.Lob;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
@@ -56,7 +52,7 @@ public class LobbyController {
         return ResponseEntity.ok().body(invitedToLobby);
     }
 
-    // rachid added
+    // get lobby members
     @GetMapping(path = "/getMembers/{lobbyId}")
     public ResponseEntity<Set<Account>> getMembers(@PathVariable Long lobbyId) {
 
@@ -66,7 +62,6 @@ public class LobbyController {
         return ResponseEntity.ok().body(members);
     }
 
-    // rachid edited
     @Transactional
     @PostMapping("/{lobbyId}/addMember/{accountId}")
     public ResponseEntity<Lobby> addMemberToLobby(@PathVariable Long lobbyId, @PathVariable Long accountId)  {
@@ -178,35 +173,6 @@ public class LobbyController {
         return ResponseEntity.ok(drawnCard);
     }
 
-
-
-//    @PostMapping("/calculateHandValue/{id}")
-//    private int calculateHandValue(@PathVariable long id) {
-//        Lobby lobby = lobbyRepository.findById(id);
-//
-//        int value = 0;
-//        int numAces = 0;
-//
-//        for (Card card : lobby.getPlayerHand()) {
-//            if (card != null && card.getValue().equals("A")) {
-//                numAces++;
-//            } else if (card != null && (card.getValue().equals("J") || card.getValue().equals("Q") || card.getValue().equals("K"))) {
-//                value += 10;
-//            } else if (card != null && !card.getValue().equals("Hidden")) { // Skip the "Hidden" card
-//                value += Integer.parseInt(card.getValue());
-//            }
-//        }
-//
-//        for (int i = 0; i < numAces; i++) {
-//            if (value + 11 <= 21) {
-//                value += 11;
-//            } else {
-//                value += 1;
-//            }
-//        }
-//
-//        return value;
-//    }
 
     @Transactional
     @PostMapping("/{lobbyId}/removeMember/{accountId}")

@@ -153,36 +153,6 @@ export class accountAdaptor {
     }
 
 
-    async asyncSave(lobby) {
-        try {
-            const url = this.resourcesUrl + "/makeLobby";
-
-            const response = await fetch(url, {
-                method: 'POST', // Use POST method for creating a new lobby
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(lobby),
-            });
-
-            if (!response.ok) {
-                throw new Error(`Failed to save. Status: ${response.status}`);
-            }
-
-            // Check if response body is not empty before parsing as JSON
-            const responseBody = await response.text();
-            if (!responseBody.trim()) {
-                return null; // Return null if the response body is empty
-            }
-
-            // Map JSON object to an instance of the Offer class
-            return JSON.parse(responseBody);
-        } catch (e) {
-            console.error(e);
-            throw e; // Make sure to rethrow the error
-        }
-    }
-
     async asyncFriendRequest(id,friendId){
         try {
             let url;
@@ -282,11 +252,6 @@ export class accountAdaptor {
             throw e; // Make sure to rethrow the error
         }
     }
-
-
-
-
-
 
     async updateName(id, displayName, token) {
         const body = JSON.stringify({displayName});
@@ -447,54 +412,8 @@ export class accountAdaptor {
         }
     }
 
-
-
-
-
-
 }
 
-
-// static async updateEmail(id, newEmail) {
-//     try {
-//         const response = await fetch(this.resourcesUrl + "/updateEmail/" + id, {
-//             method: 'PUT',
-//             headers: {
-//                 'Content-Type': 'application/json'
-//             },
-//             body: JSON.stringify({ email: newEmail })
-//         });
-//
-//         if (!response.ok) {
-//             throw new Error(`Failed to update email. Status: ${response.status}`);
-//         }
-//
-//         return await response.json();
-//     } catch (error) {
-//         console.error(`Error updating email:`, error);
-//         return null;
-//     }
-// }
-    // static async updateEmail(id, newEmail) {
-    //     try {
-    //         const response = await fetch(this.resourcesUrl + "/updateEmail/" + id, {
-    //             method: 'PUT',
-    //             headers: {
-    //                 'Content-Type': 'application/json'
-    //             },
-    //             body: JSON.stringify({ email: newEmail })
-    //         });
-    //
-    //         if (!response.ok) {
-    //             throw new Error(`Failed to update email. Status: ${response.status}`);
-    //         }
-    //
-    //         return await response.json();
-    //     } catch (error) {
-    //         console.error(`Error updating email:`, error);
-    //         return null;
-    //     }
-    // }
 
 
 

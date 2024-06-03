@@ -82,14 +82,11 @@ public class Account {
     private Set<Account> friends;
 
 
-
     public Account() {
 
     }
 
 
-
-    // constructor for the sign-up
     public Account(String email, String hashedPassword, String displayName) {
         this.id = 0L;
         this.email = email;
@@ -130,6 +127,7 @@ public class Account {
     public String getDisplayName() {
         return displayName;
     }
+
     public boolean isClaimedThousand() {
         return claimedThousand;
     }

@@ -59,13 +59,11 @@ export default {
             "Password must be at least 8 characters long and contain at least one lowercase letter," +
             " one uppercase letter and one special character"
 
-        // Set isPasswordValid to false if the password is invalid
         this.isPasswordValid = false;
 
-        // Set isPasswordValid to true after 5 seconds
         this.setTimeOut()
       } else {
-        this.isPasswordValid = true; // Set isPasswordValid to true if the password is valid
+        this.isPasswordValid = true;
       }
       // if any validation fails, stop the form submit
       if (!this.isPasswordValid) {
@@ -91,6 +89,7 @@ export default {
       if (this.isPasswordValid) {
         const newUser = await this.sessionService.signUp(this.displayName, this.email, this.password, this.confirmPassword);
         if (newUser) {
+
           // User is successfully signed in
           this.$router.push("/login")
         } else {
@@ -98,7 +97,6 @@ export default {
           this.isPasswordValid = false
         }
       }
-      // if any validation fails, stop the form submit
 
 
     },
@@ -138,8 +136,8 @@ h2 {
 .container-fluid {
   z-index: -1;
   text-align: center;
-  background-image: url('../assets/cardss.png'),
-  url('../assets/green-casino.jpg');
+  background-image: url('../../assets/cardss.png'),
+  url('../../assets/green-casino.jpg');
   background-blend-mode: darken;
   position: fixed;
   top: 50%;

@@ -3,17 +3,12 @@ package app.rest;
 import app.models.Account;
 import app.models.Card;
 import app.models.Lobby;
-import app.models.ProfileBatuhan;
 import app.notifications.NotificationDistributor;
 import app.repositories.EntityRepository;
 import app.rest.exceptions.PreConditionFailedException;
 import app.rest.exceptions.PreConditionNotFoundException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import jakarta.persistence.Lob;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -22,24 +17,16 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
-import org.springframework.web.socket.WebSocketSession;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Base64;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+
 
 @RestController
 @RequestMapping("/account")
 public class AccountController {
-    private static String UPLOADED_FOLDER = "blackJack/frontEnd/public/flags/";
-
     @Autowired
     private EntityRepository<Account> accountEntityRepository;
 
@@ -50,7 +37,6 @@ public class AccountController {
     private EntityRepository<Lobby> lobbyEntityRepository;
     @Autowired
     private NotificationDistributor notificationDistributor;
-    private static final Logger logger = LoggerFactory.getLogger(AccountController.class);
 
 
     @PostMapping(path = "makeAccount", produces = "application/json")
@@ -168,7 +154,6 @@ public class AccountController {
             return ResponseEntity.notFound().build();
         }
     }
-    // rachid added
     @PostMapping("/{accountId}/sendInvitation/{friendId}/{lobbyId}")
     public ResponseEntity<Account> sendInvitation(@PathVariable Long accountId, @PathVariable Long friendId,  @PathVariable Long lobbyId) {
         // Retrieve the lobby, friend and account from the repository

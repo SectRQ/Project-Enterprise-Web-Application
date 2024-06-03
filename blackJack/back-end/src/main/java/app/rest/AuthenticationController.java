@@ -9,16 +9,14 @@ import app.security.SecureHasher;
 import app.services.EmailService;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
-
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 
 
 @RestController
@@ -29,9 +27,6 @@ public class AuthenticationController {
     APIConfig apiConfig;
     @Autowired
     EmailService emailService;
-
-    private static String UPLOADED_FOLDER = "/blackJack/backend/imageStore/";
-
     @Autowired
     private EntityRepository<Account> accountEntityRepository;
 
@@ -87,7 +82,12 @@ public class AuthenticationController {
         if (!password.equals(confirmPassword)) {
             throw new NotAcceptableException("Passwords do not match!");
         }
-        String hashedPassword = SecureHasher.secureHash("Email-" + email + ":" + password);
+
+        // generates a unique UUID
+        String uuid = UUID.randomUUID().toString();
+
+
+        String hashedPassword = SecureHasher.secureHash(uuid + ":" + password);
 
         Account newAccount = new Account(email, hashedPassword, displayName);
 
@@ -108,7 +108,6 @@ public class AuthenticationController {
                 this.accountEntityRepository.save(account);
 
                 String resetLinkLocal = "https://front-end-ige8.onrender.com/#/passwordResetLink?token=" + code;
-
 //                String resetLinkLocal = "http://localhost:4909/#/passwordResetLink?token=" + code;
 
                 String emailBody = "To reset your password, click the following link: " + resetLinkLocal;
@@ -163,30 +162,4 @@ public class AuthenticationController {
         }
     }
 
-
-//    //insert profile image
-//    @PostMapping(path = "/uploadProfileImage/{id}", produces = "application/json")
-//    public ResponseEntity<Account> insertProfileImage(@PathVariable Long id, @RequestParam("file") MultipartFile file) {
-//        if (file.isEmpty()) {
-//            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "File is empty");
-//        }
-//
-//        Account account = accountEntityRepository.findById(id);
-//
-//        if (account != null) {
-//            try {
-//                byte[] bytes = file.getBytes();
-//                String base64Image = Base64.getEncoder().encodeToString(bytes);
-//                account.setProfilePicture(base64Image);
-//                accountEntityRepository.save(account);
-//                return ResponseEntity.ok(account);
-//            } catch (IOException e) {
-//                throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Error while uploading the file");
-//            } catch (DataAccessException e) {
-//                throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Error while saving the account");
-//            }
-//        } else {
-//            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id=" + id + " not found");
-//        }
-//    }
 }
