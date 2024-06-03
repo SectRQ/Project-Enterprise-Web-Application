@@ -40,8 +40,8 @@ export default {
 
 <style scoped>
 .card {
-  width: 200px;
-  height: 300px;
+  width: 100px;
+  height: 150px;
   position: relative;
 }
 

@@ -362,6 +362,7 @@ export default {
 .container {
   position: relative;
   height: 100vh;
+  padding: 10px;
 }
 
 .betBox {
@@ -371,23 +372,39 @@ export default {
   margin-bottom: 50px;
 }
 
+.card {
+  width: 185px;
+  height: 260px;
+}
+
+
 .cards {
   display: flex;
+  flex-direction: column;
   justify-content: center;
+  align-items: center;
   margin-bottom: 20px;
+}
+
+.total {
+  margin-top: 10px;
+  text-align: center;
 }
 
 h1, h2, h3, p {
   color: white;
+  text-align: center;
 }
 
 .hand {
   display: flex;
+  flex-wrap: nowrap;
   justify-content: center;
 }
 
 .hand > * {
   margin-right: 10px;
+  margin-bottom: 10px;
 }
 
 .betBox {
@@ -418,7 +435,8 @@ h1, h2, h3, p {
   margin: 10px;
   background-color: #1a713c;
   border: 1px solid black;
-  width: 35%;
+  width: 100%;
+  max-width: 150px;
   border-radius: 5px;
   cursor: pointer;
   transition: background-color 0.3s ease;
@@ -429,30 +447,44 @@ h1, h2, h3, p {
   border: 1px solid black;
 }
 
-
-.btn:last-child {
-  margin-bottom: 20px;
-}
-
-.btn-deal-cards {
-  background-color: #1a713c;
-}
-
-.btn-deal-cards:hover {
-  background-color: #238741;
-  color: white;
-}
-
 .rules-icon {
   position: absolute;
   top: 10px;
   right: 10px;
-  width: 30px; /* Adjust size as needed */
-  height: 30px; /* Adjust size as needed */
+  width: 30px;
+  height: 30px;
   border: none;
   background: transparent;
   cursor: pointer;
 }
+
+/* Media Queries */
+@media (max-width: 767px) {
+  .container {
+    padding: 5px;
+  }
+
+  .btn {
+    font-size: 14px;
+    padding: 5px 10px;
+    max-width: 100px;
+  }
+
+  .card {
+    width: 75px;
+    height: 100px;
+  }
+
+  .hand > * {
+    margin-right: 5px;
+    margin-bottom: 5px;
+  }
+}
+
+.btn-play {
+  padding: 5px 15px;
+}
 </style>
+
 
 
