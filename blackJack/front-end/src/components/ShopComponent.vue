@@ -3,17 +3,19 @@
     <img class="text-border" src="../assets/small_border.png" alt="border">
     <pre class="total-text">Total:        <span class="total-credits">{{ this.totalCreditsBefore }}</span><span v-if="chipClicked" class="total-credits"><i class="bi bi-arrow-right-short"></i>{{ this.totalCredits }}</span></pre>
     <img class="outline" src="../assets/outline_shop_2.png" alt="shop">
+    <img class="outline_mobile" src="../assets/mobile_outline.png" alt="shop">
+
     <div class="btn-chip-container">
       <div class="chips">
-        <span class="time">{{formattedTime}} {{this.streak}}</span>
-        <img v-if="timerCount === 0" @click="addTwoHundred()" class="two-hundred" id="twoHundred" src="../assets/200.png" alt="shop">
-        <img v-else class="two-hundred-off" id="twoHundred" src="../assets/200.png" alt="shop">
+        <span class="time">{{formattedTime}}</span>
+        <img v-if="timerCount === 0" @click="addTwoHundred()" class="two-hundred chip" id="twoHundred" src="../assets/200.png" alt="shop">
+        <img v-else class="two-hundred-off chip" id="twoHundred" src="../assets/200.png" alt="shop">
 
-        <img v-if="this.streak >= 3 && !this.claimedThousand" @click="addThousand()" class="thousand" src="../assets/1000_new.png" alt="shop">
-        <img v-else class="thousand-off" src="../assets/1000_new.png" alt="shop">
+        <img v-if="this.streak >= 3 && !this.claimedThousand" @click="addThousand()" class="thousand chip" src="../assets/1000_new.png" alt="shop">
+        <img v-else class="thousand-off chip" src="../assets/1000_new.png" alt="shop">
 
-        <img v-if="this.streak === 5 && !this.claimedTwoThousand" @click="addTwoThousand()" class="two-thousand" src="../assets/2000.png" alt="shop">
-        <img v-else class="two-thousand-off" src="../assets/2000.png" alt="shop">
+        <img v-if="this.streak === 5 && !this.claimedTwoThousand" @click="addTwoThousand()" class="two-thousand chip" src="../assets/2000.png" alt="shop">
+        <img v-else class="two-thousand-off chip" src="../assets/2000.png" alt="shop">
 
       </div>
       <div class="buttons">
@@ -37,7 +39,7 @@ export default {
       totalCreditsBefore: 0,
       userId: 0,
       chipClicked: false,
-      timerCount: 60,
+      timerCount: 300,
       streak: 0,
       claimedThousand: null,
       claimedTwoThousand: null,
@@ -125,7 +127,7 @@ export default {
   watch: {
     totalCredits(newCredits, oldCredits) {
       if (newCredits - oldCredits === 200 && this.timerCount === 0) {
-        this.timerCount = 60
+        this.timerCount = 240
         this.countDownTimer()
         // start timer again
       }
@@ -223,6 +225,46 @@ button{
 .two-thousand{
   padding: 10px 30px;
 
+}
+.outline_mobile{
+  display: none;
+}
+
+@media only screen and (max-width: 768px) {
+  .outline{
+    display: none;
+    /*background-image: url('../assets/mobile_outline.png');*/
+  }
+  .outline_mobile{
+    display: block;
+  }
+  .text-border{
+    display: none;
+  }
+  .total-text {
+    position: absolute;
+    top: 100px;
+    left: 5%;
+    font-size: 1em;
+    font-family: 'Playfair Display', serif;
+  }
+  .chips {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 45%;
+    left: 25%;
+  }
+  .chip {
+    width: 200px;
+  }
+  .buttons{
+    margin-top: -17%;
+    margin-right: 10%;
+  }
+  .time{
+    position: fixed;
+  }
 }
 
 </style>

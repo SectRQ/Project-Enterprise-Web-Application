@@ -41,6 +41,7 @@
             <h1>Place Your Bet!</h1>
             <p>Your Credits: {{ playerCredits }}</p>
             <p>Current Bet: <span class="current-bet">{{ currentBet }}</span></p>
+            <p>Streak: {{this.streak}}</p>
           </div>
           <div class="col-md-6 text-right">
 
@@ -75,10 +76,10 @@
       <div class="col-md-12">
         <div class="row">
           <div class="col-md-6">
-            <button class="btn btn-primary" @click="hit">Hit</button>
+            <button class="btn-play" @click="hit">Hit</button>
           </div>
           <div class="col-md-6">
-            <button class="btn btn-primary" @click="stand">Stand</button>
+            <button class="btn-play" @click="stand">Stand</button>
           </div>
         </div>
       </div>
@@ -398,7 +399,18 @@ h1, h2, h3, p {
   flex-wrap: wrap;
   justify-content: center;
 }
-
+.btn-play{
+  color: white;
+  padding: 10px 20px;
+  font-size: 18px;
+  margin: 10px;
+  background-color: #1a713c;
+  border: 1px solid black;
+  width: 100%;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
 .btn {
   color: white;
   padding: 10px 20px;
