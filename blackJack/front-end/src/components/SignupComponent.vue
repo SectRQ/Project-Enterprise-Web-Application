@@ -88,7 +88,7 @@ export default {
       } else {
         this.isPasswordValid = true; // Set isPasswordValid to true if the password is valid
       }
-      if (this.isPasswordValid){
+      if (this.isPasswordValid) {
         const newUser = await this.sessionService.signUp(this.displayName, this.email, this.password, this.confirmPassword);
         if (newUser) {
           // User is successfully signed in
@@ -138,7 +138,8 @@ h2 {
 .container-fluid {
   z-index: -1;
   text-align: center;
-  background-image: url('../assets/cardss.png'), url('../assets/green-casino.jpg');
+  background-image: url('../assets/cardss.png'),
+  url('../assets/green-casino.jpg');
   background-blend-mode: darken;
   position: fixed;
   top: 50%;
