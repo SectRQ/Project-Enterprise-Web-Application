@@ -108,6 +108,9 @@ public class AuthenticationController {
                 this.accountEntityRepository.save(account);
 
                 String resetLinkLocal = "https://front-end-ige8.onrender.com/#/passwordResetLink?token=" + code;
+
+//                String resetLinkLocal = "http://localhost:4909/#/passwordResetLink?token=" + code;
+
                 String emailBody = "To reset your password, click the following link: " + resetLinkLocal;
                 emailService.sendSimpleMessage(account.getEmail(), "Password Reset", emailBody);
                 authenticatedAccount = account;
