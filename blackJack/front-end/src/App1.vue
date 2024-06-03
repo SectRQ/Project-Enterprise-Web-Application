@@ -24,7 +24,7 @@ export default {
   },
   computed: {
     showNavBar() {
-      const routesWithNavBar = ["statistics", "profile", "editProfile", "lobby", "gamelandingpage", "friendList", "play", "shop", "profileBatuhan"];
+      const routesWithNavBar = ["statistics", "profile", "editProfile", "lobby", "gamelandingpage", "friendList", "play", "shop", "profileBatuhan", "rules"];
       return routesWithNavBar.includes(this.$route.name);
     },
   },
@@ -35,7 +35,7 @@ export default {
   },
   methods: {
     routerGuard(to, from) {
-      const routesWithNavBar = ["statistics", "profile","profileBatuhan", "editProfile", "lobby", "gamelandingpage", "friendList", "play", "shop"];
+      const routesWithNavBar = ["statistics", "profile", "profileBatuhan", "editProfile", "lobby", "gamelandingpage", "friendList", "play", "shop", "rules"];
       if (routesWithNavBar.includes(to.name)) {
         if (!this.theSessionService.isAuthenticated()) {
           console.log("Intercepted route from '" + from.name + "' to '" + to.name + "'");
