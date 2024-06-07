@@ -7,7 +7,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import org.junit.jupiter.api.Test;
 
-public class ProfileTest {
+public class ProfileTestAli {
 
     @Test
     public void testConstructor() {
