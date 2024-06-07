@@ -9,7 +9,6 @@ describe('StatisticsComponent.vue', () => {
         wrapper = shallowMount(StatisticsOverview);
     });
 
-
     it('increments current page when nextPage is called', async () => {
         try {
             wrapper.setData({
