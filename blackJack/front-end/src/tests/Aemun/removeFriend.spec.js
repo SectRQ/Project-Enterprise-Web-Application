@@ -53,5 +53,5 @@ describe('ProfileComponent.vue', () => {
         expect(console.error).toHaveBeenCalledWith('Error bij het verwijderen van profiel:', expect.any(Error));
     });
 
-   
+
 });

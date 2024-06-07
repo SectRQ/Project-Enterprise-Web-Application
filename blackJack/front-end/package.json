@@ -90,7 +90,10 @@
     ],
     "testMatch": [
       "**/src/tests/*.spec.js",
-      "**/src/tests/*.test.js"
+      "**/src/tests/*.test.js",
+      "**/src/tests/Batuhan/*.spec.js",
+      "**/src/tests/Aemun/*.spec.js",
+      "**/src/tests/Aemun*.test.js"
     ],
     "moduleNameMapper": {
       "^@/(.*)$": "<rootDir>/src/$1",

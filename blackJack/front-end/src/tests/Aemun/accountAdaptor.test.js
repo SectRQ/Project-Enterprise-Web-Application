@@ -1,4 +1,4 @@
-const { accountAdaptor } = require('../services/accountAdaptor');
+const { accountAdaptor } = require('../../services/accountAdaptor');
 
 describe('asyncDeleteById', () => {
     let adaptor;
