@@ -221,15 +221,19 @@ export default {
     async confirmDelete() {
       this.showDeleteModal = false;
       try {
-        await this.accountAdaptor.asyncDeleteById(this.userId);
+       let result = await this.accountAdaptor.asyncDeleteById(this.userId);
         console.log("Profiel verwijderd.");
         this.profileDeleted = true;  // Zet profileDeleted op true
         setTimeout(() => {
           router.push("/home");
         }, 2000);  // Wacht 2 seconden voordat je naar de home pagina gaat
+
+        return result;
       } catch (error) {
         console.error('Error bij het verwijderen van profiel:', error);
+        return error;
       }
+
     },
     computed: {
       profilePictureUrl() {
