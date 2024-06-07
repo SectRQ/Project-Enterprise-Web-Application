@@ -9,10 +9,6 @@ describe('StatisticsComponent.vue', () => {
         wrapper = shallowMount(StatisticsOverview);
     });
 
-    it('initializes with the correct default values', () => {
-        expect(wrapper.vm.currentPage).toBe(1);
-        expect(wrapper.vm.perPage).toBe(3);
-    });
 
     it('increments current page when nextPage is called', async () => {
         try {

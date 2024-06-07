@@ -8,7 +8,6 @@ describe('ProfilePage.vue', () => {
 
     beforeEach(() => {
         wrapper = shallowMount(ProfilePage);
-        wrapper.vm.profilePicture = null; // Ensure profilePicture is defined
     });
 
 
