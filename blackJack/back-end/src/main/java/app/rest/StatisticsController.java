@@ -18,6 +18,7 @@ import java.nio.file.Paths;
 import java.util.Base64;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/statistics")
@@ -30,5 +31,4 @@ public class StatisticsController {
     public List<Statistic> getAllStatistics() {
         return statisticRepository.findAll();
     }
-
 }
