@@ -38,44 +38,7 @@ class ProfileBatuhanTest {
         assertNotEquals(profile1.getCredits(), profile2.getCredits());
         assertNotEquals(profile1.getTotalGamesPlayed(), profile2.getTotalGamesPlayed());
     }
-//    @Test
-//    void testSetMethods() {
-//        // Test setId
-//        profile1.setId(3L);
-//        assertEquals(3L, profile1.getId());
-//
-//        // Test setName
-//        profile1.setName("Batusko");
-//        assertEquals("Batusko", profile1.getName());
-//
-//        // Test setAge
-//        profile1.setAge(32);
-//        assertEquals(32, profile1.getAge());
-//
-//        // Test setCountry
-//        profile1.setCountry("The Netherlands");
-//        assertEquals("The Netherlands", profile1.getCountry());
-//
-//        // Test setProfilePicture
-//        profile1.setProfilePicture("NULL");
-//        assertEquals("NULL", profile1.getProfilePicture());
-//
-//        // Test setEmail
-//        profile1.setEmail("batuhanarslan585858@gmail.com");
-//        assertEquals("batuhanarslan585858@gmail.com", profile1.getEmail());
-//
-//        // Test setMatchesWon
-//        profile1.setMatchesWon(15);
-//        assertEquals(15, profile1.getMatchesWon());
-//
-//        // Test setCredits
-//        profile1.setCredits(70.0);
-//        assertEquals(70.0, profile1.getCredits());
-//
-//        // Test setTotalGamesPlayed
-//        profile1.setTotalGamesPlayed(25);
-//        assertEquals(25, profile1.getTotalGamesPlayed());
-//    }
+
 
     @Test
     void testSetModification() {
