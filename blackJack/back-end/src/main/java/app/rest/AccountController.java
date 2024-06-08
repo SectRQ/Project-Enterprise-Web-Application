@@ -252,7 +252,6 @@ public class AccountController {
         Double credits = requestBody.get("playerCredits");
         Account account = accountEntityRepository.findById(id);
 
-
         if (account != null) {
             account.setCredits(credits);
             accountEntityRepository.save(account);

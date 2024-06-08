@@ -3,7 +3,6 @@ package app.models;
 import static org.assertj.core.api.Fail.fail;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import app.AliPackages.Profile;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import org.junit.jupiter.api.Test;
@@ -21,7 +20,7 @@ public class ProfileTestAli {
         double credits = 50.0;
         int totalGamesPlayed = 20;
 
-        Profile profile = new Profile(id, name, age, country, email, matchesWon, credits, totalGamesPlayed);
+        ProfileAli profile = new ProfileAli(id, name, age, country, email, matchesWon, credits, totalGamesPlayed);
 
         assertEquals(id, profile.getId());
         assertEquals(name, profile.getName());
@@ -38,7 +37,7 @@ public class ProfileTestAli {
         Profile profile = new Profile();
         Long id = 1L;
         String name = "John Doe";
-        String age = "30";
+        int age = 30;
         String country = "USA";
         String email = "john.doe@example.com";
         int matchesWon = 10;

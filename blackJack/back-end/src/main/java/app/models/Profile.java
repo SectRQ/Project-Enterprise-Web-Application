@@ -1,36 +1,32 @@
-package app.AliPackages;
+package app.models;
 
-
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import org.springframework.data.annotation.Id;
+import jakarta.persistence.Id;
 
 @Entity
 public class Profile {
 
     @Id
     private Long id;
-
-    @Column
     private String name;
-    @Column
-    private String age;
-    @Column
+    private int age;
+
+    private String profilePicture;
+
     private String country;
-    @Column
+
     private String email;
-    @Column
     private int matchesWon;
-    @Column
     private double credits;
-    @Column
     private int totalGamesPlayed;
 
-    public Profile(Long id, String name, String age, String country, String email, int matchesWon, double credits, int totalGamesPlayed) {
+
+    public Profile(Long id, String name, int age, String country, String profilePicture , String email, int matchesWon, double credits, int totalGamesPlayed) {
         this.id = id;
         this.name = name;
         this.age = age;
         this.country = country;
+        this.profilePicture = profilePicture;
         this.email = email;
         this.matchesWon = matchesWon;
         this.credits = credits;
@@ -41,9 +37,6 @@ public class Profile {
 
     }
 
-
-
-    @jakarta.persistence.Id
     public Long getId() {
         return id;
     }
@@ -60,11 +53,11 @@ public class Profile {
         this.name = name;
     }
 
-    public String getAge() {
+    public int getAge() {
         return age;
     }
 
-    public void setAge(String age) {
+    public void setAge(int age) {
         this.age = age;
     }
 
@@ -74,6 +67,14 @@ public class Profile {
 
     public void setCountry(String country) {
         this.country = country;
+    }
+
+    public String getProfilePicture() {
+        return profilePicture;
+    }
+
+    public void setProfilePicture(String profilePicture) {
+        this.profilePicture = profilePicture;
     }
 
     public String getEmail() {
@@ -107,6 +108,4 @@ public class Profile {
     public void setTotalGamesPlayed(int totalGamesPlayed) {
         this.totalGamesPlayed = totalGamesPlayed;
     }
-
-
 }

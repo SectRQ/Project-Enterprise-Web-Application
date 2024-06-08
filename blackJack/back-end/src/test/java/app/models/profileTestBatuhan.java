@@ -7,12 +7,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ProfileBatuhanTest {
 
-    ProfileBatuhan profile1, profile2;
+    Profile profile1, profile2;
 
     @BeforeEach
     void setup() {
-        this.profile1 = new ProfileBatuhan(1L, "John", 28, "USA", "profilePicture1", "john@example.com", 12, 60.0, 22);
-        this.profile2 = new ProfileBatuhan(2L, "Emma", 26, "Canada", "profilePicture2", "emma@example.com", 14, 80.0, 24);
+        this.profile1 = new Profile(1L, "John", 28, "USA", "profilePicture1", "john@example.com", 12, 60.0, 22);
+        this.profile2 = new Profile(2L, "Emma", 26, "Canada", "profilePicture2", "emma@example.com", 14, 80.0, 24);
     }
 
     @Test

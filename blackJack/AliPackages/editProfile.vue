@@ -7,7 +7,7 @@
           <input type="file" id="image-upload" ref="imageUpload" style="display: none;" @change="onFileChange">
           <label for="image-upload" class="overlay">
             <img v-if="image" :src="image" alt="Profile image" class="profile-image">
-            <img v-else src="../../assets/image_4.png" alt="Placeholder" class="profile-image">
+            <img v-else src="../front-end/src/assets/image_4.png" alt="Placeholder" class="profile-image">
             <span class="upload-text ">Klik hier om afbeelding te uploaden</span>
           </label>
         </div>
@@ -69,7 +69,7 @@ export default {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background-image: url("../../assets/achtergrond.jpg");
+  background-image: url("../front-end/src/assets/achtergrond.jpg");
   background-repeat: repeat;
   background-size: 0px;
 }
