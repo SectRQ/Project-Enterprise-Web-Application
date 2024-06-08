@@ -1,6 +1,7 @@
 package app.models;
 
 import app.rest.converter.CardSetConverter;
+import app.security.SecureHasher;
 import com.fasterxml.jackson.annotation.*;
 import jakarta.persistence.*;
 
@@ -87,10 +88,9 @@ public class Account {
     }
 
 
-    public Account(String email, String hashedPassword, String displayName) {
+    public Account(String email, String displayName) {
         this.id = 0L;
         this.email = email;
-        this.hashedPassword = hashedPassword;
         this.displayName = displayName;
         this.activationCode = generateActivationCode();
     }
@@ -98,6 +98,20 @@ public class Account {
     // generate unique line of numbers and letters
     public String generateActivationCode() {
         return UUID.randomUUID().toString();
+    }
+
+    // method for hashing the password with the ID
+    public String hashPassword(String password) {
+        return SecureHasher.secureHash("Email-" + this.getActivationCode() + ":" + password);
+    }
+
+    // verifying the hashed password
+    public boolean verifyPassword(String password) {
+        return this.hashPassword(password).equals(this.getHashedPassword());
+    }
+
+    public void setPassword(String newPassword) {
+        this.setHashedPassword(this.hashPassword(newPassword));
     }
 
     public Set<Account> getFriends() {

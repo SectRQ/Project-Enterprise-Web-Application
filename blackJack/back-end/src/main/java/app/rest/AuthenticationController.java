@@ -14,6 +14,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -34,36 +35,24 @@ public class AuthenticationController {
     public ResponseEntity<Account> authenticateAccount(@RequestBody ObjectNode requestBody) {
         String email = requestBody.get("email").asText();
         String password = requestBody.get("password").asText();
-        Account authenticatedAccount = null;
+
         List<Account> accounts = this.accountEntityRepository.findByQuery("find_right_email", email);
-        String hashedPassword = SecureHasher.secureHash("Email-" + email + ":" + password);
+        Account authenticatedAccount = accounts.size() > 0 ? accounts.get(0) : null;
 
-
-        for (Account account : accounts) {
-            // if the email in form not found in h2
-            if (!Objects.equals(account.getEmail(), email)) {
-                throw new NotAcceptableException("User not found with email: " + email);
-            }
-            if (account.getHashedPassword().equals(hashedPassword)) {
-                authenticatedAccount = account;
-                break;
-            }
+        if (authenticatedAccount == null || !authenticatedAccount.verifyPassword(password)) {
+            throw new NotAcceptableException("Cannot authenticate account with email=" + email);
         }
 
-        if (authenticatedAccount != null) {
-            JWToken jwToken = new JWToken(authenticatedAccount.getDisplayName(), authenticatedAccount.getId());
-            String tokenString = jwToken.encode(
-                    apiConfig.getIssuer(),
-                    apiConfig.getPassphrase(),
-                    apiConfig.getDurationOfValidity()
-            );
+        JWToken jwToken = new JWToken(authenticatedAccount.getDisplayName(), authenticatedAccount.getId());
+        String tokenString = jwToken.encode(
+                apiConfig.getIssuer(),
+                apiConfig.getPassphrase(),
+                apiConfig.getDurationOfValidity());
 
-            return ResponseEntity.accepted()
-                    .header(HttpHeaders.AUTHORIZATION, "Bearer " + tokenString)
-                    .body(authenticatedAccount);
-        } else {
-            throw new NotAcceptableException("Cannot authenticate user by email=" + requestBody.get("email").asText());
-        }
+        return ResponseEntity.accepted()
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + tokenString)
+                .body(authenticatedAccount);
+
     }
 
 
@@ -83,63 +72,58 @@ public class AuthenticationController {
             throw new NotAcceptableException("Passwords do not match!");
         }
 
-        // generates a unique UUID
-        String uuid = UUID.randomUUID().toString();
 
-
-        String hashedPassword = SecureHasher.secureHash(uuid + ":" + password);
-
-        Account newAccount = new Account(email, hashedPassword, displayName);
-
+        Account newAccount = new Account(email, displayName);
+        newAccount.setPassword(password);
         this.accountEntityRepository.save(newAccount);
+
         return ResponseEntity.ok(newAccount);
     }
 
 
     @PostMapping(path = "/requestPasswordReset")
     public ResponseEntity<Account> requestPasswordReset(@RequestBody ObjectNode requestBody) {
-        Account authenticatedAccount = null;
         String email = requestBody.get("email").asText();
         List<Account> accounts = this.accountEntityRepository.findByQuery("find_right_email", email);
-        for (Account account : accounts) {
-            if (account != null) {
-                String code = account.generateActivationCode();
-                account.setActivationCode(code);
-                this.accountEntityRepository.save(account);
+        Account account = accounts.size() > 0 ? accounts.get(0) : null;
 
-                String resetLinkLocal = "https://front-end-ige8.onrender.com/#/passwordResetLink?token=" + code;
-//                String resetLinkLocal = "http://localhost:4909/#/passwordResetLink?token=" + code;
-
-                String emailBody = "To reset your password, click the following link: " + resetLinkLocal;
-                emailService.sendSimpleMessage(account.getEmail(), "Password Reset", emailBody);
-                authenticatedAccount = account;
-            }
-
+        if (account == null) {
+            throw new NotAcceptableException("Cannot find account with email=" + email);
         }
-        return ResponseEntity.ok(authenticatedAccount);
+
+        String code = account.generateActivationCode();
+        account.setActivationCode(code);
+        this.accountEntityRepository.save(account);
+
+//        String resetLinkLocal = "https://front-end-ige8.onrender.com/#/passwordResetLink?token=" + code;
+        String resetLinkLocal = "http://localhost:4909/#/passwordResetLink?token=" + code;
+
+        String emailBody = "To reset your password, click the following link: " + resetLinkLocal;
+        emailService.sendSimpleMessage(account.getEmail(), "Password Reset", emailBody);
+        return ResponseEntity.ok(account);
     }
 
     @PostMapping(path = "/resetPassword")
     public ResponseEntity<Account> resetPassword(@RequestBody ObjectNode requestBody) {
-        Account authenticatedAccount = null;
-            String code = requestBody.get("activationCode").asText();
+        String code = requestBody.get("activationCode").asText();
         String password = requestBody.get("password").asText();
         String confirmPassword = requestBody.get("confirmPassword").asText();
         if (!password.equals(confirmPassword)) {
             throw new NotAcceptableException("Passwords do not match!");
         }
 
+
         List<Account> accounts = this.accountEntityRepository.findByQuery("find_right_code", code);
-        for (Account account : accounts) {
-            if (account != null) {
-                String hashedPassword = SecureHasher.secureHash("Email-" + account.getEmail() + ":" + password);
-                account.setHashedPassword(hashedPassword);
-                account.setActivationCode(null);
-                this.accountEntityRepository.save(account);
-                authenticatedAccount = account;
-            }
+        Account account = accounts.size() > 0 ? accounts.get(0) : null;
+
+        if (account == null) {
+            throw new NotAcceptableException("Cannot find account with code=" + code);
         }
-        return ResponseEntity.ok(authenticatedAccount);
+        account.setPassword(password);
+        String newCode = account.generateActivationCode();
+        account.setActivationCode(newCode);
+        this.accountEntityRepository.save(account);
+        return ResponseEntity.ok(account);
     }
 
     /**

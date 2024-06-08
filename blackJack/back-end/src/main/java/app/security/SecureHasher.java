@@ -8,7 +8,7 @@ public class SecureHasher {
 
     // Configure a password hasher
     private static MessageDigest saltedMessageDigest = getMessageDigest("SHA-512");
-    private static String secretSalt = "HvA-HBO-ICT-2022";
+    private static String secretSalt = "HvA-HBO-3cD2eFgH1jK4mN6pQ8sT0vZ-ICT";
     private static MessageDigest getMessageDigest(String algorithm) {
 
         MessageDigest md;
