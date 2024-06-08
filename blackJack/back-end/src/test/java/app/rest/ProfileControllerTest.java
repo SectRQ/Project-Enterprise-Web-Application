@@ -29,11 +29,6 @@ public class ProfileControllerTest {
         // Create a new Account
         Account account = new Account();
         account.setDisplayName("Batuhan");
-        account.setEmail("Batuhan@example.com");
-        account.setCredits(100.0);
-        account.setProfilePicture("profilePicture1");
-        account.setTotalGamesPlayed(10);
-        account.setMatchesWon(5);
 
         // Save the account to the database
         account = profileRepository.save(account);

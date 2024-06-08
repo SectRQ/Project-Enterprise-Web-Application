@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.util.Base64;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 
 @RestController
@@ -176,15 +177,14 @@ public class AccountController {
 
     @GetMapping(path = "{id}", produces = "application/json")
     public ResponseEntity<Account> getSessionAccount(@PathVariable() long id) {
-        Account account = this.accountEntityRepository.findById(id);
+        Optional<Account> accountOptional = Optional.ofNullable(this.accountEntityRepository.findById(id));
 
-        if (account == null) {
-            throw new PreConditionNotFoundException("Cannot provide an lobby with id=" + id);
+        if (accountOptional.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Account met id=" + id + " niet gevonden");
         }
 
-        return ResponseEntity.ok().body(account);
+        return ResponseEntity.ok().body(accountOptional.get());
     }
-
     // Insert profile image
     @PostMapping(path = "/uploadProfileImage/{id}", produces = "application/json")
     public ResponseEntity<Account> insertProfileImage(@PathVariable Long id, @RequestParam("file") MultipartFile file) {
