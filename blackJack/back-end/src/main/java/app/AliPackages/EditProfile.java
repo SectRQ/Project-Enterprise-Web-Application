@@ -1,4 +1,4 @@
-package app.models;
+package app.AliPackages;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;

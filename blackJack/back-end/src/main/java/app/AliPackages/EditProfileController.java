@@ -1,8 +1,8 @@
 //package app.rest;
 //
-//import app.models.EditProfile;
-//import app.models.Profile;
-//import app.repositories.EditProfileRepository;
+//import app.AliPackages.EditProfile;
+//import app.AliPackages.Profile;
+//import app.AliPackages.EditProfileRepository;
 //import app.rest.exceptions.PreConditionFailedException;
 //import app.rest.exceptions.PreConditionNotFoundException;
 //import org.springframework.beans.factory.annotation.Autowired;

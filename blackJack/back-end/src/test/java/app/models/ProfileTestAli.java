@@ -3,6 +3,7 @@ package app.models;
 import static org.assertj.core.api.Fail.fail;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import app.AliPackages.Profile;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import org.junit.jupiter.api.Test;

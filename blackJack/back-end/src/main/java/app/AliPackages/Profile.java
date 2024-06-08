@@ -1,7 +1,6 @@
-package app.models;
+package app.AliPackages;
 
 
-import app.repositories.ProfileRepository;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import org.springframework.data.annotation.Id;

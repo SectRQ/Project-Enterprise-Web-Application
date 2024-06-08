@@ -1,6 +1,5 @@
-package app.repositories;
+package app.AliPackages;
 
-import app.models.Profile;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

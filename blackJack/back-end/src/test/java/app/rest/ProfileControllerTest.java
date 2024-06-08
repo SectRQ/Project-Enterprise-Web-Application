@@ -1,14 +1,10 @@
 package app.rest;
 
 import app.models.Account;
-import app.models.Profile;
 import app.repositories.AccountRepository;
-import app.repositories.ProfileRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-
-import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;

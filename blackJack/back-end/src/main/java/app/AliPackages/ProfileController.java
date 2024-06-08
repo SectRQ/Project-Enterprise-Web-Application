@@ -1,7 +1,5 @@
-package app.rest;
+package app.AliPackages;
 
-import app.models.Profile;
-import app.repositories.ProfileRepository;
 import app.rest.exceptions.PreConditionFailedException;
 import app.rest.exceptions.PreConditionNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
