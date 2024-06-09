@@ -8,7 +8,6 @@
         </select>
       </div>
     </div>
-
     <div class="inputContainer">
       <div class="input-group mb-3">
         <input type="text" class="form-control" placeholder="Search for a player" aria-label="Search for a player"
@@ -79,21 +78,9 @@ export default {
       return this.rankedStatistics.slice(start, end);
     },
     filteredCards() {
-      const lowerCaseSearch = this.search.toLowerCase();
-      let filteredStatistics;
-
-      if (this.search) {
-        filteredStatistics = this.users.filter((user) => {
-          return user.displayName && user.displayName.toLowerCase().includes(lowerCaseSearch);
-        });
-      } else {
-        filteredStatistics = this.users;
-      }
-      if (this.selectedOption === 'Wins') {
-        return filteredStatistics.sort((a, b) => b.matchesWon - a.matchesWon);
-      } else {
-        return filteredStatistics.sort((a, b) => b.credits - a.credits);
-      }
+      const lowerCaseSearch = this.convertSearchTerm();
+      const filteredStatistics = this.filterUsers(lowerCaseSearch);
+      return this.sortUsers(filteredStatistics);
     },
     rankedStatistics() {
       let ranking = [];
@@ -106,6 +93,25 @@ export default {
     }
   },
   methods: {
+    convertSearchTerm() {
+      return this.search.toLowerCase();
+    },
+    filterUsers(lowerCaseSearch) {
+      if (this.search) {
+        return this.users.filter((user) => {
+          return user.displayName && user.displayName.toLowerCase().includes(lowerCaseSearch);
+        });
+      } else {
+        return this.users;
+      }
+    },
+    sortUsers(filteredStatistics) {
+      if (this.selectedOption === 'Wins') {
+        return filteredStatistics.sort((a, b) => b.matchesWon - a.matchesWon);
+      } else {
+        return filteredStatistics.sort((a, b) => b.credits - a.credits);
+      }
+    },
     async showAccount(id) {
       this.$router.push(`/statsProfile/${id}`);
     },
