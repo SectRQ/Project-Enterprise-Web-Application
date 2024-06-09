@@ -43,49 +43,21 @@ export default {
       email: "",
       password: "",
       confirmPassword: "",
-      isPasswordValid: true,
+      isPasswordValid: null,
       message: "",
     }
   },
   methods: {
-    validatePassword(password) {
-      // Require at least one lowercase letter, one uppercase letter, and one special character
-      const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*]).+$/;
-      return regex.test(password);
-    },
     async signUp() {
-      if (this.password.length < 8 || !this.validatePassword(this.password)) {
-        this.message =
-            "Password must be at least 8 characters long and contain at least one lowercase letter," +
-            " one uppercase letter and one special character"
+      this.validateLength()
+      this.validateForms()
+      this.validatePasswordMatch()
 
-        this.isPasswordValid = false;
-
-        this.setTimeOut()
-      } else {
-        this.isPasswordValid = true;
-      }
       // if any validation fails, stop the form submit
       if (!this.isPasswordValid) {
         return;
       }
-      if (!this.displayName || !this.email || !this.password || !this.confirmPassword) {
-        this.message = "Please fill in the sign-up form"
-        this.isPasswordValid = false
 
-        // Set isPasswordValid to true after 5 seconds
-        this.setTimeOut()
-      } else {
-        this.isPasswordValid = true; // Set isPasswordValid to true if the password is valid
-      }
-      if (this.password !== this.confirmPassword) {
-        this.message = "Password and confirm password are not the same"
-        this.isPasswordValid = false
-
-        this.setTimeOut()
-      } else {
-        this.isPasswordValid = true; // Set isPasswordValid to true if the password is valid
-      }
       if (this.isPasswordValid) {
         const newUser = await this.sessionService.signUp(this.displayName, this.email, this.password, this.confirmPassword);
         if (newUser) {
@@ -98,12 +70,43 @@ export default {
         }
       }
 
-
     },
     setTimeOut() {
       setTimeout(() => {
         this.isPasswordValid = true;
       }, 5000)
+    },
+    validateChar(password) {
+      // Require at least one lowercase letter, one uppercase letter, and one special character
+      const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*]).+$/;
+      return regex.test(password);
+    },
+    validatePasswordMatch(){
+      if (this.password !== this.confirmPassword) {
+        this.message = "Password and confirm password are not the same"
+        this.isPasswordValid = false
+
+        this.setTimeOut()
+      }
+    },
+    validateLength(){
+      if (this.password.length < 8 || !this.validateChar(this.password)) {
+        this.message =
+            "Password must be at least 8 characters long and contain at least one lowercase letter," +
+            " one uppercase letter and one special character"
+
+        this.isPasswordValid = false;
+        this.setTimeOut()
+      }
+    },
+    validateForms(){
+      if (!this.displayName || !this.email || !this.password || !this.confirmPassword) {
+        this.message = "Please fill in the sign-up form"
+        this.isPasswordValid = false
+
+        // Set isPasswordValid to true after 5 seconds
+        this.setTimeOut()
+      }
     },
   }
 }

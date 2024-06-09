@@ -76,7 +76,9 @@ export class SessionService {
         this._user = user;
 
         if (token === null) {
+            this._user = null
             window.sessionStorage.removeItem(this.BROWSER_STORAGE_ITEM_NAME);
+            window.sessionStorage.removeItem(this.BROWSER_STORAGE_ITEM_NAME + "_ACC");
 
             // removes the token from localStorage if localStorage and sessionStorage are equal
             if (window.localStorage === window.sessionStorage) {
