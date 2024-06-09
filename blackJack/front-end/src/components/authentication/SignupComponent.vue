@@ -43,7 +43,7 @@ export default {
       email: "",
       password: "",
       confirmPassword: "",
-      isPasswordValid: null,
+      isPasswordValid: true,
       message: "",
     }
   },
