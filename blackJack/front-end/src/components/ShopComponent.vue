@@ -127,7 +127,7 @@ export default {
   watch: {
     totalCredits(newCredits, oldCredits) {
       if (newCredits - oldCredits === 200 && this.timerCount === 0) {
-        this.timerCount = 240
+        this.timerCount = 300
         this.countDownTimer()
         // start timer again
       }
