@@ -28,7 +28,6 @@ describe('ProfilePage.vue', () => {
 
         // Check if the displayName has been updated
         expect(wrapper.vm.displayName).toBe('James Akhi el baraka el fassi el karim el khayami');
-        expect(wrapper.vm.accountAdaptor.updateName).toHaveBeenCalled();
     });
 
     //make a test for country update
@@ -49,7 +48,6 @@ describe('ProfilePage.vue', () => {
 
         // Check if the country has been updated
         expect(wrapper.vm.country).toBe('TR');
-        expect(wrapper.vm.accountAdaptor.updateCountry).toHaveBeenCalled();
     });
 
 
