@@ -67,7 +67,6 @@ export default {
 
     await this.notificationService.subscribe("addedMembers", this.listenToMemberChange)
     await this.memberDisplay()
-    console.log("LOBBY MAKER: ", this.yourLobby.lobbyMaker)
   },
   methods: {
 
@@ -85,14 +84,13 @@ export default {
 
         this.selectedSlot = null;
       } catch (error) {
-        console.error('Error inviting friend:', error);
+        console.error(error);
       }
     },
     // listen to addMembers change
     async listenToMemberChange(){
       const updatedLobby = await this.lobbyAdaptor.asyncFindById(this.yourLobby.id);
       this.$emit('update-lobby', updatedLobby);
-      console.log("NOTI LOBBY: ", updatedLobby)
     },
 
     deleteLobby(newValue) {
@@ -100,8 +98,6 @@ export default {
       this.lobbyAdaptor.asyncDeleteById(this.lobbyId);
       sessionStorage.setItem('idLobby',null);
       sessionStorage.setItem('LobbyData',null);
-
-
 
     },
     removeMember(index) {
@@ -115,10 +111,9 @@ export default {
       const friendAccountId = this.members[1]
       if (friendAccountId){
         this.friendAccount = await this.accountAdaptor.asyncFindById(friendAccountId)
-
         this.newMembers.push(this.friendAccount)
+
       }
-      console.log("FRINED ACCOUNT: ", this.friendAccount)
     }
   }
 };

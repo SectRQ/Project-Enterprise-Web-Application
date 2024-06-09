@@ -49,7 +49,6 @@ export default {
           this.loggedIn = "Could not authenticate with provided credentials";
         }
       } catch (error) {
-        console.error("Error signing in:", error);
         this.loggedIn = "Sign-in failed";
       }
     },
