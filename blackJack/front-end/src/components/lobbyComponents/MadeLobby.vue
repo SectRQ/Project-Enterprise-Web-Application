@@ -120,15 +120,6 @@ export default {
       }
       console.log("FRINED ACCOUNT: ", this.friendAccount)
     }
-    // rachid added
-    // async updateLobby() {
-    //   // Fetch the updated lobby data from the server
-    //   const updatedLobby = await this.lobbyAdaptor.asyncFindById(this.lobbyId);
-    //   // Update the lobby state
-    //   this.yourLobby.members = updatedLobby.members;
-    //   this.$emit('update-lobby', updatedLobby);
-    //
-    // }
   }
 };
 </script>
