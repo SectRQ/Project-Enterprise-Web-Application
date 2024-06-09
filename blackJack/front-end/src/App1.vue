@@ -12,7 +12,6 @@ import CONFIG from '@/app-config.js'
 import {FetchInterceptor} from "@/services/fetch-interceptor";
 import {lobbyAdaptor} from "@/services/lobbyAdaptor";
 import {accountAdaptor} from "@/services/accountAdaptor";
-import {StatisticsAdaptor} from "@/services/StatisticsAdaptor";
 import NavBar from "@/components/NavBar";
 import {NotificationAdaptor} from "@/services/NotificationAdaptor";
 
@@ -57,7 +56,6 @@ export default {
         ,
       sessionService: this.theSessionService
       ,
-      statisticsService: new StatisticsAdaptor(process.env.VUE_APP_API_URL + "/statistics")
     }
   }, beforeUnmount() {
     this.theNotificationService.disconnect();

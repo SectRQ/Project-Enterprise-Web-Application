@@ -1,5 +1,5 @@
 import { shallowMount } from '@vue/test-utils';
-import profileBatuhan from '@/components/profile/profileBatuhan.vue';  // Update the path to your component
+import profileBatuhan from '@/components/profile/Profile.vue';  // Update the path to your component
 import router from '@/router';
 import {accountAdaptor} from "@/services/accountAdaptor";  // Import your router instance
 

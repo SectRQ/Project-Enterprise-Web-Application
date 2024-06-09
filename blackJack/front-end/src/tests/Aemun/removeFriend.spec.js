@@ -1,5 +1,5 @@
 import { shallowMount } from '@vue/test-utils';
-import profileBatuhan from '@/components/profile/profileBatuhan.vue';
+import profileBatuhan from '@/components/profile/Profile.vue';
 import router from '@/router';
 
 jest.mock('@/router', () => ({

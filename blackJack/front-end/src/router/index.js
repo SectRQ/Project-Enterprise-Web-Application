@@ -10,7 +10,7 @@ import BlackJackComponent from "@/components/game/BlackJackComponent.vue";
 import Lobby from "@/components/lobbyComponents/lobby.vue";
 import FriendList from "@/components/FriendList.vue";
 import imageStoringFireBase from "@/components/imageStoringFireBase.vue";
-import profileBatuhan from "@/components/profile/profileBatuhan.vue";
+import profileBatuhan from "@/components/profile/Profile.vue";
 import rules from "@/components/rules.vue";
 import StatsProfile from "@/components/profile/StatsProfile.vue";
 import shopComponent from "@/components/ShopComponent";

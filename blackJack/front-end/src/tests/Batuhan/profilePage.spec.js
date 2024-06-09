@@ -1,5 +1,5 @@
 import {shallowMount} from '@vue/test-utils';
-import ProfilePage from '@/components/profile/profileBatuhan.vue';
+import ProfilePage from '@/components/profile/Profile.vue';
 import defaultImage from '@/assets/defaultNPC.png';
 
 
