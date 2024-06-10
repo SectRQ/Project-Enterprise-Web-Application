@@ -138,7 +138,7 @@ export class SessionService {
     }
 
     async fetchUserProfile(id) {
-        const response = await fetch(this.RESOURCES_URL + "/profileBatuhan/" + id, {
+        const response = await fetch(this.RESOURCES_URL + "/profile/" + id, {
             method: 'GET',
             headers: {
                 'Authorization': this.token,
