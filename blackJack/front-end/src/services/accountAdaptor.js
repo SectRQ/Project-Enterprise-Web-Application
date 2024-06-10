@@ -392,14 +392,13 @@ export class accountAdaptor {
             });
 
             if (!response.ok) {
-                throw new Error(`Failed to save. Status: ${response.status}`);
+                throw new Error(`Failed to invite. Status: ${response.status}`);
             }
 
-            // Parse response body to extract the ID of the newly created lobby
-            return await response.json(); // Return the updated lobby object
+            return await response.json();
         } catch (e) {
             console.error(e);
-            throw e; // Make sure to rethrow the error
+            throw e;
         }
     }
 
@@ -413,7 +412,11 @@ export class accountAdaptor {
             },
             body: body,
         });
-        return response.json()
+        if (!response.ok) {
+            throw new Error(`Failed to save. Status: ${response.status}`);
+        }
+
+        return await response.json()
     }
 
 }
