@@ -39,7 +39,7 @@ export default {
       totalCreditsBefore: 0,
       userId: 0,
       chipClicked: false,
-      timerCount: 300,
+      timerCount: localStorage.getItem('timerCount') ? parseInt(localStorage.getItem('timerCount')) : 300,
       streak: 0,
       claimedThousand: null,
       claimedTwoThousand: null,
@@ -48,7 +48,6 @@ export default {
   created() {
     this.countDownTimer();
     this.fetchCredits();
-    this.timerCount = localStorage.getItem('timerCount') ? parseInt(localStorage.getItem('timerCount')) : 300;
 
   },
   methods: {
