@@ -7,6 +7,7 @@ import app.repositories.EntityRepository;
 import app.security.JWToken;
 import app.security.SecureHasher;
 import app.services.EmailService;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
@@ -58,14 +59,19 @@ public class AuthenticationController {
 
     @PostMapping(path = "/signup", produces = "application/json")
     public ResponseEntity<Account> makeAnAccount(@RequestBody ObjectNode signUpInfo) {
-        String displayName = signUpInfo.get("displayName").asText();
-        String email = signUpInfo.get("email").asText();
-        String password = signUpInfo.get("password").asText();
-        String confirmPassword = signUpInfo.get("confirmPassword").asText();
+        JsonNode displayNameNode = signUpInfo.get("displayName");
+        JsonNode emailNode = signUpInfo.get("email");
+        JsonNode passwordNode = signUpInfo.get("password");
+        JsonNode confirmPasswordNode = signUpInfo.get("confirmPassword");
 
-        if (!signUpInfo.has("displayName") || !signUpInfo.has("email") || !signUpInfo.has("password") || !signUpInfo.has("confirmPassword")) {
+        if (displayNameNode == null || emailNode == null || passwordNode == null || confirmPasswordNode == null) {
             throw new NotAcceptableException("Missing required fields in sign-up information.");
         }
+
+        String displayName = displayNameNode.asText();
+        String email = emailNode.asText();
+        String password = passwordNode.asText();
+        String confirmPassword = confirmPasswordNode.asText();
 
         // passwords should match check
         if (!password.equals(confirmPassword)) {
