@@ -155,6 +155,8 @@ public class AccountController {
             return ResponseEntity.notFound().build();
         }
     }
+
+    // send an invite to a lobby
     @PostMapping("/{accountId}/sendInvitation/{friendId}/{lobbyId}")
     public ResponseEntity<Account> sendInvitation(@PathVariable Long accountId, @PathVariable Long friendId,  @PathVariable Long lobbyId) {
         // Retrieve the lobby, friend and account from the repository

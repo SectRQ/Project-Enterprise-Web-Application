@@ -62,6 +62,7 @@ public class LobbyController {
         return ResponseEntity.ok().body(members);
     }
 
+
     @Transactional
     @PostMapping("/{lobbyId}/addMember/{accountId}")
     public ResponseEntity<Lobby> addMemberToLobby(@PathVariable Long lobbyId, @PathVariable Long accountId)  {

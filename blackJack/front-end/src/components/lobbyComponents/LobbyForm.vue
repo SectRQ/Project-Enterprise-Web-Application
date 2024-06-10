@@ -99,7 +99,11 @@ export default {
       }
     },
 
-    // rachid added
+
+
+
+
+    // Retrieving the lobby from the session
     async sessionWork(){
 
       // Load lobby state from sessionStorage when the application is created
@@ -115,9 +119,6 @@ export default {
           this.Lobby = JSON.parse(lobbyData);
           this.showNewLobbyForm = false;
         }
-        console.log("FOUND lobby maker IN SESSION: ", foundLobbyInSession ? foundLobbyInSession.lobbyMaker: 'No lobby found')
-        console.log("SESSION ACCOUNT: ", this.currentAccount.id)
-        console.log("SHOW FORM TRUE OR NOT: ", this.showNewLobbyForm)
       } else {
         this.showNewLobbyForm = true;
       }

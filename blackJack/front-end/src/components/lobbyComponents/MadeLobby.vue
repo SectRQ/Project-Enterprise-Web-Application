@@ -77,21 +77,6 @@ export default {
     openFriendsPopup(slot) {
       this.selectedSlot = slot;
     },
-    // rachid edited
-    async inviteFriend(friend) {
-      try {
-        await this.accountAdaptor.asyncInvite(this.currentAccount.id, friend.id, this.lobbyId);
-
-        this.selectedSlot = null;
-      } catch (error) {
-        console.error(error);
-      }
-    },
-    // listen to addMembers change
-    async listenToMemberChange(){
-      const updatedLobby = await this.lobbyAdaptor.asyncFindById(this.yourLobby.id);
-      this.$emit('update-lobby', updatedLobby);
-    },
 
     deleteLobby(newValue) {
       this.$emit('delete-Lobby',newValue);
@@ -105,16 +90,35 @@ export default {
       this.yourLobby.members.splice(index, 1);
     },
 
-    // rachid added
+
+
+
+
+    // temporary fix for displaying lobby members
     async memberDisplay(){
-      // rachid - temporary fix for lobby members
       const friendAccountId = this.members[1]
       if (friendAccountId){
         this.friendAccount = await this.accountAdaptor.asyncFindById(friendAccountId)
         this.newMembers.push(this.friendAccount)
 
       }
-    }
+    },
+    // invite a friend to this lobby
+    async inviteFriend(friend) {
+      try {
+        await this.accountAdaptor.asyncInvite(this.currentAccount.id, friend.id, this.lobbyId);
+
+        this.selectedSlot = null;
+      } catch (error) {
+        console.error(error);
+      }
+    },
+
+    // update the lobby if the members in back-end changed
+    async listenToMemberChange(){
+      const updatedLobby = await this.lobbyAdaptor.asyncFindById(this.yourLobby.id);
+      this.$emit('update-lobby', updatedLobby);
+    },
   }
 };
 </script>

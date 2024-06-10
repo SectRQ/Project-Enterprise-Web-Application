@@ -211,17 +211,6 @@ export class accountAdaptor {
             throw e; // Make sure to rethrow the error
         }
     }
-    async updateClaimed(id, claimedThousand, claimedTwoThousand) {
-        const body = JSON.stringify({claimedThousand: claimedThousand, claimedTwoThousand: claimedTwoThousand});
-        let response = await fetch(this.resourcesUrl + "/updateClaimedChips/" + id, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: body,
-        });
-        return response.json()
-    }
 
     async asyncRemoveFriend(accountId, friendId) {
         try {
@@ -388,6 +377,9 @@ export class accountAdaptor {
         }
     }
 
+
+
+    // POST request to invite a friend to a lobby
     async asyncInvite(accountId,friendId, lobbyId) {
         try {
             const url = this.resourcesUrl +"/"+ accountId +"/sendInvitation/"+ friendId +"/"+ lobbyId;
@@ -409,6 +401,19 @@ export class accountAdaptor {
             console.error(e);
             throw e; // Make sure to rethrow the error
         }
+    }
+
+    // update the claimed chips status
+    async updateClaimed(id, claimedThousand, claimedTwoThousand) {
+        const body = JSON.stringify({claimedThousand: claimedThousand, claimedTwoThousand: claimedTwoThousand});
+        let response = await fetch(this.resourcesUrl + "/updateClaimedChips/" + id, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: body,
+        });
+        return response.json()
     }
 
 }

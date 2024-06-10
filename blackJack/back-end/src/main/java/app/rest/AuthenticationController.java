@@ -78,7 +78,6 @@ public class AuthenticationController {
             throw new NotAcceptableException("Passwords do not match!");
         }
 
-
         Account newAccount = new Account(email, displayName);
         newAccount.setPassword(password);
         this.accountEntityRepository.save(newAccount);

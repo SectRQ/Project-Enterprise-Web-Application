@@ -52,6 +52,7 @@ export default {
 
   },
   methods: {
+    // fetch the user with its credits and streak
     async fetchCredits() {
       const currentAccountInJson = sessionStorage.getItem("token_ACC");
       const currentAccount = JSON.parse(currentAccountInJson);
@@ -92,6 +93,7 @@ export default {
 
      }
     },
+    // save the credits after claiming
     saveCredits() {
       this.totalCreditsBefore = this.totalCredits
       this.chipClicked = false
@@ -114,7 +116,7 @@ export default {
       }
     },
   },
-  // Formatteer de secondes naar minuten formaat
+  // format the seconds to minutes
   computed: {
     formattedTime() {
       const minutes = Math.floor(this.timerCount / 60);
@@ -123,7 +125,7 @@ export default {
     }
   },
 
-  // houd in de gaten of er 200 credits worden geclaimd wanneer de timer op 0 is, en reset deze
+  // Watch the credits for 200 credits being claimed when the timer is at 0, and reset it
   watch: {
     totalCredits(newCredits, oldCredits) {
       if (newCredits - oldCredits === 200 && this.timerCount === 0) {
