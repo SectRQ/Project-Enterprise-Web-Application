@@ -122,11 +122,6 @@ export class SessionService {
         return this._token;
     }
 
-    /**
-     * @authour Ali
-     * Deze methode
-     * @returns {Promise<any>}
-     */
     async fetchAllUsers() {
         const response = await fetch(this.RESOURCES_URL + "/account/all", {
             method: 'GET',
