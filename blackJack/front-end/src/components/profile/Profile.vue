@@ -85,8 +85,6 @@ export default {
       selectedCountry: null,
       userId: null,
       profileDeleted: false,
-
-
       showDeleteModal: false,
       countries: [
         {code: 'TR'},
