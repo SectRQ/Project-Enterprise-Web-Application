@@ -64,7 +64,6 @@
 
 <script>
 import {router} from "@/router";
-
 export default {
   inject: ['sessionService', 'accountAdaptor'],
   name: "ProfilePage",
