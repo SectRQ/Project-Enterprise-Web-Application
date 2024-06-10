@@ -48,7 +48,7 @@ export default {
   created() {
     this.countDownTimer();
     this.fetchCredits();
-    this.timerCount = localStorage.getItem('timerCount') ? parseInt(localStorage.getItem('timerCount')) : 15;
+    this.timerCount = localStorage.getItem('timerCount') ? parseInt(localStorage.getItem('timerCount')) : 300;
 
   },
   methods: {

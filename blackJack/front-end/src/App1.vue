@@ -51,7 +51,7 @@ export default {
     return {
       accountAdaptor: new accountAdaptor(process.env.VUE_APP_API_URL + "/account")
       ,
-      lobbyAdaptor: new lobbyAdaptor(process.env.VUE_APP_API_URL + "/lobby", accountAdaptor),
+      lobbyAdaptor: new lobbyAdaptor(process.env.VUE_APP_API_URL + "/lobby"),
       notificationService: this.theNotificationService
         ,
       sessionService: this.theSessionService

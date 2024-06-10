@@ -1,7 +1,6 @@
 import {mount} from '@vue/test-utils'
 import signupComponent from "@/components/authentication/SignupComponent";
 import {SessionService} from "@/services/session-service";
-import {shallowReactive} from "vue";
 
 let wrapper;
 let signUpMock;

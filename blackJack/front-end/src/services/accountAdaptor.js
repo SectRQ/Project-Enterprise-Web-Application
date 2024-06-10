@@ -1,5 +1,3 @@
-
-
 export class accountAdaptor {
     resourcesUrl;
 
@@ -222,6 +220,7 @@ export class accountAdaptor {
             },
             body: body,
         });
+        return response.json()
     }
 
     async asyncRemoveFriend(accountId, friendId) {
