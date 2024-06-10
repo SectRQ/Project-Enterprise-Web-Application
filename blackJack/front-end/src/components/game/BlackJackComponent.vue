@@ -129,13 +129,7 @@ export default {
     this.fetchUserProfilee();
 
   },
-  created() {
-    if (sessionStorage.getItem("idLobby")) {
-      this.lobby=this.lobbyAdaptor.asyncFindById(sessionStorage.getItem("idLobby"))
-    }
-    else{this.lobby= this.lobbyAdaptor.asyncFindById(sessionStorage.getItem("joinedLobbyId"))}
-  }
-  ,
+
 
   methods: {
     placeBet(amount) {
