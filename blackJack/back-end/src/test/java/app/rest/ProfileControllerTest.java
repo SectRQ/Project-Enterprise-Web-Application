@@ -46,7 +46,7 @@ public class ProfileControllerTest {
         Account account = new Account();
         account.setDisplayName("Batuhan");
         account.setEmail("MikeTyson@example.com");
-        account.setCredits(100.0);
+        account.setCredits(100);
         account.setProfilePicture("profilePicture1");
         account.setTotalGamesPlayed(10);
         account.setMatchesWon(5);

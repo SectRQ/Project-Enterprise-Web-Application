@@ -48,7 +48,7 @@ public class Account {
     private int matchesWon = 0;
 
     @Column
-    private double credits = 100000; // Credits user starts with
+    private int credits = 100000; // Credits user starts with
 
     @Column
     private int totalGamesPlayed = 0;
@@ -226,11 +226,11 @@ public class Account {
         this.streak = streak;
     }
 
-    public double getCredits() {
+    public int getCredits() {
         return credits;
     }
 
-    public void setCredits(double credits) {
+    public void setCredits(int credits) {
         this.credits = credits;
     }
 

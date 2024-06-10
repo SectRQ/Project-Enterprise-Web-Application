@@ -95,7 +95,7 @@
       "**/src/tests/Aemun/*.spec.js",
       "**/src/tests/Aemun*.test.js",
       "**/src/tests/Rachid/*.spec.js",
-      "**/src/tests/Jay/*.spec.js"
+      "**/src/tests/Jay/*.spec.js",
       "**/src/tests/Rachid/*.spec.js",
       "**/src/tests/Aaron/*.spec.js"
 

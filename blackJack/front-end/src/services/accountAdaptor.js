@@ -114,24 +114,7 @@ export class accountAdaptor {
         return await response.json();
     }
 
-    async updateGames(id, totalGamesPlayed) {
-        const body = JSON.stringify({totalGamesPlayed: totalGamesPlayed});
 
-        let response = await fetch(this.resourcesUrl + "/updateGames/" + id, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: body,
-        });
-
-        if (!response.ok) {
-            console.error('Update failed session service:', response);
-            return null;
-        }
-
-        return await response.json();
-    }
 
     async updateInvitedToLobby(id, invitedTo){
         const body = JSON.stringify({invitedTo: invitedTo});
