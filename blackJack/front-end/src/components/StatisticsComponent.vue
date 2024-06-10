@@ -52,6 +52,7 @@ export default {
   data() {
     return {
       statistics: [],
+      lastId: 1,
       selectedOption: 'Wins',
       selectedStatistic: null,
       currentPage: 1,
@@ -77,9 +78,21 @@ export default {
       return this.rankedStatistics.slice(start, end);
     },
     filteredCards() {
-      const lowerCaseSearch = this.convertSearchTerm();
-      const filteredStatistics = this.filterUsers(lowerCaseSearch);
-      return this.sortUsers(filteredStatistics);
+      const lowerCaseSearch = this.search.toLowerCase();
+      let filteredStatistics;
+
+      if (this.search) {
+        filteredStatistics = this.users.filter((user) => {
+          return user.displayName && user.displayName.toLowerCase().includes(lowerCaseSearch);
+        });
+      } else {
+        filteredStatistics = this.users;
+      }
+      if (this.selectedOption === 'Wins') {
+        return filteredStatistics.sort((a, b) => b.matchesWon - a.matchesWon);
+      } else {
+        return filteredStatistics.sort((a, b) => b.credits - a.credits);
+      }
     },
     rankedStatistics() {
       let ranking = [];
@@ -92,25 +105,6 @@ export default {
     }
   },
   methods: {
-    convertSearchTerm() {
-      return this.search.toLowerCase();
-    },
-    filterUsers(lowerCaseSearch) {
-      if (this.search) {
-        return this.users.filter((user) => {
-          return user.displayName && user.displayName.toLowerCase().includes(lowerCaseSearch);
-        });
-      } else {
-        return this.users;
-      }
-    },
-    sortUsers(filteredStatistics) {
-      if (this.selectedOption === 'Wins') {
-        return filteredStatistics.sort((a, b) => b.matchesWon - a.matchesWon);
-      } else {
-        return filteredStatistics.sort((a, b) => b.credits - a.credits);
-      }
-    },
     async showAccount(id) {
       this.$router.push(`/statsProfile/${id}`);
     },

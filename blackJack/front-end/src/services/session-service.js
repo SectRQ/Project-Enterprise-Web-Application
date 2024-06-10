@@ -129,7 +129,6 @@ export class SessionService {
                 'Authorization': this.token,
             }
         });
-
         if (response.ok) {
             return await response.json();
         } else {
