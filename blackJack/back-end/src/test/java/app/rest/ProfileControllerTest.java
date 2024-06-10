@@ -46,10 +46,6 @@ public class ProfileControllerTest {
         Account account = new Account();
         account.setDisplayName("Batuhan");
         account.setEmail("MikeTyson@example.com");
-        account.setCredits(100);
-        account.setProfilePicture("profilePicture1");
-        account.setTotalGamesPlayed(10);
-        account.setMatchesWon(5);
 
         // Save the account to the database
         account = profileRepository.save(account);
@@ -62,5 +58,38 @@ public class ProfileControllerTest {
         assertEquals(account.getEmail(), fetchedAccount.getEmail());
     }
 
+    @Test
+    void testGetMatchesWon() {
+        // Create a new account
+        Account account = new Account();
+        account.setMatchesWon(5);
+
+        // Saving the account
+        account = profileRepository.save(account);
+
+        // Using the method in AccountController to fetch the account
+        Account fetchedAccount = profileController.getSessionAccount(account.getId()).getBody();
+
+        // Check that the fetched account is not null and has the expected name
+        assertThat(fetchedAccount).isNotNull();
+        assertEquals(account.getMatchesWon(), fetchedAccount.getMatchesWon());
+    }
+
+    @Test
+    void testGetTotalGamesPlayed() {
+        // Creating a new account
+        Account account = new Account();
+        account.setTotalGamesPlayed(10);
+
+        // Saving the account
+        account = profileRepository.save(account);
+
+        // Using the method in AccountController
+        Account fetchedAccount = profileController.getSessionAccount(account.getId()).getBody();
+
+        // Check that the fetched account is not null and has the expected name
+        assertThat(fetchedAccount).isNotNull();
+        assertEquals(account.getTotalGamesPlayed(), fetchedAccount.getTotalGamesPlayed());
+    }
 
 }
