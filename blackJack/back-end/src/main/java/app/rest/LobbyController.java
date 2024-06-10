@@ -133,46 +133,7 @@ public class LobbyController {
     }
 
 
-    @PostMapping(path = "/deck/{id}")
-    public ResponseEntity<Lobby> initializeDeck(@PathVariable long id) {
-        Lobby lobby = lobbyRepository.findById(id);
-        if (lobby == null) {
-            return ResponseEntity.notFound().build();
-        }
 
-        List<String> suits = List.of("Hearts", "Diamonds", "Clubs", "Spades");
-        List<String> values = List.of("2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A");
-        List<Card> deck = new ArrayList<>();
-
-        for (String suit : suits) {
-            for (String value : values) {
-                deck.add(new Card(value, suit));
-            }
-        }
-
-        lobby.setDeck(deck);
-        lobbyRepository.save(lobby);
-        return ResponseEntity.ok(lobby);
-    }
-
-    @PostMapping(path = "/draw/{id}")
-    public ResponseEntity<Card> drawCard(@PathVariable long id) {
-        Lobby lobby = lobbyRepository.findById(id);
-        if (lobby == null) {
-            return ResponseEntity.notFound().build();
-        }
-
-        List<Card> deckList = lobby.getDeck();
-        if (deckList.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null); // No cards to draw
-        }
-
-        Card drawnCard = deckList.remove(deckList.size() - 1);
-        lobby.setDeck(deckList);
-        lobbyRepository.save(lobby);
-
-        return ResponseEntity.ok(drawnCard);
-    }
 
 
     @Transactional
@@ -196,17 +157,6 @@ public class LobbyController {
         }
     }
 
-    @PostMapping("/stand/{id}")
-    public ResponseEntity<Lobby> stand(@PathVariable long id) {
-        Lobby lobby = lobbyRepository.findById(id);
 
-        lobby.setStand(true);
-        Lobby savedLobby= lobbyRepository.save(lobby);
-        URI location = ServletUriComponentsBuilder.
-                fromCurrentRequest().path("/"+id).
-                buildAndExpand(savedLobby.getId()).toUri();
-
-        return ResponseEntity.created(location).body(savedLobby);
-    }
 
 }
