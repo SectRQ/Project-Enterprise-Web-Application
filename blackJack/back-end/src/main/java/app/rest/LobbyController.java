@@ -43,7 +43,7 @@ public class LobbyController {
         return ResponseEntity.ok().body(lobby);
     }
 
-    // get the invitedTo lobby id
+    // get the lobby from the invitedTo id
     @GetMapping(path = "/invitedTo/{accountId}")
     public ResponseEntity<Lobby> getInvitedToLobby(@PathVariable Long accountId) {
 
