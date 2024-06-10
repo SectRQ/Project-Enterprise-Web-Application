@@ -15,7 +15,7 @@
       </div>
     </div>
     <div class="card-container">
-      <div class="card mb-3" v-for="user in filteredPaginatedData" :key="user.id">
+      <div class="card mb-3" v-for="user in filteredPaginatedData">
         <div @click="showAccount(user.id)" class="row g-0 cardInfo">
           <div class="col">
             <div class="testAndImage">
@@ -52,7 +52,6 @@ export default {
   data() {
     return {
       statistics: [],
-      lastId: 1,
       selectedOption: 'Wins',
       selectedStatistic: null,
       currentPage: 1,

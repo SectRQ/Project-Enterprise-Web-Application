@@ -122,11 +122,6 @@ export class SessionService {
         return this._token;
     }
 
-    /**
-     * @authour Ali
-     * Deze methode
-     * @returns {Promise<any>}
-     */
     async fetchAllUsers() {
         const response = await fetch(this.RESOURCES_URL + "/account/all", {
             method: 'GET',
@@ -143,7 +138,7 @@ export class SessionService {
     }
 
     async fetchUserProfile(id) {
-        const response = await fetch(this.RESOURCES_URL + "/profileBatuhan/" + id, {
+        const response = await fetch(this.RESOURCES_URL + "/profile/" + id, {
             method: 'GET',
             headers: {
                 'Authorization': this.token,

@@ -131,16 +131,12 @@ public class AuthenticationController {
         return ResponseEntity.ok(account);
     }
 
-    /**
-     * @return
-     * @Author Ali
-     */
     @GetMapping(path = "/account/all", produces = "application/json")
     public List<Account> getAccounts() {
         return accountEntityRepository.findAll();
     }
 
-    @GetMapping(path = "/profileBatuhan/{id}", produces = "application/json")
+    @GetMapping(path = "/profile/{id}", produces = "application/json")
     public ResponseEntity<Account> getUserProfile(@PathVariable Long id) {
         Account account = accountEntityRepository.findById(id);
 
