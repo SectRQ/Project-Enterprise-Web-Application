@@ -52,14 +52,14 @@ public class LobbyRepositoryTest {
     }
     @Test
     void testFindById() {
-        // Arrange
+        // Prepare a lobby
         Lobby expectedLobby = new Lobby(1L,"test",false,2);
         lobbyEntityRepository.save(expectedLobby);
         when(entityManager.find(Lobby.class, 1L)).thenReturn(expectedLobby);
-        // Act
+        // Call findById
         Lobby actualLobby = lobbyEntityRepository.findById(expectedLobby.getId());
 
-        // Assert
+        // Compare to check if actual result is same
         assertEquals(expectedLobby.getName(), actualLobby.getName());
     }
 }
