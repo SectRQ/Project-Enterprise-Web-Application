@@ -120,8 +120,8 @@ export default {
     }
   }
 }
-
 </script>
+
 <style scoped>
 .buttonGroep {
   display: flex;

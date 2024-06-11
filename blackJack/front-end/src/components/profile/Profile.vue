@@ -64,6 +64,7 @@
 
 <script>
 import {router} from "@/router";
+
 export default {
   inject: ['sessionService', 'accountAdaptor'],
   name: "ProfilePage",
@@ -120,6 +121,7 @@ export default {
     },
     async fetchUserProfile() {
       try {
+        // Get the account information from the session storage
         const accountInfoString = sessionStorage.getItem('token_ACC');
 
         // Parse the JSON string into a JavaScript object to use the info
@@ -141,20 +143,16 @@ export default {
         this.profilePicture = account.profilePicture; // Set the base64 string
         this.accountCreationDate = account.accountCreationDate;
 
+        //Assigning the account object to the authenticatedUser
         this.authenticatedUser = account;
-
-        console.log("user: ", this.authenticatedUser)
-
-        // this.authenticatedUser = await this.sessionService.fetchUserProfile(this.userId);
-        console.log("user: ", this.authenticatedUser)
       } catch (error) {
         console.error('Error fetching user profile:', error);
       }
     },
     async updateName() {
       try {
+        // Update the name in the backend
         await this.accountAdaptor.updateName(this.userId, this.displayName);
-        // Update the displayName with the displayName property of the updated user profile
 
         // Get the account info from the session storage
         const accountInfoString = sessionStorage.getItem('token_ACC');
@@ -170,7 +168,9 @@ export default {
       }
     },
     onFileChange(e) {
+      // Select the first file from the list of files
       this.selectedFile = e.target.files[0];
+      // Set the profilePicture to the URL of the selected file
       this.profilePicture = URL.createObjectURL(this.selectedFile);
       this.updateProfile(); // Call the updateProfile method immediately after file selection
     },
@@ -218,7 +218,7 @@ export default {
     async confirmDelete() {
       this.showDeleteModal = false;
       try {
-       let result = await this.accountAdaptor.asyncDeleteById(this.userId);
+        let result = await this.accountAdaptor.asyncDeleteById(this.userId);
         console.log("Profiel verwijderd.");
         this.profileDeleted = true;  // Zet profileDeleted op true
         setTimeout(() => {
@@ -431,6 +431,7 @@ export default {
   border-radius: 5px;
   font-size: 50px;
 }
+
 @media screen and (min-width: 2100px) {
   .profile-information {
     margin-left: 25em;
@@ -459,7 +460,7 @@ export default {
 
 }
 
-@media screen and (min-width: 1600px) and (max-width: 2100px){
+@media screen and (min-width: 1600px) and (max-width: 2100px) {
   .profile-information {
     margin-left: 15em;
     margin-top: 11em;
@@ -642,9 +643,11 @@ export default {
     grid-gap: 30px;
     grid-template-columns: repeat(1, 1fr);
   }
+
   .delete-container {
     margin: 12em 20em 12em 59em;
   }
+
   .delete-profile-btn {
     font-size: 50px;
     margin-left: 30em;
@@ -740,6 +743,7 @@ export default {
   .country {
     font-size: 48px;
   }
+
   .info {
     font-size: 48px;
   }
@@ -825,22 +829,27 @@ export default {
   .profile-page::before {
     width: 250%;
   }
+
   .popup-overlay {
     width: 100%;
     height: 100%;
   }
+
   .popup {
     width: 70%;
     height: 30%;
   }
+
   .verwijder-warning {
     font-size: 50px;
   }
+
   .confirm-delete-btn {
     font-size: 50px;
     padding: 10px 20px;
     margin-top: 20px;
   }
+
   .cancel-btn {
     font-size: 50px;
     padding: 10px 20px;
@@ -916,28 +925,34 @@ export default {
   .profile-page::before {
     width: 350%;
   }
+
   .popup-overlay {
     width: 100%;
     height: 100%;
   }
+
   .popup {
-      width: 70%;
-      height: 30%;
-    }
+    width: 70%;
+    height: 30%;
+  }
+
   .verwijder-warning {
     font-size: 50px;
   }
+
   .confirm-delete-btn {
     font-size: 50px;
     padding: 10px 20px;
     margin-top: 20px;
   }
+
   .cancel-btn {
     font-size: 50px;
     padding: 10px 20px;
     margin-top: 20px;
   }
 }
+
 @media screen and (max-width: 700px) {
   .profile-stats {
     grid-template-columns: repeat(1, 1fr);

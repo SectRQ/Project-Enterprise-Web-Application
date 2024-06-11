@@ -321,7 +321,6 @@ export class accountAdaptor {
             },
             body: formData,
         });
-
         if (!response.ok) {
             console.error('Update failed:', response);
             return null;
