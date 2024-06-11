@@ -91,5 +91,4 @@ public class ProfileControllerTest {
         assertThat(fetchedAccount).isNotNull();
         assertEquals(account.getTotalGamesPlayed(), fetchedAccount.getTotalGamesPlayed());
     }
-
 }
