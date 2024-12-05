@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -53,7 +54,6 @@ public class AuthenticationController {
         return ResponseEntity.accepted()
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + tokenString)
                 .body(authenticatedAccount);
-
     }
 
 
@@ -129,6 +129,34 @@ public class AuthenticationController {
         account.setActivationCode(newCode);
         this.accountEntityRepository.save(account);
         return ResponseEntity.ok(account);
+    }
+    @PostMapping(path = "/changePassword")
+    public ResponseEntity<?> changePassword(@RequestBody ObjectNode requestBody) {
+        // Extract request fields
+        String currentPassword = requestBody.get("currentPassword").asText();
+        String newPassword = requestBody.get("newPassword").asText();
+        String confirmPassword = requestBody.get("confirmPassword").asText();
+        Long accountId = requestBody.get("accountId").asLong(); // Get the logged-in user's ID
+
+        // Check if new password and confirm password match
+        if (!newPassword.equals(confirmPassword)) {
+            throw new NotAcceptableException("New passwords do not match!");
+        }
+
+        // Fetch the account by accountId
+        Account account = accountEntityRepository.findById(accountId);
+
+
+        // Verify current password
+        if (!account.verifyPassword(currentPassword)) { // Ensure verifyPassword checks the hashed password
+            throw new NotAcceptableException("Current password is incorrect.");
+        }
+
+        // Set the new password
+        account.setPassword(newPassword); // Ensure this hashes the password
+        accountEntityRepository.save(account);
+
+        return ResponseEntity.ok(Map.of("message", "Password successfully changed."));
     }
 
     @GetMapping(path = "/account/all", produces = "application/json")

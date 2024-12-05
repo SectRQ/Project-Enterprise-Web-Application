@@ -37,10 +37,15 @@
               <i :class="{ 'i bi bi-shop': true, active: $route.path === '/shop' }"></i>
             </router-link>
           </li>
+          <li>
+            <router-link to="/wachtwoordWijzigen">
+              <i :class="{ 'i bi bi bi-gear': true, active: $route.path === '/wachtwoordWijzigen' }"></i>
+            </router-link>
+          </li>
           <li class="login-holder">
             <router-link to="/login" @click="signingOut">
               <i class="i bi bi-box-arrow-right"></i>
-            </router-link>
+            </router-link><i class=""></i>
           </li>
           <li v-if="hasInvite">
             <i @click="showTheModal" class="bi bi-envelope-exclamation-fill"></i>

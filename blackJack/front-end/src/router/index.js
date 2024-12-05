@@ -18,6 +18,7 @@ import statisticsComponent from "@/components/StatisticsComponent.vue";
 import blackJackComponentMultiplayer from "@/components/game/BlackJackComponentMultiplayer.vue";
 import passwordResetComponent from "@/components/authentication/PasswordResetComponent";
 import ResetLinkComponent from "@/components/authentication/ResetLinkComponent";
+import WachtwoordWijzigen from "@/components/WachtwoordWijzigen";
 
 
 const routes = [
@@ -39,7 +40,9 @@ const routes = [
     {name: 'shop', path: '/shop', component: shopComponent},
     {name: 'blackJackComponentMultiplayer',path: '/multiplayer',component: blackJackComponentMultiplayer},
     {name: 'password-reset', path: '/passwordReset', component: passwordResetComponent},
-    {name: 'password-reset-link', path: '/passwordResetLink', component: ResetLinkComponent}
+    {name: 'password-reset-link', path: '/passwordResetLink', component: ResetLinkComponent},
+    {name: 'wachtwoord-wijzigen', path: '/wachtwoordWijzigen', component: WachtwoordWijzigen},
+
 
 
 ];

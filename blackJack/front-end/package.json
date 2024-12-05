@@ -98,7 +98,6 @@
       "**/src/tests/Jay/*.spec.js",
       "**/src/tests/Rachid/*.spec.js",
       "**/src/tests/Aaron/*.spec.js"
-
     ],
     "moduleNameMapper": {
       "^@/(.*)$": "<rootDir>/src/$1",

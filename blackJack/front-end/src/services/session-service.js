@@ -172,6 +172,48 @@ export class SessionService {
         }
     }
 
+    /**
+     * Updates the user's password by verifying the current password and setting a new one.
+     *
+     * @param {number} accountId - The unique ID of the account whose password is being updated.
+     * @param {string} currentPassword - The user's current password to verify their identity.
+     * @param {string} newPassword - The new password to set for the account.
+     * @param {string} confirmPassword - The confirmation of the new password to ensure accuracy.
+     * @returns {Promise<any>} A promise resolving to the server's response if the update is successful.
+     * @throws {Error} Throws an error if the password update fails or the server returns a non-OK response.
+     */
+    async changePassword(accountId, currentPassword, newPassword, confirmPassword) {
+        const body = JSON.stringify({
+            accountId: accountId,
+            currentPassword: currentPassword,
+            newPassword: newPassword,
+            confirmPassword: confirmPassword
+        });
+
+        try {
+            const response = await fetch(this.RESOURCES_URL + "/changePassword", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: body,
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json();
+                console.error('Update failed:', errorData);
+                throw new Error(errorData.message || 'Failed to update password');
+            }
+
+            // Parse and return the JSON response if the request is successful
+            return await response.json();
+        } catch (error) {
+            console.error('Error updating password:', error);
+            throw error; // Re-throw the error so it can be handled by the calling function
+        }
+    }
+
+
     async updatePassword(activationCode, password, confirmPassword) {
         const body = JSON.stringify({
             activationCode: activationCode,
